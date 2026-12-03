@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAZA DANCE PLACE — Танцевальное пространство в Санкт-Петербурге</title>
+  <!-- Подключение выразительной типографики Unbounded и Manrope из Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Конфигурация цветов и шрифтов Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Unbounded', 'sans-serif'],
+            sans: ['Manrope', 'sans-serif'],
+          },
+          colors: {
+            baza: {
+              dark: '#0A0A0C',
+              card: '#131318',
+              border: '#24242E',
+              lime: '#CCFF00',
+              violet: '#6C47FF',
+              light: '#F4F4F7',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --font-display: 'Unbounded', sans-serif;
+      --font-sans: 'Manrope', sans-serif;
+      --accent-lime: #CCFF00;
+      --accent-violet: #6C47FF;
+      --bg-dark: #0A0A0C;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Текстура зернистости и сетки ночного города */
+    .noise-overlay {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Эффект живого кадра (имитация танцевального шоурила с динамическим зумом и световыми бликами) */
+    @keyframes kenBurnsPulse {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.07) translate(-1%, -1%); }
+      100% { transform: scale(1) translate(0, 0); }
+    }
+
+    .hero-live-bg {
+      animation: kenBurnsPulse 16s ease-in-out infinite;
+    }
+
+    /* Бегущая строка (Marquee) */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 26s linear infinite;
+    }
+
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Эквалайзер / пульсация ритма */
+    @keyframes eqBar {
+      0%, 100% { height: 6px; }
+      50% { height: 20px; }
+    }
+    .eq-bar:nth-child(1) { animation: eqBar 0.9s ease-in-out infinite 0.1s; }
+    .eq-bar:nth-child(2) { animation: eqBar 0.7s ease-in-out infinite 0.3s; }
+    .eq-bar:nth-child(3) { animation: eqBar 1.1s ease-in-out infinite 0.2s; }
+    .eq-bar:nth-child(4) { animation: eqBar 0.8s ease-in-out infinite 0.4s; }
+
+    /* Анимация появления при прокрутке (безопасная: элементы видны по умолчанию, если JS не сработал) */
+    .reveal-ready .reveal-item {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-ready .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Нео-бруталистский акцент и обводка текста */
+    .text-stroke-lime {
+      -webkit-text-stroke: 1.5px #CCFF00;
+      color: transparent;
+    }
+
+    /* Скрытие скроллбара для горизонтальных вкладок на мобильных */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-live-bg,
+      .animate-marquee,
+      .eq-bar {
+        animation: none !important;
+      }
+      .reveal-ready .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-baza-lime selection:text-baza-dark">
+
+  <!-- ==================== ШАПКА САЙТА ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-baza-dark/80 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Логотип -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-baza-lime text-baza-dark flex items-center justify-center font-display font-black text-lg tracking-tighter group-hover:rotate-6 transition-transform">
+          BZ
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-base sm:text-lg tracking-tight block leading-none">BAZA</span>
+          <span class="text-[10px] font-bold tracking-[0.22em] text-baza-lime uppercase block mt-0.5">DANCE PLACE · СПБ</span>
+        </div>
+      </a>
+
+      <!-- Навигация (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-white/80">
+        <a href="#styles" class="hover:text-baza-lime transition-colors">Направления</a>
+        <a href="#schedule" class="hover:text-baza-lime transition-colors">Расписание</a>
+        <a href="#team" class="hover:text-baza-lime transition-colors">Хореографы</a>
+        <a href="#vibe" class="hover:text-baza-lime transition-colors">Атмосфера & Видео</a>
+        <a href="#pricing" class="hover:text-baza-lime transition-colors">Абонементы</a>
+      </nav>
+
+      <!-- Действия в шапке -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="https://vk.ru/baza_dance" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-white/15 bg-white/5 hover:border-baza-violet hover:bg-baza-violet/20 text-xs font-bold tracking-wide transition-all"
+           title="Открыть сообщество BAZA DANCE PLACE ВКонтакте">
+          <svg class="w-4 h-4 text-baza-lime" viewBox="0 0 24 24" fill="currentColor"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/></svg>
+          <span>VK Комьюнити</span>
+        </a>
+
+        <button onclick="openBookingModal()"
+                class="px-4 sm:px-5 py-2.5 rounded-xl bg-baza-lime text-baza-dark font-display font-bold text-xs sm:text-sm hover:bg-white hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_0_25px_rgba(204,255,0,0.35)]">
+          Пробное · 500 ₽
+        </button>
+
+        <!-- Кнопка мобильного меню -->
+        <button id="mobileMenuBtn" aria-label="Открыть меню" class="lg:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное выпадающее меню -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-baza-card border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
+      <a href="#styles" class="mobile-nav-link block py-2.5 px-3 rounded-xl hover:bg-white/5 font-semibold">Направления</a>
+      <a href="#schedule" class="mobile-nav-link block py-2.5 px-3 rounded-xl hover:bg-white/5 font-semibold">Расписание</a>
+      <a href="#team" class="mobile-nav-link block py-2.5 px-3 rounded-xl hover:bg-white/5 font-semibold">Хореографы</a>
+      <a href="#vibe" class="mobile-nav-link block py-2.5 px-3 rounded-xl hover:bg-white/5 font-semibold">Атмосфера & Видео</a>
+      <a href="#pricing" class="mobile-nav-link block py-2.5 px-3 rounded-xl hover:bg-white/5 font-semibold">Абонементы</a>
+      <div class="pt-2 border-t border-white/10 flex items-center justify-between">
+        <a href="https://vk.ru/baza_dance" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-baza-lime">vk.ru/baza_dance ↗</a>
+        <span class="text-xs text-white/50">Санкт-Петербург</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO-СЕКЦИЯ (ЖИВОЙ КАДР + ПАРАЛЛАКС-ФОКУС) ==================== -->
+  <section id="top" class="relative min-h-screen pt-28 pb-16 flex flex-col justify-between overflow-hidden noise-overlay">
+    <!-- Интерактивное световое пятно, следующее за курсором -->
+    <div id="heroSpotlight" class="pointer-events-none absolute -inset-24 opacity-60 transition-opacity duration-500"
+         style="background: radial-gradient(650px circle at 50% 40%, rgba(108, 71, 255, 0.28), rgba(204, 255, 0, 0.08) 40%, transparent 70%);">
+    </div>
+
+    <!-- Фоновый «живой кадр» танцевального зала -->
+    <div class="absolute inset-0 z-0 overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=2000&q=80"
+           onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/0A0A0C/CCFF00?text=BAZA+DANCE+PLACE+SPB';"
+           alt="Танцевальный зал BAZA DANCE PLACE в Санкт-Петербурге"
+           class="w-full h-full object-cover object-center opacity-35 hero-live-bg mix-blend-luminosity" />
+      <div class="absolute inset-0 bg-gradient-to-t from-baza-dark via-baza-dark/70 to-baza-dark/60"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-baza-dark via-transparent to-baza-dark/80"></div>
+    </div>
+
+    <!-- Основной контент первого экрана -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto">
+      <!-- Верхний бейдж статуса студии -->
+      <div class="inline-flex flex-wrap items-center gap-3 px-4 py-2 rounded-2xl bg-white/5 border border-white/15 backdrop-blur-md mb-6">
+        <span class="flex items-center gap-1 h-4" aria-hidden="true">
+          <span class="w-1 bg-baza-lime rounded-full eq-bar"></span>
+          <span class="w-1 bg-baza-lime rounded-full eq-bar"></span>
+          <span class="w-1 bg-baza-lime rounded-full eq-bar"></span>
+          <span class="w-1 bg-baza-lime rounded-full eq-bar"></span>
+        </span>
+        <span class="text-xs sm:text-sm font-bold tracking-wide text-white/90">
+          BAZA DANCE PLACE · САНКТ-ПЕТЕРБУРГ
+        </span>
+        <span class="px-2 py-0.5 rounded-lg bg-baza-violet text-[11px] font-extrabold uppercase tracking-wider">
+          Набор открыт
+        </span>
+      </div>
+
+      <!-- Главный заголовок в духе 1MILLION / Playground LA -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8">
+          <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl xl:text-[82px] leading-[0.95] tracking-tight uppercase">
+            ТВОЯ <span class="text-baza-lime">БАЗА</span><br />
+            ДЛЯ ТАНЦЕВ,<br />
+            <span class="text-stroke-lime">КАЧА</span> И СЦЕНЫ
+          </h1>
+          <p class="mt-6 text-base sm:text-xl text-white/80 max-w-2xl leading-relaxed font-medium">
+            Современное танцевальное пространство в Питере. Занятия с нуля и для профи, съёмки хореографических селектов, сильное комьюнити и топовые педагоги города.
+          </p>
+
+          <!-- Кнопки целевых действий -->
+          <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <button onclick="openBookingModal()"
+                    class="px-7 py-4 rounded-2xl bg-baza-lime text-baza-dark font-display font-extrabold text-sm sm:text-base uppercase tracking-wide hover:bg-white transition-all flex items-center justify-center gap-3 shadow-[0_12px_35px_rgba(204,255,0,0.3)] group">
+              <span>Записаться на пробное</span>
+              <span class="w-7 h-7 rounded-xl bg-baza-dark text-baza-lime flex items-center justify-center group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+
+            <a href="#schedule"
+               class="px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 backdrop-blur-md text-white font-display font-bold text-sm sm:text-base uppercase tracking-wide transition-all flex items-center justify-center gap-2">
+              <span>Смотреть расписание</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Интерактивная мини-карточка «Ближайший селект / Шоурил» -->
+        <div class="lg:col-span-4">
+          <div class="p-5 sm:p-6 rounded-3xl bg-baza-card/90 border border-white/15 backdrop-blur-xl shadow-2xl relative overflow-hidden group">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-xl bg-baza-lime/15 text-baza-lime text-xs font-extrabold uppercase tracking-wider">
+                ● LIVE VIBE · BAZA SELECT
+              </span>
+              <span class="text-xs text-white/50 font-semibold">СПБ · 2 ЗАЛА</span>
+            </div>
+
+            <div class="relative rounded-2xl overflow-hidden aspect-video mb-4 border border-white/10">
+              <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=900&q=80"
+                   onerror="this.onerror=null;this.src='https://placehold.co/600x340/131318/CCFF00?text=BAZA+SELECT+SESSION';"
+                   alt="Съёмка хореографии в BAZA"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-black/35 flex items-center justify-center">
+                <button onclick="openShowreelModal()"
+                        class="w-14 h-14 rounded-2xl bg-baza-lime text-baza-dark flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
+                        aria-label="Смотреть атмосферу залов BAZA">
+                  <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-black/75 text-[11px] font-bold">
+                Свет · Звук · Съёмка в конце курса
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+              <div class="p-2.5 rounded-2xl bg-white/5">
+                <div class="font-display font-extrabold text-lg sm:text-xl text-baza-lime tabular-nums">9+</div>
+                <div class="text-[11px] text-white/60 font-medium">стилей танца</div>
+              </div>
+              <div class="p-2.5 rounded-2xl bg-white/5">
+                <div class="font-display font-extrabold text-lg sm:text-xl text-white tabular-nums">14</div>
+                <div class="text-[11px] text-white/60 font-medium">хореографов</div>
+              </div>
+              <div class="p-2.5 rounded-2xl bg-white/5">
+                <div class="font-display font-extrabold text-lg sm:text-xl text-baza-violet tabular-nums">500₽</div>
+                <div class="text-[11px] text-white/60 font-medium">первый класс</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Бегущая строка (Marquee) внизу Hero -->
+    <div class="relative z-10 mt-12 border-y border-white/15 bg-baza-lime text-baza-dark py-3.5 overflow-hidden select-none">
+      <div class="animate-marquee flex items-center gap-8 font-display font-black text-sm sm:text-base uppercase tracking-wider">
+        <span>HIP-HOP</span><span>✦</span>
+        <span>HIGH HEELS</span><span>✦</span>
+        <span>DANCEHALL</span><span>✦</span>
+        <span>CONTEMPORARY</span><span>✦</span>
+        <span>JAZZ-FUNK</span><span>✦</span>
+        <span>VOGUE</span><span>✦</span>
+        <span>GIRLY HIP-HOP</span><span>✦</span>
+        <span>HOUSE</span><span>✦</span>
+        <span>STRETCHING</span><span>✦</span>
+        <span>BAZA DANCE PLACE СПБ</span><span>✦</span>
+        <!-- Дубль для бесшовной прокрутки -->
+        <span>HIP-HOP</span><span>✦</span>
+        <span>HIGH HEELS</span><span>✦</span>
+        <span>DANCEHALL</span><span>✦</span>
+        <span>CONTEMPORARY</span><span>✦</span>
+        <span>JAZZ-FUNK</span><span>✦</span>
+        <span>VOGUE</span><span>✦</span>
+        <span>GIRLY HIP-HOP</span><span>✦</span>
+        <span>HOUSE</span><span>✦</span>
+        <span>STRETCHING</span><span>✦</span>
+        <span>BAZA DANCE PLACE СПБ</span><span>✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ИНТЕРАКТИВНЫЙ ПОДБОРЩИК «НАЙДИ СВОЙ ВАЙБ» ==================== -->
+  <section id="styles" class="py-20 sm:py-28 bg-baza-dark relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Заголовок секции -->
+      <div class="reveal-item flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="inline-block px-3.5 py-1.5 rounded-xl bg-baza-violet/20 border border-baza-violet/40 text-baza-lime text-xs font-extrabold uppercase tracking-widest mb-3">
+            01 · НАПРАВЛЕНИЯ СТУДИИ
+          </span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight">
+            НАЙДИ СВОЙ <span class="text-baza-lime">ВАЙБ</span>
+          </h2>
+        </div>
+        <p class="text-white/70 max-w-md text-sm sm:text-base">
+          Никогда не танцевал(а) или ищешь мощную хореографию для прокачки? Выбери уровень и настроение — мы подберём идеальный стиль.
+        </p>
+      </div>
+
+      <!-- Панель фильтров по уровню и настроению -->
+      <div class="reveal-item p-5 sm:p-6 rounded-3xl bg-baza-card border border-white/10 mb-10 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <!-- Фильтр уровня -->
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-white/50 mb-2.5">Твой опыт:</div>
+            <div class="flex flex-wrap gap-2" id="levelFilters">
+              <button data-level="all" class="level-chip active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-baza-lime text-baza-dark transition-all">
+                Все уровни
+              </button>
+              <button data-level="zero" class="level-chip px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-white hover:bg-white/10 border border-white/10 transition-all">
+                С нуля (Base)
+              </button>
+              <button data-level="mid" class="level-chip px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-white hover:bg-white/10 border border-white/10 transition-all">
+                База / Средний
+              </button>
+              <button data-level="pro" class="level-chip px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-white hover:bg-white/10 border border-white/10 transition-all">
+                Продолжающие / Pro
+              </button>
+            </div>
+          </div>
+
+          <!-- Фильтр настроения -->
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-white/50 mb-2.5">Настроение и подача:</div>
+            <div class="flex flex-wrap gap-2" id="moodFilters">
+              <button data-mood="all" class="mood-chip active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-baza-violet text-white transition-all">
+                Любой вайб
+              </button>
+              <button data-mood="energy" class="mood-chip px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-white hover:bg-white/10 border border-white/10 transition-all">
+                Энергия и кач
+              </button>
+              <button data-mood="femme" class="mood-chip px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-white hover:bg-white/10 border border-white/10 transition-all">
+                Пластика и женственность
+              </button>
+              <button data-mood="street" class="mood-chip px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-white hover:bg-white/10 border border-white/10 transition-all">
+                Уличный фристайл
+              </button>
+              <button data-mood="contemp" class="mood-chip px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-white hover:bg-white/10 border border-white/10 transition-all">
+                Современная хореография
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Сетка карточек направлений (рендерится через JS) -->
+      <div id="stylesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== ИНТЕРАКТИВНОЕ РАСПИСАНИЕ (СВЕТЛЫЙ КОНТРАСТНЫЙ БЛОК) ==================== -->
+  <section id="schedule" class="py-20 sm:py-28 bg-baza-light text-baza-dark rounded-[2.5rem] sm:rounded-[3.5rem] relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-item flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="inline-block px-3.5 py-1.5 rounded-xl bg-baza-dark text-baza-lime text-xs font-extrabold uppercase tracking-widest mb-3">
+            02 · LIVE SCHEDULE
+          </span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-baza-dark">
+            РАСПИСАНИЕ <span class="underline decoration-baza-violet decoration-4 underline-offset-8">НЕДЕЛИ</span>
+          </h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-black/10 text-xs font-bold">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            Места обновляются в реальном времени
+          </span>
+        </div>
+      </div>
+
+      <!-- Переключатель дней недели + фильтр залов/уровня -->
+      <div class="reveal-item flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+        <!-- Дни недели -->
+        <div id="dayTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 lg:pb-0">
+          <!-- Генерируются в JS -->
+        </div>
+
+        <!-- Фильтр по залу / уровню -->
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="scheduleHallFilter" aria-label="Фильтр по залу"
+                  class="px-4 py-3 rounded-2xl bg-white border border-black/15 text-xs sm:text-sm font-bold text-baza-dark focus:outline-none focus:border-baza-violet">
+            <option value="all">Все залы (Main & Black)</option>
+            <option value="Main Hall">Зал MAIN (140 м²)</option>
+            <option value="Black Box">Зал BLACK BOX (95 м²)</option>
+          </select>
+
+          <select id="scheduleLevelFilter" aria-label="Фильтр по уровню"
+                  class="px-4 py-3 rounded-2xl bg-white border border-black/15 text-xs sm:text-sm font-bold text-baza-dark focus:outline-none focus:border-baza-violet">
+            <option value="all">Любой уровень</option>
+            <option value="С нуля">Только «С нуля»</option>
+            <option value="База">База</option>
+            <option value="Pro">Pro / Творческая</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Список занятий выбранного дня -->
+      <div id="scheduleList" class="space-y-4">
+        <!-- Рендерится в JS -->
+      </div>
+
+      <!-- Подсказка под расписанием -->
+      <div class="mt-8 p-5 rounded-3xl bg-baza-dark text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-baza-lime text-baza-dark flex items-center justify-center font-display font-black text-lg shrink-0">
+            ?
+          </div>
+          <div>
+            <div class="font-bold text-sm sm:text-base">Не знаешь, в какую группу пойти первый раз?</div>
+            <div class="text-xs sm:text-sm text-white/70">Напиши администратору в ВК или оставь заявку — подберём группу под твой уровень и музыку.</div>
+          </div>
+        </div>
+        <button onclick="openBookingModal({ style: 'Подобрать группу с администратором' })"
+                class="w-full sm:w-auto px-5 py-3 rounded-xl bg-baza-lime text-baza-dark font-display font-bold text-xs uppercase tracking-wider hover:bg-white transition-colors shrink-0">
+          Подобрать группу
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== КОМАНДА ХОРЕОГРАФОВ ==================== -->
+  <section id="team" class="py-20 sm:py-28 bg-baza-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-item flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="inline-block px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/15 text-baza-lime text-xs font-extrabold uppercase tracking-widest mb-3">
+            03 · CREW & CHOREOGRAPHERS
+          </span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight">
+            ХОРЕОГРАФЫ <span class="text-baza-lime">BAZA</span>
+          </h2>
+        </div>
+        <p class="text-white/70 max-w-md text-sm sm:text-base">
+          Действующие танцоры, участники чемпионатов России и Европы, постановщики клипов и шоу. Нажми на карточку, чтобы узнать вайб педагога.
+        </p>
+      </div>
+
+      <!-- Сетка педагогов -->
+      <div id="teamGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Рендерится в JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== АТМОСФЕРА, ЗАЛЫ И КОМЬЮНИТИ BAZA (VK VIBE) ==================== -->
+  <section id="vibe" class="py-20 sm:py-28 bg-baza-card border-y border-white/10 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-item max-w-3xl mb-12">
+        <span class="inline-block px-3.5 py-1.5 rounded-xl bg-baza-lime/15 text-baza-lime text-xs font-extrabold uppercase tracking-widest mb-3">
+          04 · КОМЬЮНИТИ И ПРОСТРАНСТВО
+        </span>
+        <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight">
+          БОЛЬШЕ ЧЕМ <span class="text-baza-violet">ПРОСТО</span> ТАНЦЗАЛ
+        </h2>
+        <p class="mt-4 text-white/75 text-base sm:text-lg">
+          В BAZA DANCE PLACE приходят за ощущением своей тусовки: мы снимаем профессиональные танцевальные селекты, проводим ночные джемы, закрытые спецкурсы и мастер-классы привозных топов.
+        </p>
+      </div>
+
+      <!-- Модульная сетка (Bento Grid) -->
+      <div class="reveal-item grid grid-cols-1 md:grid-cols-12 gap-6">
+        <!-- Карточка 1: Свет и залы -->
+        <div class="md:col-span-7 rounded-3xl overflow-hidden bg-baza-dark border border-white/10 relative group min-h-[320px] flex flex-col justify-end p-6 sm:p-8">
+          <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80"
+               onerror="this.onerror=null;this.src='https://placehold.co/900x500/0A0A0C/6C47FF?text=BAZA+LIGHT+AND+SOUND';"
+               alt="Клубный и студийный свет в залах BAZA"
+               class="absolute inset-0 w-full h-full object-cover opacity-45 group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-baza-dark via-baza-dark/60 to-transparent"></div>
+          <div class="relative z-10">
+            <span class="px-3 py-1 rounded-xl bg-baza-lime text-baza-dark text-xs font-extrabold uppercase">2 просторных зала</span>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl mt-3">КЛУБНЫЙ СВЕТ И МОЩНЫЙ ЗВУК</h3>
+            <p class="text-white/80 text-sm sm:text-base mt-2 max-w-xl">
+              Неоновая подсветка, настраиваемые световые сценарии под съёмку, профессиональная акустика, просторные раздевалки и чилл-зона, где можно выпить кофе и пообщаться после класса.
+            </p>
+          </div>
+        </div>
+
+        <!-- Карточка 2: Съёмки селектов -->
+        <div class="md:col-span-5 rounded-3xl bg-baza-violet p-6 sm:p-8 flex flex-col justify-between text-white relative overflow-hidden">
+          <div class="w-12 h-12 rounded-2xl bg-baza-dark text-baza-lime flex items-center justify-center font-display font-black text-xl">
+            REC
+          </div>
+          <div class="mt-8">
+            <h3 class="font-display font-extrabold text-2xl uppercase">СЪЁМКИ КАЖДЫЙ МЕСЯЦ</h3>
+            <p class="mt-3 text-white/90 text-sm sm:text-base leading-relaxed">
+              Не нужно быть профи, чтобы оказаться в кадре. В конце каждой хореографии мы снимаем атмосферные видео на камеру со студийным светом — для твоего прогресса и соцсетей.
+            </p>
+            <div class="mt-6 pt-5 border-t border-white/20 flex items-center justify-between text-xs font-bold uppercase tracking-wider">
+              <span>Видео входит в спецкурсы</span>
+              <span class="text-baza-lime">4K / 60 FPS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Карточка 3: Спецкурсы и баттлы -->
+        <div class="md:col-span-4 rounded-3xl bg-baza-dark border border-white/10 p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <span class="text-baza-lime font-display font-extrabold text-xs uppercase tracking-wider">SPECIAL COURSES</span>
+            <h3 class="font-display font-bold text-xl mt-2">ЗАКРЫТЫЕ ГРУППЫ И ИНТЕНСИВЫ</h3>
+            <p class="text-white/70 text-sm mt-2.5 leading-relaxed">
+              Курсы на 4–8 недель с фиксированным составом, постановкой номера, подбором образов и финальным перформансом.
+            </p>
+          </div>
+          <button onclick="openBookingModal({ style: 'Закрытый спецкурс' })"
+                  class="mt-6 w-full py-3 rounded-xl bg-white/10 hover:bg-baza-lime hover:text-baza-dark font-bold text-xs uppercase tracking-wider transition-colors">
+            Узнать про ближайший набор →
+          </button>
+        </div>
+
+        <!-- Карточка 4: Аренда залов -->
+        <div class="md:col-span-4 rounded-3xl bg-baza-dark border border-white/10 p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <span class="text-baza-violet font-display font-extrabold text-xs uppercase tracking-wider">RENTAL SPACE</span>
+            <h3 class="font-display font-bold text-xl mt-2">АРЕНДА ЗАЛОВ ДЛЯ ОТРАБОТОК</h3>
+            <p class="text-white/70 text-sm mt-2.5 leading-relaxed">
+              Свободные часы днём и ночью для самостоятельных тренировок, индивидуальных занятий и съёмок клипов. От 600 ₽/час.
+            </p>
+          </div>
+          <button onclick="openBookingModal({ style: 'Аренда зала для отработки' })"
+                  class="mt-6 w-full py-3 rounded-xl bg-white/10 hover:bg-baza-lime hover:text-baza-dark font-bold text-xs uppercase tracking-wider transition-colors">
+            Забронировать время →
+          </button>
+        </div>
+
+        <!-- Карточка 5: Комьюнити ВК -->
+        <div class="md:col-span-4 rounded-3xl bg-baza-lime text-baza-dark p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <span class="px-2.5 py-1 rounded-lg bg-baza-dark text-baza-lime text-[11px] font-extrabold uppercase">VK.RU/BAZA_DANCE</span>
+            <h3 class="font-display font-black text-xl mt-3 uppercase">ЖИВАЯ ЛЕНТА ВКОНТАКТЕ</h3>
+            <p class="text-baza-dark/80 text-sm font-medium mt-2 leading-relaxed">
+              Все свежие видео с классов, анонсы мастер-классов, замены педагогов и фотоотчёты с вечеринок публикуем в нашем сообществе.
+            </p>
+          </div>
+          <a href="https://vk.ru/baza_dance" target="_blank" rel="noopener noreferrer"
+             class="mt-6 w-full py-3 rounded-xl bg-baza-dark text-white hover:bg-baza-violet font-display font-bold text-xs uppercase tracking-wider text-center transition-colors">
+            Перейти в группу ВК ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== АБОНЕМЕНТЫ И КАЛЬКУЛЯТОР ВЫГОДЫ ==================== -->
+  <section id="pricing" class="py-20 sm:py-28 bg-baza-light text-baza-dark rounded-[2.5rem] sm:rounded-[3.5rem]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-item flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="inline-block px-3.5 py-1.5 rounded-xl bg-baza-dark text-baza-lime text-xs font-extrabold uppercase tracking-widest mb-3">
+            05 · ТАРИФЫ И АБОНЕМЕНТЫ
+          </span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight">
+            ПРОЗРАЧНЫЙ <span class="text-baza-violet">ПРАЙС</span>
+          </h2>
+        </div>
+
+        <!-- Интерактивный переключатель: Для себя / В подарок -->
+        <div class="inline-flex p-1.5 rounded-2xl bg-black/5 border border-black/10 self-start">
+          <button id="planModeSelf" onclick="setPlanMode('self')"
+                  class="px-4 py-2.5 rounded-xl bg-baza-dark text-white text-xs sm:text-sm font-bold transition-all">
+            Для себя
+          </button>
+          <button id="planModeGift" onclick="setPlanMode('gift')"
+                  class="px-4 py-2.5 rounded-xl text-baza-dark/70 hover:text-baza-dark text-xs sm:text-sm font-bold transition-all">
+            🎁 Подарочный сертификат
+          </button>
+        </div>
+      </div>
+
+      <!-- Сетка тарифов -->
+      <div id="pricingGrid" class="reveal-item grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Рендерится в JS -->
+      </div>
+
+      <!-- Мини-калькулятор частоты занятий -->
+      <div class="reveal-item mt-10 p-6 sm:p-8 rounded-3xl bg-white border border-black/10 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-xl">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-baza-violet">ПОДБОР АБОНЕМЕНТА</span>
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl">Сколько раз в неделю планируешь танцевать?</h3>
+          <p id="calcRecommendation" class="text-sm text-black/70 font-medium">
+            При графике <strong>2 раза в неделю</strong> оптимально взять абонемент на <strong>8 занятий</strong> — экономия 2 400 ₽ по сравнению с разовыми визитами.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 w-full lg:w-auto">
+          <button onclick="updateCalc(1)" data-freq="1" class="freq-btn flex-1 lg:flex-initial px-4 py-3 rounded-2xl border border-black/15 text-xs sm:text-sm font-bold hover:border-baza-dark transition-all">
+            1 раз / нед
+          </button>
+          <button onclick="updateCalc(2)" data-freq="2" class="freq-btn flex-1 lg:flex-initial px-4 py-3 rounded-2xl bg-baza-dark text-baza-lime text-xs sm:text-sm font-bold transition-all">
+            2 раза / нед
+          </button>
+          <button onclick="updateCalc(3)" data-freq="3" class="freq-btn flex-1 lg:flex-initial px-4 py-3 rounded-2xl border border-black/15 text-xs sm:text-sm font-bold hover:border-baza-dark transition-all">
+            3+ раза / нед
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== КОНТАКТЫ И ПОДВАЛ ==================== -->
+  <footer class="bg-baza-dark pt-20 pb-12 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-baza-lime text-baza-dark flex items-center justify-center font-display font-black text-xl">
+              BZ
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-xl leading-none">BAZA DANCE PLACE</div>
+              <div class="text-xs font-bold tracking-[0.2em] text-baza-lime uppercase mt-1">САНКТ-ПЕТЕРБУРГ</div>
+            </div>
+          </div>
+          <p class="text-white/70 text-sm sm:text-base max-w-md leading-relaxed">
+            Танцевальное пространство нового формата в центре Петербурга. Приходи за техникой, свободным телом и сильным окружением.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://vk.ru/baza_dance" target="_blank" rel="noopener noreferrer"
+               class="px-5 py-3 rounded-2xl bg-baza-violet hover:bg-baza-violet/90 text-white font-bold text-sm transition-colors">
+              ВКонтакте · vk.ru/baza_dance
+            </a>
+            <button onclick="openBookingModal()"
+                    class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-baza-lime hover:text-baza-dark text-white font-bold text-sm transition-colors">
+              Записаться онлайн
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-baza-lime">ЛОКАЦИЯ И РЕЖИМ РАБОТЫ</div>
+          <div class="font-bold text-lg">Санкт-Петербург, центр города</div>
+          <p class="text-white/70 text-sm">7 минут пешком от метро · Удобный вход и просторные залы с высокими потолками.</p>
+          <div class="pt-2 text-sm text-white/80 space-y-1 tabular-nums">
+            <div>Ежедневно: <strong>10:00 — 23:00</strong></div>
+            <div>Ночные отработки и съёмки: по предварительному бронированию</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-baza-lime">РАЗДЕЛЫ</div>
+          <ul class="space-y-2.5 text-sm font-semibold text-white/75">
+            <li><a href="#styles" class="hover:text-baza-lime transition-colors">Направления танцев</a></li>
+            <li><a href="#schedule" class="hover:text-baza-lime transition-colors">Расписание на неделю</a></li>
+            <li><a href="#team" class="hover:text-baza-lime transition-colors">Команда хореографов</a></li>
+            <li><a href="#vibe" class="hover:text-baza-lime transition-colors">Съёмки и аренда залов</a></li>
+            <li><a href="#pricing" class="hover:text-baza-lime transition-colors">Абонементы и сертификаты</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/45">
+        <div>© 2026 BAZA DANCE PLACE · Санкт-Петербург. Концепт современного сайта студии.</div>
+        <div>Сделано с ритмом и уважением к уличной культуре СПб.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО ЗАПИСИ НА ПРОБНОЕ / В ГРУППУ ==================== -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-baza-card border border-white/15 rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl max-h-[92vh] overflow-y-auto">
+      <button onclick="closeBookingModal()" aria-label="Закрыть окно"
+              class="absolute top-5 right-5 w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold">
+        ✕
+      </button>
+
+      <div id="bookingFormContainer">
+        <span class="inline-block px-3 py-1 rounded-xl bg-baza-lime/15 text-baza-lime text-xs font-extrabold uppercase tracking-wider mb-2">
+          ОНЛАЙН-ЗАПИСЬ · BAZA СПБ
+        </span>
+        <h3 class="font-display font-black text-2xl sm:text-3xl uppercase">ЗАПИСАТЬСЯ В ЗАЛ</h3>
+        <p class="text-white/70 text-sm mt-1.5">
+          Пробное занятие — <strong class="text-baza-lime">500 ₽</strong> (или бесплатно при покупке абонемента в день визита).
+        </p>
+
+        <form id="bookingForm" class="mt-6 space-y-4">
+          <div>
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-white/60 mb-1.5">Направление или формат</label>
+            <input type="text" id="bookingStyleInput" required
+                   value="Пробное занятие (выберу на месте)"
+                   class="w-full px-4 py-3.5 rounded-2xl bg-baza-dark border border-white/15 text-white text-sm font-semibold focus:outline-none focus:border-baza-lime" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-white/60 mb-1.5">Уровень</label>
+              <select id="bookingLevelInput"
+                      class="w-full px-4 py-3.5 rounded-2xl bg-baza-dark border border-white/15 text-white text-sm font-semibold focus:outline-none focus:border-baza-lime">
+                <option value="С нуля (никогда не танцевал)">С нуля (никогда не танцевал)</option>
+                <option value="Есть базовый опыт">Есть базовый опыт</option>
+                <option value="Продолжающий / Pro">Продолжающий / Pro</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-white/60 mb-1.5">Удобный день</label>
+              <select id="bookingDayInput"
+                      class="w-full px-4 py-3.5 rounded-2xl bg-baza-dark border border-white/15 text-white text-sm font-semibold focus:outline-none focus:border-baza-lime">
+                <option value="Ближайший свободный день">Ближайший свободный день</option>
+                <option value="Понедельник">Понедельник</option>
+                <option value="Вторник">Вторник</option>
+                <option value="Среда">Среда</option>
+                <option value="Четверг">Четверг</option>
+                <option value="Пятница">Пятница</option>
+                <option value="Суббота">Суббота</option>
+                <option value="Воскресенье">Воскресенье</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-white/60 mb-1.5">Твоё имя</label>
+            <input type="text" id="bookingNameInput" required placeholder="Например, Алина"
+                   class="w-full px-4 py-3.5 rounded-2xl bg-baza-dark border border-white/15 text-white text-sm font-semibold focus:outline-none focus:border-baza-lime" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-white/60 mb-1.5">Telegram, ссылка ВК или телефон</label>
+            <input type="text" id="bookingContactInput" required placeholder="@username, vk.com/id или +7 (999) 000-00-00"
+                   class="w-full px-4 py-3.5 rounded-2xl bg-baza-dark border border-white/15 text-white text-sm font-semibold focus:outline-none focus:border-baza-lime" />
+          </div>
+
+          <button type="submit"
+                  class="w-full py-4 rounded-2xl bg-baza-lime text-baza-dark font-display font-extrabold text-sm uppercase tracking-wider hover:bg-white transition-colors shadow-[0_10px_30px_rgba(204,255,0,0.25)]">
+            Подтвердить запись →
+          </button>
+        </form>
+      </div>
+
+      <!-- Экран успешной записи -->
+      <div id="bookingSuccessState" class="hidden text-center py-6 space-y-4">
+        <div class="w-16 h-16 rounded-2xl bg-baza-lime text-baza-dark mx-auto flex items-center justify-center font-display font-black text-3xl">
+          ✓
+        </div>
+        <h3 class="font-display font-black text-2xl uppercase">ТЫ В СПИСКЕ BAZA!</h3>
+        <p id="bookingSuccessSummary" class="text-sm text-white/80 leading-relaxed"></p>
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/10 text-xs text-white/70">
+          Администратор BAZA DANCE PLACE напишет тебе в течение 15 минут в рабочее время, пришлёт схему прохода от метро и напомнит, что взять с собой (сменную чистую обувь и воду).
+        </div>
+        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+          <a href="https://vk.ru/baza_dance" target="_blank" rel="noopener noreferrer"
+             class="flex-1 py-3.5 rounded-xl bg-baza-violet text-white font-bold text-xs uppercase tracking-wider">
+            Открыть группу ВК ↗
+          </a>
+          <button onclick="closeBookingModal()"
+                  class="flex-1 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider">
+            Вернуться на сайт
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО ХОРЕОГРАФА / ШОУРИЛА ==================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-baza-card border border-white/15 rounded-3xl max-w-xl w-full p-6 sm:p-8 relative shadow-2xl">
+      <button onclick="closeDetailModal()" aria-label="Закрыть окно"
+              class="absolute top-5 right-5 w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold">
+        ✕
+      </button>
+      <div id="detailModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ЛОГИКА ==================== -->
+  <script>
+    // Включаем безопасный режим анимации скролла только после загрузки скрипта
+    document.documentElement.classList.add('reveal-ready');
+
+    // 1. БАЗА НАПРАВЛЕНИЙ СТУДИИ
+    const danceStyles = [
+      {
+        id: 'hip-hop',
+        name: 'HIP-HOP CHOREO',
+        levels: ['zero', 'mid', 'pro'],
+        levelLabel: 'С нуля и Pro',
+        mood: 'energy',
+        moodLabel: 'Энергия и кач',
+        tag: 'ХИТ СТУДИИ',
+        desc: 'Базовый грув, работа с музыкальностью, акценты и мощные авторские хореографии под свежий хип-хоп и R&B.',
+        image: 'https://images.unsplash.com/photo-1535525153412-5a42439a210d?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'high-heels',
+        name: 'HIGH HEELS',
+        levels: ['zero', 'mid'],
+        levelLabel: 'С нуля / База',
+        mood: 'femme',
+        moodLabel: 'Пластика и женственность',
+        tag: 'ТОП ВЫБОР',
+        desc: 'Уверенная походка на каблуках, баланс, работа корпуса и эффектные чувственные постановки с акцентом на подачу.',
+        image: 'https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'dancehall',
+        name: 'DANCEHALL',
+        levels: ['zero', 'mid'],
+        levelLabel: 'С нуля / База',
+        mood: 'energy',
+        moodLabel: 'Энергия и кач',
+        tag: 'ЖАРА',
+        desc: 'Ямайский вайб, степы, полиритмия и стопроцентная разрядка после учёбы или офиса. Заряжает с первых минут.',
+        image: 'https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'contemporary',
+        name: 'CONTEMPORARY',
+        levels: ['zero', 'mid', 'pro'],
+        levelLabel: 'Все уровни',
+        mood: 'contemp',
+        moodLabel: 'Современная хореография',
+        tag: 'ГЛУБИНА',
+        desc: 'Свобода движения, партер, работа с дыханием, инерцией и эмоцией в каждом переходе.',
+        image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'jazz-funk',
+        name: 'JAZZ-FUNK',
+        levels: ['zero', 'mid', 'pro'],
+        levelLabel: 'С нуля / База',
+        mood: 'femme',
+        moodLabel: 'Пластика и женственность',
+        tag: 'СЦЕНА',
+        desc: 'Дерзкий, зрелищный и контрастный стиль в духе мировых поп-шоу. Чёткие линии и яркая актёрская подача.',
+        image: 'https://images.unsplash.com/photo-1524594152303-9fd13543fe6e?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'vogue',
+        name: 'VOGUE FEMME',
+        levels: ['zero', 'mid'],
+        levelLabel: 'С нуля / База',
+        mood: 'femme',
+        moodLabel: 'Пластика и женственность',
+        tag: 'БАЛ-КУЛЬТУРА',
+        desc: 'Подиумная походка, работа рук (hands performance), вращения и смелая самопрезентация без стеснения.',
+        image: 'https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'girly-hiphop',
+        name: 'GIRLY HIP-HOP',
+        levels: ['zero', 'mid'],
+        levelLabel: 'С нуля / База',
+        mood: 'femme',
+        moodLabel: 'Пластика и женственность',
+        tag: 'ТРЕНД',
+        desc: 'Синтез уличного кача и мягкой пластики. Идеально, если хочется танцевать в кроссовках, но женственно.',
+        image: 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'house',
+        name: 'HOUSE & FREESTYLE',
+        levels: ['mid', 'pro'],
+        levelLabel: 'База / Pro',
+        mood: 'street',
+        moodLabel: 'Уличный фристайл',
+        tag: 'CLUB VIBE',
+        desc: 'Быстрый футворк, волна корпусом (jacking) и умение свободно импровизировать под хаус-биты.',
+        image: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'stretching',
+        name: 'STRETCHING & BODY',
+        levels: ['zero', 'mid', 'pro'],
+        levelLabel: 'Для всех',
+        mood: 'contemp',
+        moodLabel: 'Современная хореография',
+        tag: 'БАЛАНС',
+        desc: 'Здоровая гибкость, мобильность суставов и лёгкость в теле для красивых линий в любом танцевальном стиле.',
+        image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    // 2. РАСПИСАНИЕ НА НЕДЕЛЮ
+    const scheduleData = {
+      'ПН': [
+        { time: '18:00', style: 'STRETCHING & BODY', teacher: 'Алина Соколова', hall: 'Black Box', level: 'С нуля', spots: 6 },
+        { time: '19:00', style: 'HIP-HOP BASE', teacher: 'Макс Воронов', hall: 'Main Hall', level: 'С нуля', spots: 4 },
+        { time: '20:00', style: 'HIGH HEELS', teacher: 'Кристина Романова', hall: 'Main Hall', level: 'База', spots: 3 },
+        { time: '21:00', style: 'DANCEHALL', teacher: 'Лера Громова', hall: 'Black Box', level: 'С нуля', spots: 7 }
+      ],
+      'ВТ': [
+        { time: '18:30', style: 'GIRLY HIP-HOP', teacher: 'Даша Мельник', hall: 'Main Hall', level: 'С нуля', spots: 5 },
+        { time: '19:30', style: 'CONTEMPORARY', teacher: 'Илья Зайцев', hall: 'Black Box', level: 'База', spots: 4 },
+        { time: '20:30', style: 'HIP-HOP CHOREO PRO', teacher: 'Макс Воронов', hall: 'Main Hall', level: 'Pro', spots: 2 }
+      ],
+      'СР': [
+        { time: '18:00', style: 'VOGUE FEMME', teacher: 'Никита Белов', hall: 'Black Box', level: 'С нуля', spots: 6 },
+        { time: '19:00', style: 'JAZZ-FUNK', teacher: 'Кристина Романова', hall: 'Main Hall', level: 'База', spots: 3 },
+        { time: '20:00', style: 'HIGH HEELS (С нуля)', teacher: 'Даша Мельник', hall: 'Main Hall', level: 'С нуля', spots: 5 },
+        { time: '21:00', style: 'HOUSE & FREESTYLE', teacher: 'Артём Кравцов', hall: 'Black Box', level: 'База', spots: 6 }
+      ],
+      'ЧТ': [
+        { time: '18:30', style: 'HIP-HOP BASE', teacher: 'Макс Воронов', hall: 'Main Hall', level: 'С нуля', spots: 4 },
+        { time: '19:30', style: 'DANCEHALL', teacher: 'Лера Громова', hall: 'Main Hall', level: 'База', spots: 3 },
+        { time: '20:30', style: 'CONTEMPORARY PRO', teacher: 'Илья Зайцев', hall: 'Black Box', level: 'Pro', spots: 2 }
+      ],
+      'ПТ': [
+        { time: '18:00', style: 'STRETCHING & BODY', teacher: 'Алина Соколова', hall: 'Black Box', level: 'С нуля', spots: 7 },
+        { time: '19:00', style: 'GIRLY HIP-HOP', teacher: 'Даша Мельник', hall: 'Main Hall', level: 'База', spots: 4 },
+        { time: '20:30', style: 'FRIDAY OPEN JAM / ДЖЕМ', teacher: 'Команда BAZA', hall: 'Main Hall', level: 'С нуля', spots: 12 }
+      ],
+      'СБ': [
+        { time: '13:00', style: 'HIGH HEELS (С нуля)', teacher: 'Кристина Романова', hall: 'Main Hall', level: 'С нуля', spots: 5 },
+        { time: '14:30', style: 'HIP-HOP CHOREO', teacher: 'Макс Воронов', hall: 'Main Hall', level: 'База', spots: 4 },
+        { time: '16:00', style: 'VOGUE & RUNWAY', teacher: 'Никита Белов', hall: 'Black Box', level: 'С нуля', spots: 6 },
+        { time: '18:00', style: 'СЪЁМКА СЕЛЕКТА (Спецкурс)', teacher: 'Команда BAZA', hall: 'Main Hall', level: 'Pro', spots: 2 }
+      ],
+      'ВС': [
+        { time: '14:00', style: 'CONTEMPORARY BASE', teacher: 'Илья Зайцев', hall: 'Black Box', level: 'С нуля', spots: 5 },
+        { time: '15:30', style: 'JAZZ-FUNK', teacher: 'Кристина Романова', hall: 'Main Hall', level: 'База', spots: 4 },
+        { time: '17:00', style: 'DANCEHALL PARTY CLASS', teacher: 'Лера Громова', hall: 'Main Hall', level: 'С нуля', spots: 6 }
+      ]
+    };
+
+    const dayNamesFull = {
+      'ПН': 'Понедельник',
+      'ВТ': 'Вторник',
+      'СР': 'Среда',
+      'ЧТ': 'Четверг',
+      'ПТ': 'Пятница',
+      'СБ': 'Суббота',
+      'ВС': 'Воскресенье'
+    };
+
+    // 3. КОМАНДА ХОРЕОГРАФОВ
+    const teamMembers = [
+      {
+        name: 'Макс Воронов',
+        role: 'Hip-Hop Choreo · Freestyle',
+        exp: '9 лет в танцах',
+        badge: 'CREW LEADER',
+        bio: 'Победитель и финалист уличных чемпионатов СПб и Москвы. На классах Макса учатся слышать биты глубже и не бояться собственного кача даже с первого занятия.',
+        nextClass: 'ПН / ЧТ · 19:00 (Hip-Hop Base)',
+        image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        name: 'Кристина Романова',
+        role: 'High Heels · Jazz-Funk',
+        exp: '8 лет в танцах',
+        badge: 'HEELS PRO',
+        bio: 'Хореограф-постановщик танцевальных клипов и шоу. Помогает раскрыть уверенность, выстроить баланс на каблуках и кайфовать от себя в зеркале.',
+        nextClass: 'ПН · 20:00 / СБ · 13:00',
+        image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        name: 'Илья Зайцев',
+        role: 'Contemporary · Experimental',
+        exp: '10 лет на сцене',
+        badge: 'STAGE ART',
+        bio: 'Участник современных танцевальных перформансов Петербурга. Учит управлять весом тела, мягко уходить в партер и проживать музыку.',
+        nextClass: 'ВТ · 19:30 / ВС · 14:00',
+        image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        name: 'Лера Громова',
+        role: 'Dancehall · Girly Vibe',
+        exp: '7 лет в танцах',
+        badge: 'ENERGY',
+        bio: 'Проходила классы у ямайских и европейских топов. На её тренировках атмосфера настоящей вечеринки — уйти без улыбки невозможно.',
+        nextClass: 'ПН · 21:00 / ЧТ · 19:30',
+        image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=80'
+      }
+    ];
+
+    // 4. ТАРИФЫ И АБОНЕМЕНТЫ
+    const pricingPlans = [
+      {
+        id: 'trial',
+        name: 'ПРОБНЫЙ КЛАСС',
+        classes: '1 занятие для новых гостей',
+        priceSelf: 500,
+        priceGift: 900,
+        perClassSelf: '500 ₽',
+        perClassGift: 'Разовый визит в подарок',
+        term: 'Действует 14 дней',
+        highlight: false,
+        badge: 'СТАРТ'
+      },
+      {
+        id: 'pack4',
+        name: 'БАЗА 4',
+        classes: '4 занятия на любые стили',
+        priceSelf: 3200,
+        priceGift: 3200,
+        perClassSelf: '800 ₽ / класс',
+        perClassGift: '800 ₽ / класс',
+        term: 'Срок действия 30 дней',
+        highlight: false,
+        badge: 'ЛЕГКО НАЧАТЬ'
+      },
+      {
+        id: 'pack8',
+        name: 'БАЗА 8',
+        classes: '8 занятий · выбор 70% учеников',
+        priceSelf: 5600,
+        priceGift: 5600,
+        perClassSelf: '700 ₽ / класс',
+        perClassGift: '700 ₽ / класс',
+        term: 'Срок действия 30 дней + заморозка',
+        highlight: true,
+        badge: 'ХИТ ПРОДАЖ'
+      },
+      {
+        id: 'unlim',
+        name: 'FULL BAZA UNLIM',
+        classes: 'Безлимит на все группы месяца',
+        priceSelf: 8900,
+        priceGift: 8900,
+        perClassSelf: 'от 445 ₽ / класс',
+        perClassGift: 'Полный доступ на 30 дней',
+        term: 'Срок действия 30 дней',
+        highlight: false,
+        badge: 'ДЛЯ ФАНАТОВ'
+      }
+    ];
+
+    // Состояние фильтров
+    let activeLevel = 'all';
+    let activeMood = 'all';
+    let activeDay = 'ПН';
+    let planMode = 'self';
+
+    // ==================== РЕНДЕР НАПРАВЛЕНИЙ ====================
+    function renderStyles() {
+      const grid = document.getElementById('stylesGrid');
+      const filtered = danceStyles.filter(item => {
+        const matchLevel = activeLevel === 'all' || item.levels.includes(activeLevel);
+        const matchMood = activeMood === 'all' || item.mood === activeMood;
+        return matchLevel && matchMood;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full p-8 rounded-3xl bg-baza-card border border-white/10 text-center space-y-3">
+            <div class="font-display font-bold text-xl">По такому сочетанию фильтров пока нет точного совпадения</div>
+            <p class="text-white/70 text-sm">Попробуй сбросить фильтр настроения — у нас много групп «С нуля».</p>
+            <button onclick="resetStyleFilters()" class="px-5 py-2.5 rounded-xl bg-baza-lime text-baza-dark font-bold text-xs uppercase">
+              Показать все направления
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(style => `
+        <article class="group rounded-3xl bg-baza-card border border-white/10 hover:border-baza-lime/60 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+          <div>
+            <div class="relative h-52 overflow-hidden">
+              <img src="${style.image}"
+                   onerror="this.onerror=null;this.src='https://placehold.co/600x400/131318/CCFF00?text=${encodeURIComponent(style.name)}';"
+                   alt="${style.name} в BAZA DANCE PLACE"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-baza-card via-baza-card/20 to-transparent"></div>
+              <div class="absolute top-3.5 left-3.5 flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-xl bg-baza-dark/85 backdrop-blur-md text-baza-lime text-[11px] font-extrabold uppercase tracking-wider">
+                  ${style.tag}
+                </span>
+                <span class="px-3 py-1 rounded-xl bg-white/15 backdrop-blur-md text-white text-[11px] font-bold">
+                  ${style.levelLabel}
+                </span>
+              </div>
+            </div>
+
+            <div class="p-6 pt-3">
+              <div class="text-xs font-bold text-baza-violet uppercase tracking-wider mb-1">${style.moodLabel}</div>
+              <h3 class="font-display font-extrabold text-xl text-white group-hover:text-baza-lime transition-colors">${style.name}</h3>
+              <p class="mt-2.5 text-sm text-white/70 leading-relaxed">${style.desc}</p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
+            <button onclick="openBookingModal({ style: '${style.name}' })"
+                    class="w-full py-3.5 px-4 rounded-2xl bg-white/10 group-hover:bg-baza-lime group-hover:text-baza-dark font-display font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+              <span>Попробовать стиль</span>
+              <span>→</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function resetStyleFilters() {
+      activeLevel = 'all';
+      activeMood = 'all';
+      updateFilterChipStyles();
+      renderStyles();
+    }
+
+    function updateFilterChipStyles() {
+      document.querySelectorAll('.level-chip').forEach(btn => {
+        const isActive = btn.dataset.level === activeLevel;
+        btn.className = isActive
+          ? 'level-chip active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-baza-lime text-baza-dark transition-all'
+          : 'level-chip px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-white hover:bg-white/10 border border-white/10 transition-all';
+      });
+      document.querySelectorAll('.mood-chip').forEach(btn => {
+        const isActive = btn.dataset.mood === activeMood;
+        btn.className = isActive
+          ? 'mood-chip active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-baza-violet text-white transition-all'
+          : 'mood-chip px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-white hover:bg-white/10 border border-white/10 transition-all';
+      });
+    }
+
+    document.getElementById('levelFilters').addEventListener('click', e => {
+      const btn = e.target.closest('.level-chip');
+      if (!btn) return;
+      activeLevel = btn.dataset.level;
+      updateFilterChipStyles();
+      renderStyles();
+    });
+
+    document.getElementById('moodFilters').addEventListener('click', e => {
+      const btn = e.target.closest('.mood-chip');
+      if (!btn) return;
+      activeMood = btn.dataset.mood;
+      updateFilterChipStyles();
+      renderStyles();
+    });
+
+    // ==================== РЕНДЕР РАСПИСАНИЯ ====================
+    function renderDayTabs() {
+      const container = document.getElementById('dayTabs');
+      const days = Object.keys(scheduleData);
+      container.innerHTML = days.map(day => {
+        const isActive = day === activeDay;
+        return `
+          <button onclick="selectDay('${day}')"
+                  class="px-5 py-3 rounded-2xl font-display font-extrabold text-xs sm:text-sm uppercase transition-all shrink-0 ${
+                    isActive
+                      ? 'bg-baza-dark text-baza-lime shadow-md scale-[1.02]'
+                      : 'bg-white text-baza-dark hover:bg-black/5 border border-black/10'
+                  }">
+            ${day}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDay(day) {
+      activeDay = day;
+      renderDayTabs();
+      renderScheduleList();
+    }
+
+    function renderScheduleList() {
+      const listEl = document.getElementById('scheduleList');
+      const hallFilter = document.getElementById('scheduleHallFilter').value;
+      const levelFilter = document.getElementById('scheduleLevelFilter').value;
+
+      const items = (scheduleData[activeDay] || []).filter(item => {
+        const matchHall = hallFilter === 'all' || item.hall === hallFilter;
+        const matchLevel = levelFilter === 'all' || item.level === levelFilter;
+        return matchHall && matchLevel;
+      });
+
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-8 rounded-3xl bg-white border border-black/10 text-center">
+            <div class="font-display font-bold text-lg">В этот день по выбранному фильтру классов нет</div>
+            <p class="text-sm text-black/60 mt-1">Выбери другой день недели или сбрось фильтр зала и уровня.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = items.map(cls => {
+        const lowSpots = cls.spots <= 3;
+        return `
+          <div class="p-5 sm:p-6 rounded-3xl bg-white border border-black/10 hover:border-baza-violet transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+              <!-- Время -->
+              <div class="font-display font-black text-2xl sm:text-3xl text-baza-dark tabular-nums w-24 shrink-0">
+                ${cls.time}
+              </div>
+
+              <!-- Инфо о классе -->
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-baza-dark text-baza-lime text-[11px] font-extrabold uppercase">
+                    ${cls.level}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-black/5 text-baza-dark/75 text-[11px] font-bold">
+                    ${cls.hall}
+                  </span>
+                </div>
+                <h3 class="font-display font-extrabold text-lg sm:text-xl text-baza-dark">${cls.style}</h3>
+                <div class="text-sm font-semibold text-black/65 mt-0.5">Хореограф: <span class="text-baza-dark font-bold">${cls.teacher}</span></div>
+              </div>
+            </div>
+
+            <!-- Свободные места и кнопка записи -->
+            <div class="flex items-center justify-between sm:justify-end gap-4 pt-3 sm:pt-0 border-t sm:border-t-0 border-black/10">
+              <div class="text-left sm:text-right">
+                <div class="inline-flex items-center gap-1.5 text-xs font-extrabold ${lowSpots ? 'text-rose-600' : 'text-emerald-700'} tabular-nums">
+                  <span class="w-2 h-2 rounded-full ${lowSpots ? 'bg-rose-500 animate-ping' : 'bg-emerald-500'}"></span>
+                  Осталось ${cls.spots} мест
+                </div>
+                <div class="text-[11px] text-black/50 font-medium">Пробное 500 ₽ / по абонементу</div>
+              </div>
+
+              <button onclick="openBookingModal({ style: '${cls.style} (${cls.teacher})', day: '${dayNamesFull[activeDay]}' })"
+                      class="px-5 py-3.5 rounded-2xl bg-baza-dark hover:bg-baza-violet text-white font-display font-bold text-xs uppercase tracking-wider transition-colors shrink-0">
+                Записаться →
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('scheduleHallFilter').addEventListener('change', renderScheduleList);
+    document.getElementById('scheduleLevelFilter').addEventListener('change', renderScheduleList);
+
+    // ==================== РЕНДЕР КОМАНДЫ ====================
+    function renderTeam() {
+      const grid = document.getElementById('teamGrid');
+      grid.innerHTML = teamMembers.map((member, index) => `
+        <div onclick="openTeacherModal(${index})"
+             class="cursor-pointer group rounded-3xl bg-baza-card border border-white/10 hover:border-baza-lime overflow-hidden transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+          <div class="relative aspect-[4/5] overflow-hidden">
+            <img src="${member.image}"
+                 onerror="this.onerror=null;this.src='https://placehold.co/500x625/131318/CCFF00?text=${encodeURIComponent(member.name)}';"
+                 alt="${member.name} — хореограф BAZA DANCE PLACE"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-baza-card via-baza-card/20 to-transparent"></div>
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-xl bg-baza-violet text-white text-[11px] font-extrabold uppercase tracking-wider">
+              ${member.badge}
+            </span>
+            <div class="absolute bottom-4 left-5 right-5">
+              <div class="text-xs font-bold text-baza-lime uppercase tracking-wider">${member.role}</div>
+              <h3 class="font-display font-extrabold text-xl text-white mt-0.5">${member.name}</h3>
+            </div>
+          </div>
+
+          <div class="p-5 pt-3 flex items-center justify-between border-t border-white/10">
+            <span class="text-xs text-white/60 font-semibold">${member.exp}</span>
+            <span class="text-xs font-extrabold text-baza-lime group-hover:translate-x-1 transition-transform">Вайб и классы →</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== РЕНДЕР ТАРИФОВ И КАЛЬКУЛЯТОР ====================
+    function setPlanMode(mode) {
+      planMode = mode;
+      const selfBtn = document.getElementById('planModeSelf');
+      const giftBtn = document.getElementById('planModeGift');
+
+      if (mode === 'self') {
+        selfBtn.className = 'px-4 py-2.5 rounded-xl bg-baza-dark text-white text-xs sm:text-sm font-bold transition-all';
+        giftBtn.className = 'px-4 py-2.5 rounded-xl text-baza-dark/70 hover:text-baza-dark text-xs sm:text-sm font-bold transition-all';
+      } else {
+        giftBtn.className = 'px-4 py-2.5 rounded-xl bg-baza-violet text-white text-xs sm:text-sm font-bold transition-all';
+        selfBtn.className = 'px-4 py-2.5 rounded-xl text-baza-dark/70 hover:text-baza-dark text-xs sm:text-sm font-bold transition-all';
+      }
+      renderPricing();
+    }
+
+    function renderPricing() {
+      const grid = document.getElementById('pricingGrid');
+      grid.innerHTML = pricingPlans.map(plan => {
+        const price = planMode === 'self' ? plan.priceSelf : plan.priceGift;
+        const perClass = planMode === 'self' ? plan.perClassSelf : plan.perClassGift;
+        const cardClass = plan.highlight
+          ? 'bg-baza-dark text-white border-2 border-baza-violet shadow-xl scale-[1.01]'
+          : 'bg-white text-baza-dark border border-black/10';
+
+        return `
+          <div class="rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all ${cardClass}">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-xl text-[11px] font-extrabold uppercase tracking-wider ${
+                  plan.highlight ? 'bg-baza-lime text-baza-dark' : 'bg-black/5 text-baza-dark'
+                }">
+                  ${planMode === 'gift' ? '🎁 СЕРТИФИКАТ' : plan.badge}
+                </span>
+              </div>
+
+              <h3 class="font-display font-black text-xl uppercase">${plan.name}</h3>
+              <p class="text-xs mt-1 ${plan.highlight ? 'text-white/70' : 'text-black/60'} font-semibold">${plan.classes}</p>
+
+              <div class="mt-6 pb-5 border-b ${plan.highlight ? 'border-white/15' : 'border-black/10'}">
+                <div class="font-display font-black text-3xl sm:text-4xl tabular-nums">
+                  ${price.toLocaleString('ru-RU')} ₽
+                </div>
+                <div class="text-xs font-bold mt-1 ${plan.highlight ? 'text-baza-lime' : 'text-baza-violet'}">
+                  ${perClass}
+                </div>
+              </div>
+
+              <div class="mt-4 text-xs font-medium ${plan.highlight ? 'text-white/75' : 'text-black/70'}">
+                • ${plan.term}<br />
+                • Единый доступ во все группы расписания
+              </div>
+            </div>
+
+            <button onclick="openBookingModal({ style: '${planMode === 'gift' ? 'Подарочный сертификат: ' : 'Абонемент: '}${plan.name} (${price.toLocaleString('ru-RU')} ₽)' })"
+                    class="mt-6 w-full py-3.5 rounded-2xl font-display font-bold text-xs uppercase tracking-wider transition-colors ${
+                      plan.highlight
+                        ? 'bg-baza-lime text-baza-dark hover:bg-white'
+                        : 'bg-baza-dark text-white hover:bg-baza-violet'
+                    }">
+              ${planMode === 'gift' ? 'Оформить в подарок' : 'Выбрать тариф'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateCalc(freq) {
+      document.querySelectorAll('.freq-btn').forEach(btn => {
+        const isCurrent = Number(btn.dataset.freq) === freq;
+        btn.className = isCurrent
+          ? 'freq-btn flex-1 lg:flex-initial px-4 py-3 rounded-2xl bg-baza-dark text-baza-lime text-xs sm:text-sm font-bold transition-all'
+          : 'freq-btn flex-1 lg:flex-initial px-4 py-3 rounded-2xl border border-black/15 text-xs sm:text-sm font-bold hover:border-baza-dark transition-all';
+      });
+
+      const rec = document.getElementById('calcRecommendation');
+      if (freq === 1) {
+        rec.innerHTML = 'При графике <strong>1 раз в неделю</strong> идеально подойдёт абонемент <strong>БАЗА 4 (3 200 ₽)</strong> — 800 ₽ за занятие и комфортный темп.';
+      } else if (freq === 2) {
+        rec.innerHTML = 'При графике <strong>2 раза в неделю</strong> оптимально взять абонемент <strong>БАЗА 8 (5 600 ₽)</strong> — всего 700 ₽ за класс и быстрый прогресс.';
+      } else {
+        rec.innerHTML = 'При графике <strong>3+ раза в неделю</strong> бери <strong>FULL BAZA UNLIM (8 900 ₽)</strong> — пробуй все 9 направлений без ограничений по цене от 445 ₽ за класс.';
+      }
+    }
+
+    // ==================== МОДАЛЬНЫЕ ОКНА ====================
+    function openBookingModal(options = {}) {
+      const modal = document.getElementById('bookingModal');
+      const formContainer = document.getElementById('bookingFormContainer');
+      const successState = document.getElementById('bookingSuccessState');
+
+      formContainer.classList.remove('hidden');
+      successState.classList.add('hidden');
+
+      if (options.style) {
+        document.getElementById('bookingStyleInput').value = options.style;
+      } else {
+        document.getElementById('bookingStyleInput').value = 'Пробное занятие (выберу стиль с админом)';
+      }
+
+      if (options.day) {
+        const daySelect = document.getElementById('bookingDayInput');
+        for (let opt of daySelect.options) {
+          if (opt.value === options.day) {
+            daySelect.value = options.day;
+            break;
+          }
+        }
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('bookingModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('bookingNameInput').value.trim();
+      const style = document.getElementById('bookingStyleInput').value.trim();
+      const day = document.getElementById('bookingDayInput').value;
+      const contact = document.getElementById('bookingContactInput').value.trim();
+
+      document.getElementById('bookingSuccessSummary').innerHTML = `
+        <strong>${name}</strong>, заявка на <strong>«${style}»</strong> (${day}) принята. Свяжемся с тобой по контакту <strong>${contact}</strong>.
+      `;
+
+      document.getElementById('bookingFormContainer').classList.add('hidden');
+      document.getElementById('bookingSuccessState').classList.remove('hidden');
+    });
+
+    function openTeacherModal(index) {
+      const member = teamMembers[index];
+      const modal = document.getElementById('detailModal');
+      const content = document.getElementById('detailModalContent');
+
+      content.innerHTML = `
+        <div class="flex flex-col sm:flex-row gap-5 items-start">
+          <img src="${member.image}"
+               onerror="this.onerror=null;this.src='https://placehold.co/300x360/131318/CCFF00?text=BAZA';"
+               alt="${member.name}"
+               class="w-28 h-32 sm:w-32 sm:h-40 rounded-2xl object-cover shrink-0 border border-white/15" />
+          <div>
+            <span class="px-2.5 py-1 rounded-lg bg-baza-lime/15 text-baza-lime text-xs font-extrabold uppercase">${member.badge}</span>
+            <h3 class="font-display font-black text-2xl mt-2">${member.name}</h3>
+            <div class="text-sm font-bold text-baza-violet mt-0.5">${member.role} · ${member.exp}</div>
+            <p class="text-sm text-white/80 mt-3 leading-relaxed">${member.bio}</p>
+          </div>
+        </div>
+        <div class="mt-6 p-4 rounded-2xl bg-baza-dark border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase text-white/50">Ближайшие классы в расписании</div>
+            <div class="text-sm font-extrabold text-baza-lime mt-0.5">${member.nextClass}</div>
+          </div>
+          <button onclick="closeDetailModal(); openBookingModal({ style: 'Класс к хореографу: ${member.name}' })"
+                  class="px-5 py-3 rounded-xl bg-baza-lime text-baza-dark font-display font-bold text-xs uppercase tracking-wider hover:bg-white transition-colors">
+            Записаться на класс →
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openShowreelModal() {
+      const modal = document.getElementById('detailModal');
+      const content = document.getElementById('detailModalContent');
+
+      content.innerHTML = `
+        <span class="px-3 py-1 rounded-xl bg-baza-violet text-white text-xs font-extrabold uppercase">АТМОСФЕРА BAZA DANCE PLACE</span>
+        <h3 class="font-display font-black text-2xl mt-3 uppercase">КАК ПРОХОДЯТ ЗАНЯТИЯ В ПИТЕРЕ</h3>
+        <div class="mt-4 space-y-3 text-sm text-white/80 leading-relaxed">
+          <div class="p-4 rounded-2xl bg-baza-dark border border-white/10">
+            <strong class="text-baza-lime block mb-1">1. Разминка и грув (15 мин)</strong>
+            Готовим тело к нагрузке, качаем базовую координацию и музыкальность, чтобы ушли зажимы.
+          </div>
+          <div class="p-4 rounded-2xl bg-baza-dark border border-white/10">
+            <strong class="text-baza-lime block mb-1">2. Разбор хореографии (35 мин)</strong>
+            Педагог подробно объясняет каждую восьмёрку, акценты и подачу — комфортно, даже если ты впервые в зале.
+          </div>
+          <div class="p-4 rounded-2xl bg-baza-dark border border-white/10">
+            <strong class="text-baza-lime block mb-1">3. Прогон под клубный свет и селект (10 мин)</strong>
+            Включаем атмосферный неон, танцуем по группам для поддержки друг друга и по желанию снимаем видео.
+          </div>
+        </div>
+        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+          <button onclick="closeDetailModal(); openBookingModal()"
+                  class="flex-1 py-3.5 rounded-xl bg-baza-lime text-baza-dark font-display font-bold text-xs uppercase tracking-wider">
+            Записаться на пробное · 500 ₽
+          </button>
+          <a href="https://vk.ru/baza_dance" target="_blank" rel="noopener noreferrer"
+             class="flex-1 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider text-center">
+            Смотреть видео в ВК ↗
+          </a>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Закрытие модалок по клику на фон или Escape
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeBookingModal();
+        closeDetailModal();
+      }
+    });
+
+    document.getElementById('bookingModal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeBookingModal();
+    });
+    document.getElementById('detailModal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeDetailModal();
+    });
+
+    // ==================== ИНТЕРАКТИВНЫЙ СВЕТОВОЙ ФОКУС В HERO ====================
+    const heroSection = document.getElementById('top');
+    const heroSpotlight = document.getElementById('heroSpotlight');
+    heroSection.addEventListener('mousemove', e => {
+      const rect = heroSection.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      heroSpotlight.style.background = `radial-gradient(650px circle at ${x}px ${y}px, rgba(108, 71, 255, 0.34), rgba(204, 255, 0, 0.11) 42%, transparent 72%)`;
+    });
+
+    // ==================== МОБИЛЬНОЕ МЕНЮ ====================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // ==================== АНИМАЦИЯ ПОЯВЛЕНИЯ БЛОКОВ ПРИ СКРОЛЛЕ ====================
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
+
+    // Первичный рендер всех интерактивных блоков
+    renderStyles();
+    renderDayTabs();
+    renderScheduleList();
+    renderTeam();
+    renderPricing();
+  </script>
+</body>
+</html>
