@@ -1,10 +1,3 @@
-@font-face {
-  font-family: Literata;
-  src: url(literata-heading.woff2) format("woff2");
-  font-weight: 520;
-  font-display: swap;
-}
-
 :root {
   --control: 36px;
 }
@@ -211,53 +204,52 @@
 }
 
 .benefits {
-  background: #102f3a;
-  color: #f2fcfd;
-  border-top: 1px solid #6eabb045;
-}
-.benefits-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.16fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2.5vw, 32px);
+  align-items: start;
+  color: #f2fcfd;
+  border-top: 1px solid #bce6e766;
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 18px 0 20px;
 }
-.benefits-grid li {
+.benefits li {
   display: grid;
-  grid-template-columns: 42px minmax(0, 1fr);
+  grid-template-columns: 28px minmax(0, 1fr);
   align-items: center;
-  gap: clamp(10px, 1.7vw, 24px);
-  padding: clamp(18px, 3vw, 38px) clamp(12px, 2vw, 30px);
+  gap: clamp(8px, 1.2vw, 15px);
 }
-.benefits-grid li + li {
-  border-left: 1px solid #a3cbd337;
+.benefits svg {
+  width: 28px;
+  height: 28px;
+  color: var(--sage);
 }
-.benefits-grid svg {
-  width: 42px;
-  height: 42px;
-  color: #bce6e7;
+.benefits strong {
+  display: block;
+  font-size: clamp(0.87rem, 1.25vw, 1rem);
+  font-weight: 700;
+  line-height: 1.3;
 }
-.benefits-grid h2 {
-  font: 800 clamp(0.94rem, 1.67vw, 1.3rem)/1.25 var(--font);
-  letter-spacing: -0.02em;
-}
-.benefits-grid p {
-  margin: 5px 0 0;
+.benefits p {
+  margin-top: 2px;
   color: #cee3e7;
-  font-size: clamp(0.79rem, 1.1vw, 0.91rem);
-  line-height: 1.45;
+  font-size: clamp(0.79rem, 1.1vw, 0.88rem);
+  line-height: 1.35;
 }
 
 .storefront-home {
   --home-surface: #edf5f6;
-  --home-heading: Literata, var(--display);
+}
+.storefront-home :is(.main-nav a, .hero .button) {
+  font-weight: 600;
 }
 .storefront-home :is(.offers, .home-catalog, .occasions) {
   background: var(--home-surface);
 }
 .storefront-home :is(#offers-title, #catalog-title, #occasion-title, #kitchen-title, #reviews-title, #people-title, #delivery-title) {
-  font: 520 clamp(2rem, 5.1vw, 4rem)/1.08 var(--home-heading);
-  letter-spacing: -0.034em;
+  font: 400 clamp(1.95rem, 4.2vw, 3.55rem)/1.08 var(--display);
+  letter-spacing: -0.02em;
 }
 .catalog-page {
   background: #eaf4f6;
@@ -740,13 +732,14 @@
 }
 .kitchen-recipe h3 {
   margin-top: 5px;
-  font-size: clamp(1.65rem, 2.65vw, 2.5rem);
-  line-height: 0.96;
+  font-size: clamp(1.4rem, 2.25vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.09;
   text-wrap: balance;
 }
 .kitchen-recipe-lead h3 {
-  max-width: 18ch;
-  font-size: clamp(2rem, 4.1vw, 4rem);
+  max-width: 20ch;
+  font-size: clamp(1.85rem, 3.35vw, 3.2rem);
 }
 .kitchen-recipe-arrow {
   position: absolute;
@@ -847,6 +840,7 @@
 }
 .review-card figcaption strong {
   font-size: 0.87rem;
+  font-weight: 560;
 }
 .review-card figcaption a {
   color: #47636c;
@@ -854,8 +848,8 @@
   text-underline-offset: 3px;
 }
 .review-card blockquote {
-  font: 700 clamp(1.36rem, 2vw, 1.82rem)/1.1 var(--display);
-  letter-spacing: -0.012em;
+  font: 400 clamp(1rem, 1.25vw, 1.125rem)/1.54 var(--font);
+  text-wrap: pretty;
 }
 .review-pages {
   display: flex;
@@ -1303,22 +1297,6 @@
     left: 74%;
     width: 170px;
   }
-  .benefits-grid {
-    grid-template-columns: 1fr;
-  }
-  .benefits-grid li {
-    grid-template-columns: 29px minmax(0, 1fr);
-    gap: 13px;
-    padding: 13px 1px;
-  }
-  .benefits-grid li + li {
-    border-left: 0;
-    border-top: 1px solid #a3cbd337;
-  }
-  .benefits-grid svg {
-    width: 29px;
-    height: 29px;
-  }
   #category-rail {
     grid-auto-columns: min(73%, 315px);
     gap: 9px;
@@ -1414,7 +1392,29 @@
     bottom: calc(74px + env(safe-area-inset-bottom, 0px));
   }
 }
+@media (max-width: 650px) {
+  .benefits {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0 0 7px;
+  }
+  .benefits li {
+    padding-block: 7px;
+  }
+  .benefits li + li {
+    border-top: 1px solid #a3cbd337;
+  }
+}
 @media (max-width: 375px) {
+  .hero-inner {
+    min-height: clamp(455px, calc(100svh - 160px), 615px);
+  }
+  .hero-copy .actions {
+    gap: 8px;
+  }
+  .hero-copy .button {
+    padding-inline: 0.7rem;
+  }
   .checkout-contact {
     grid-template-columns: 1fr;
     gap: 0;
@@ -1527,7 +1527,7 @@
     padding: 8px 8px 8px 12px;
   }
   .kitchen-recipe:not(.kitchen-recipe-lead) h3 {
-    font-size: clamp(1.26rem, 5vw, 1.62rem);
+    font-size: clamp(1.15rem, 4.6vw, 1.48rem);
     text-wrap: wrap;
   }
   .kitchen-recipe:not(.kitchen-recipe-lead) .kitchen-recipe-arrow {
@@ -1540,11 +1540,24 @@
   }
 }
 @media (max-width: 360px) {
+  .masthead {
+    --gutter: 12px;
+    column-gap: 6px;
+  }
   .masthead .logo {
-    gap: 6px;
-    font-size: 1.15rem;
+    gap: 4px;
+    font-size: 1rem;
   }
+  .masthead .brand-mark {
+    flex-basis: 24px;
+    width: 24px;
+    height: 28px;
   }
+  .masthead .brand-mark img {
+    width: 39px;
+    height: 39px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .kitchen-recipe img,
   .review-page::before {
@@ -1983,13 +1996,12 @@
 .reviews-section h2 {
   margin-bottom: clamp(15px, 2.4vw, 25px);
 }
+.storefront-home #reviews-title {
+  font-size: clamp(1.6rem, 3.15vw, 2.5rem);
+}
 .review-card {
   gap: 13px;
   padding: clamp(14px, 1.65vw, 22px);
-}
-.review-card blockquote {
-  font-size: clamp(1.24rem, 1.7vw, 1.58rem);
-  line-height: 1.16;
 }
 .review-avatar {
   flex-basis: 37px;
@@ -2011,7 +2023,7 @@
   margin-bottom: clamp(16px, 2.3vw, 32px);
 }
 .storefront-home #people-title {
-  font-size: clamp(1.7rem, 4vw, 3.1rem);
+  font-size: clamp(1.6rem, 3.15vw, 2.5rem);
   text-wrap: wrap;
 }
 .people-heading .team-quote {
@@ -2019,7 +2031,7 @@
 }
 .people-heading .team-quote blockquote {
   max-width: 52ch;
-  font: 700 clamp(1.2rem, 1.75vw, 1.55rem)/1.3 var(--display);
+  font: 450 clamp(1rem, 1.35vw, 1.18rem)/1.5 var(--font);
   text-wrap: pretty;
 }
 .people-heading .team-quote figcaption {
@@ -2146,11 +2158,11 @@
 }
 .recipe-library .recipe-card h2 {
   margin-top: 5px;
-  font-size: clamp(1.48rem, 2.37vw, 2.3rem);
+  font-size: clamp(1.4rem, 2.1vw, 2rem);
   text-wrap: balance;
 }
 .recipe-library .recipe-card:first-child h2 {
-  font-size: clamp(2rem, 4.2vw, 4rem);
+  font-size: clamp(1.85rem, 3.35vw, 3.2rem);
   max-width: 19ch;
 }
 .recipe-library-page .kitchen-help {
@@ -2184,7 +2196,9 @@
 }
 .recipe-detail-page .recipe-top h1 {
   margin: 0;
-  font-size: clamp(2.75rem, 5.4vw, 5.3rem);
+  font-size: clamp(2.5rem, 5.35vw, 4.95rem);
+  font-weight: 400;
+  line-height: 1.04;
   text-wrap: balance;
   overflow-wrap: normal;
 }
@@ -2320,7 +2334,7 @@
     gap: 10px;
   }
   .recipe-detail-page .recipe-top h1 {
-    font-size: clamp(2.45rem, 8.75vw, 3.75rem);
+    font-size: clamp(2.35rem, 9vw, 3.65rem);
   }
   .recipe-detail-page .recipe-main-photo {
     min-height: clamp(169px, 55vw, 310px);

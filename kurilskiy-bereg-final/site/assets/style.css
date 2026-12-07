@@ -5,20 +5,38 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Cormorant Garamond";
-  src: url(cormorant.ttf) format("truetype");
+  font-family: Lora;
+  src: url(lora-normal-latin.woff2) format("woff2");
   font-weight: 400;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Cormorant Garamond";
-  src: url(cormorant-bold.ttf) format("truetype");
-  font-weight: 700;
+  font-family: Lora;
+  src: url(lora-normal-cyrillic.woff2) format("woff2");
+  font-weight: 400;
   font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: Lora;
+  src: url(lora-italic-latin.woff2) format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: Lora;
+  src: url(lora-italic-cyrillic.woff2) format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 :root {
   --font: Manrope, Arial, sans-serif;
-  --display: "Cormorant Garamond", Georgia, serif;
+  --display: Lora, Georgia, serif;
   --ink: #112c35;
   --forest: #153b46;
   --deep: #0b2530;
@@ -46,7 +64,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 500 1rem/1.6 var(--font);
+  font: 400 1rem/1.6 var(--font);
   font-variant-numeric: tabular-nums;
 }
 body:has(dialog[open]) {
@@ -94,9 +112,9 @@ h1,
 h2,
 h3 {
   font-family: var(--display);
-  font-weight: 700;
-  line-height: 0.96;
-  letter-spacing: -0.028em;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 h2 {
@@ -278,7 +296,7 @@ small,
   gap: 11px;
   text-decoration: none;
   color: inherit;
-  font: 700 1.62rem/0.77 var(--display);
+  font: 600 1.42rem/0.95 var(--font);
   letter-spacing: -0.025em;
   flex: none;
 }
@@ -410,7 +428,7 @@ small,
       #10201d92 43%,
       #10201d0a 68%
     ),
-    linear-gradient(0deg, #10201de5, transparent 24%);
+    linear-gradient(0deg, #10201d 0%, #10201dcc 12%, transparent 39%);
 }
 .hero::after {
   content: "";
@@ -428,17 +446,15 @@ small,
   mask-image: linear-gradient(90deg, #000 0%, transparent 47%);
 }
 .hero-inner {
-  min-height: clamp(550px, 55vw, 690px);
-  display: flex;
+  min-height: clamp(420px, calc(100svh - 150px), 640px);
+  display: grid;
+  grid-template-rows: 1fr auto;
   align-items: center;
-  padding-block: 53px 48px;
+  padding-block: clamp(18px, 4vh, 42px) 0;
 }
 .hero-copy {
-  max-width: 590px;
-}
-.hero-copy .eyebrow {
-  color: #d2e3ba;
-  margin-bottom: 19px;
+  max-width: 690px;
+  padding-block: clamp(24px, 5vh, 55px);
 }
 .location::before {
   width: 7px;
@@ -447,17 +463,21 @@ small,
   opacity: 1;
 }
 .hero h1 {
-  font-size: clamp(4.6rem, 7.35vw, 7.25rem);
-  line-height: 0.85;
-  letter-spacing: -0.06em;
-  text-wrap: nowrap;
+  font-size: clamp(2.9rem, 5.6vw, 5.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
 }
-.hero-lead {
-  max-width: 390px;
-  margin: 25px 0;
-  color: #f0f3e8;
-  font-size: 1rem;
-  line-height: 1.68;
+.hero h1 em {
+  color: var(--sage);
+}
+.hero-assortment {
+  margin-top: clamp(11px, 2.3vh, 22px);
+  color: #e1edeb;
+  font-size: clamp(0.94rem, 1.35vw, 1.13rem);
+  line-height: 1.45;
+}
+.hero-copy .actions {
+  margin-block-start: clamp(16px, 3vh, 26px);
 }
 .hero-caption {
   display: flex;
@@ -1258,11 +1278,15 @@ small,
   padding: 15px;
 }
 .people-card h3 {
-  font-size: clamp(1.7rem, 2.75vw, 2.65rem);
-  margin-bottom: 4px;
+  font-family: var(--font);
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  font-weight: 560;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  margin-bottom: 3px;
 }
 .people-card span {
-  font-size: 0.79rem;
+  font-size: 0.8125rem;
   color: #d6e2d6;
 }
 .review-heading {
@@ -1561,9 +1585,6 @@ small,
   .header-phone {
     display: none;
   }
-  .hero h1 {
-    font-size: clamp(4.1rem, 8.2vw, 6rem);
-  }
   .product-grid {
     gap: 11px;
   }
@@ -1620,10 +1641,12 @@ small,
     gap: 5px;
   }
   .hero-inner {
-    min-height: 530px;
+    min-height: clamp(480px, calc(100svh - 160px), 615px);
     align-items: end;
-    padding-top: 154px;
-    padding-bottom: 24px;
+    padding-top: clamp(66px, 15svh, 128px);
+  }
+  .hero-copy {
+    padding-block: 0 23px;
   }
   .hero-image {
     object-position: 68% 35%;
@@ -1634,23 +1657,19 @@ small,
     background:
       linear-gradient(
         0deg,
-        #10221fe8 6%,
-        #10221fd5 31%,
-        #10221f70 62%,
+        #10221f 4%,
+        #10221fe8 30%,
+        #10221f9c 60%,
         transparent 94%
       ),
-      linear-gradient(90deg, #10221f5c, transparent 74%);
+      linear-gradient(90deg, #10221f8c, transparent 82%);
   }
   .hero h1 {
-    font-size: clamp(3.32rem, 9.7vw, 5rem);
+    font-size: clamp(1.85rem, 9.15vw, 3.6rem);
   }
-  .hero-copy .eyebrow {
-    margin-bottom: 13px;
-  }
-  .hero-lead {
-    font-size: 0.93rem;
-    margin: 17px 0;
-    max-width: 335px;
+  .hero-copy .button {
+    min-height: 44px;
+    padding-inline: 0.9rem;
   }
   .hero-caption {
     gap: 6px 13px;
@@ -1820,9 +1839,6 @@ small,
 @media (max-width: 380px) {
   .cart-label {
     display: none;
-  }
-  .hero h1 {
-    font-size: 2.99rem;
   }
   .button {
     padding-inline: 10px;
