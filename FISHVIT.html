@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FISHVIT — Улов к вашему ужину: без лишних хлопот в СПб и ЛО</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Warm modern gastro-market palette (minimal blue) */
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-soft: #F0EDE6;
+      --border: #E2DDD3;
+      --border-strong: #CEC7B8;
+
+      --ink: #1C232B;
+      --body: #363E47;
+      --muted: #6B6F76;
+
+      /* Primary CTA & warm appetizing accent */
+      --accent: #C25338;
+      --accent-hover: #A6412A;
+      --accent-soft: #FAF0ED;
+
+      /* Dark navy accent (sparingly, max ~10% of area, connecting to VK brand) */
+      --navy: #143347;
+
+      /* Calendar statuses */
+      --ok-bg: #EBF3F0;
+      --ok-fg: #2B6B5A;
+      --warn-bg: #FBF2E4;
+      --warn-fg: #A2681D;
+      --off-bg: #F0EDE6;
+      --off-fg: #8C8A84;
+
+      /* Typography */
+      --font-serif: 'Source Serif 4', Georgia, serif;
+      --font-sans: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Radii & Shadows */
+      --r-sm: 8px;
+      --r-md: 14px;
+      --r-lg: 20px;
+      --r-pill: 999px;
+      --shadow-sm: 0 2px 10px rgba(28, 35, 43, 0.04);
+      --shadow-md: 0 10px 28px rgba(28, 35, 43, 0.08);
+      --shadow-lg: 0 22px 54px rgba(28, 35, 43, 0.16);
+      --t: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--body);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--body);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      color: var(--ink);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: min(1320px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cartBounce {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.14); }
+      70% { transform: scale(0.96); }
+    }
+
+    .bounce { animation: cartBounce 0.38s ease; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ===================== 1. HEADER ===================== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 66px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .logo-slot {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--border-strong);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 21px;
+      letter-spacing: 0.02em;
+      color: var(--navy);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      white-space: nowrap;
+    }
+
+    .nav a {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--body);
+      transition: color var(--t);
+    }
+
+    .nav a:hover { color: var(--accent); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--r-pill);
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background var(--t), color var(--t), border-color var(--t), transform var(--t), box-shadow var(--t);
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(194, 83, 56, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 6px 18px rgba(194, 83, 56, 0.28);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--navy);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--navy);
+      background: var(--surface-soft);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--body);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    .btn-sm { padding: 7px 14px; font-size: 13px; }
+
+    .mobile-cart-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-pill);
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .burger {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 66px;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px;
+      z-index: 79;
+      box-shadow: var(--shadow-md);
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-nav.open { display: flex; }
+
+    .mobile-nav a {
+      padding: 12px 14px;
+      border-radius: var(--r-sm);
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .mobile-nav a:hover { background: var(--surface-soft); }
+
+    /* ===================== MAIN LAYOUT WITH RIGHT RAIL ===================== */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 304px;
+      gap: 28px;
+      align-items: start;
+      padding: 24px 0 64px;
+      transition: grid-template-columns var(--t);
+    }
+
+    .page-grid.rail-collapsed {
+      grid-template-columns: minmax(0, 1fr) 54px;
+    }
+
+    .main-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    /* ===================== RIGHT RAIL ===================== */
+    .rail {
+      position: sticky;
+      top: 86px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: calc(100vh - 102px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    .rail-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rail-collapse-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: var(--r-pill);
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: color var(--t), border-color var(--t);
+    }
+
+    .rail-collapse-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+
+    .page-grid.rail-collapsed .rail-body,
+    .page-grid.rail-collapsed .label-text { display: none; }
+
+    .rail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .cart-head h3 {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: var(--r-pill);
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 240px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      padding-right: 2px;
+    }
+
+    .cart-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .cart-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .cart-item-name { font-weight: 600; color: var(--ink); line-height: 1.3; }
+    .cart-item-unit { font-size: 12px; color: var(--muted); }
+
+    .cart-item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-pill);
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .stepper button {
+      border: none;
+      background: transparent;
+      width: 28px;
+      height: 26px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      transition: background var(--t);
+    }
+
+    .stepper button:hover { background: var(--surface-soft); }
+    .stepper span { min-width: 24px; text-align: center; font-size: 13px; font-weight: 600; }
+
+    .tasting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      background: var(--warn-bg);
+      border: 1px solid #ECD8B7;
+      border-radius: var(--r-sm);
+      font-size: 12px;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .tasting-row button { border: none; background: none; color: var(--accent); font-weight: 700; font-size: 12px; }
+
+    .weight-note {
+      font-size: 11.5px;
+      color: var(--warn-fg);
+      background: var(--warn-bg);
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    .slot-summary {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 9px 11px;
+      margin-bottom: 12px;
+      transition: border-color var(--t);
+    }
+
+    .slot-summary:hover { border-color: var(--navy); }
+
+    .slot-summary-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .slot-summary-val { font-size: 12.5px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+
+    .cart-total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cart-total-label { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .cart-total-val { font-size: 20px; font-weight: 700; color: var(--ink); }
+
+    .rail-nav-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .rail-nav-list { display: flex; flex-direction: column; gap: 2px; }
+
+    .rail-nav-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--body);
+      transition: background var(--t), color var(--t);
+    }
+
+    .rail-nav-list a:hover { background: var(--surface-soft); color: var(--accent); }
+
+    /* ===================== 2. HERO ===================== */
+    .hero {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 40px 40px 36px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      animation: fadeUp 0.45s ease both;
+    }
+
+    .hero-watermark {
+      position: absolute;
+      right: -24px;
+      bottom: -18px;
+      width: 340px;
+      height: 220px;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 660px; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .hero h1 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.12; margin-bottom: 14px; }
+    .hero p { font-size: 16px; color: var(--body); margin-bottom: 24px; max-width: 560px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ===================== 3. ADVANTAGES STRIP ===================== */
+    .advantages {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: -28px;
+    }
+
+    .adv-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .adv-icon {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+    }
+
+    .adv-item h4 { font-family: var(--font-sans); font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+    .adv-item p { font-size: 12.5px; color: var(--muted); }
+
+    /* ===================== SECTIONS COMMON ===================== */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 { font-size: clamp(24px, 3vw, 32px); }
+    .section-sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-hit { background: var(--accent-soft); color: var(--accent); border-color: #F0CFC5; }
+    .badge-new { background: var(--ok-bg); color: var(--ok-fg); border-color: #CBE2DA; }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: #ECD8B7; }
+    .badge-navy { background: #EDF1F4; color: var(--navy); border-color: #D1DCE3; }
+
+    /* ===================== 4. FEATURED 3 CARDS ===================== */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .prod-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform var(--t), box-shadow var(--t), border-color var(--t);
+    }
+
+    .prod-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+
+    .svg-canvas {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FAF8F4;
+      border-radius: var(--r-md);
+      overflow: hidden;
+    }
+
+    .svg-canvas svg { width: 100%; height: 100%; display: block; }
+
+    .prod-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .prod-title { font-family: var(--font-serif); font-size: 19px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+    .prod-meta { font-size: 13px; color: var(--muted); }
+
+    .prod-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price-block { display: flex; flex-direction: column; }
+    .price-main { font-size: 18px; font-weight: 700; color: var(--ink); }
+    .price-unit { font-size: 11.5px; color: var(--muted); }
+
+    /* ===================== 5. CATALOG ===================== */
+    .view-toggle {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--r-pill);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .view-toggle button {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: var(--r-pill);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all var(--t);
+    }
+
+    .view-toggle button.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+    .cat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 18px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform var(--t), box-shadow var(--t), border-color var(--t);
+    }
+
+    .cat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+    .cat-card h3 { font-size: 19px; color: var(--ink); }
+    .cat-card span.cat-count { font-size: 12.5px; color: var(--muted); }
+
+    .catalog-filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--body);
+      border-radius: var(--r-pill);
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all var(--t);
+    }
+
+    .pill-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .pill-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .catalog-items-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+    .item-row-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ===================== 6. TASTING ===================== */
+    .tasting-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .tasting-copy { max-width: 560px; }
+    .tasting-copy h2 { font-size: 26px; margin-bottom: 8px; }
+    .tasting-copy p { font-size: 14.5px; color: var(--body); }
+
+    /* ===================== 7. COMPACT RECIPES (COLLAPSED ON MAIN PAGE) ===================== */
+    .recipes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .recipe-compact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform var(--t), box-shadow var(--t), border-color var(--t);
+    }
+
+    .recipe-compact-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .recipe-mini-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .recipe-mini-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--r-pill);
+      padding: 3px 9px;
+    }
+
+    .recipe-mini-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ===================== 8 & 9. ULTRA-CONCISE 1-2-3 & DELIVERY ===================== */
+    .order-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .order-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-pill);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .order-pill-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .order-pill-arrow { color: var(--muted); margin-left: auto; font-size: 13px; }
+
+    .delivery-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: var(--r-md);
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pipeline-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 14px 18px;
+      font-size: 12.5px;
+      color: var(--body);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pipeline-node {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 5px 10px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .pipeline-arrow { color: var(--accent); font-weight: 700; }
+
+    /* ===================== 10. REVIEWS ===================== */
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--r-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-stars { color: var(--accent); letter-spacing: 2px; font-size: 14px; }
+
+    /* ===================== 11. FAQ ===================== */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; }
+
+    .faq-q {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: left;
+      padding: 16px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-a { display: none; padding: 0 20px 16px; font-size: 14px; color: var(--body); line-height: 1.55; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ===================== 12. SUBSCRIPTION STRIP ===================== */
+    .subscribe-band {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 26px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .subscribe-copy { max-width: 440px; }
+    .subscribe-copy h3 { font-size: 22px; margin-bottom: 6px; }
+    .subscribe-copy p { font-size: 13.5px; color: var(--muted); }
+
+    .subscribe-form { display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 280px; max-width: 500px; }
+    .sub-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .sub-row input[type="tel"] {
+      flex: 1;
+      min-width: 190px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-pill);
+      padding: 9px 16px;
+      font-size: 14px;
+      background: var(--surface);
+      outline: none;
+    }
+
+    .sub-row input[type="tel"]:focus { border-color: var(--accent); }
+    .sub-consent { display: inline-flex; align-items: flex-start; gap: 7px; font-size: 11.5px; color: var(--muted); cursor: pointer; }
+    .sub-channels { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+
+    /* ===================== 13. FOOTER ===================== */
+    .footer {
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      padding: 44px 0 90px;
+      color: var(--body);
+      font-size: 13.5px;
+    }
+
+    .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: 28px; margin-bottom: 24px; }
+
+    .footer h4 {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .footer ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .footer a:hover, .footer button.link-btn:hover { color: var(--accent); }
+
+    .link-btn { border: none; background: none; padding: 0; font-size: inherit; color: inherit; text-align: left; }
+
+    .footer-bottom {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ===================== MOBILE BOTTOM BAR ===================== */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 75;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      box-shadow: 0 -6px 20px rgba(28, 35, 43, 0.08);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ===================== MODALS & DRAWER ===================== */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(28, 35, 43, 0.52);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .backdrop.open { display: flex; }
+
+    .modal {
+      width: min(680px, 100%);
+      max-height: calc(100vh - 32px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .modal-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head h3 { font-size: 21px; }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+    }
+
+    .demo-banner {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 22px;
+      border-bottom: 1px solid #ECD8B7;
+    }
+
+    .stepper-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .stepper-tab {
+      border: none;
+      background: transparent;
+      padding: 11px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      transition: all var(--t);
+    }
+
+    .stepper-tab.active { color: var(--ink); background: var(--surface); border-bottom-color: var(--accent); }
+    .stepper-tab.done { color: var(--ok-fg); }
+
+    .modal-body { padding: 20px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+
+    .modal-foot {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cal-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); }
+    .cal-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+
+    .cal-grid-month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+    .cal-weekday { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding-bottom: 4px; }
+
+    .day-cell {
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 8px 4px;
+      text-align: center;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all var(--t);
+      font-size: 13px;
+    }
+
+    .day-cell.ok { background: var(--ok-bg); border-color: #C7E0D7; color: var(--ok-fg); }
+    .day-cell.warn { background: var(--warn-bg); border-color: #EAD4B0; color: var(--warn-fg); }
+    .day-cell.off { background: var(--off-bg); color: var(--off-fg); cursor: not-allowed; opacity: 0.72; }
+    .day-cell.selected { outline: 2px solid var(--accent); outline-offset: 1px; font-weight: 700; }
+    .day-cell .d-num { font-size: 14px; font-weight: 700; }
+
+    .slots-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+
+    .slot-btn {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-sm);
+      padding: 11px 10px;
+      background: var(--surface);
+      text-align: center;
+      transition: all var(--t);
+    }
+
+    .slot-btn strong { display: block; font-size: 14px; color: var(--ink); }
+    .slot-btn span { font-size: 11.5px; color: var(--ok-fg); }
+    .slot-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .slot-btn:disabled { background: var(--off-bg); border-color: var(--border); cursor: not-allowed; opacity: 0.7; }
+    .slot-btn:disabled span { color: var(--muted); }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+
+    .field input, .field textarea, .field select {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-sm);
+      padding: 10px 12px;
+      font-size: 14px;
+      background: var(--surface);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .field input:focus, .field textarea:focus { border-color: var(--accent); }
+
+    .radio-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-sm);
+      padding: 9px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      background: var(--surface);
+    }
+
+    .recipe-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .recipe-calc-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 12px 14px;
+      font-size: 13px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .recipe-calc-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .extra-list { font-size: 12.5px; color: var(--muted); padding-left: 16px; }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(28, 35, 43, 0.5);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer {
+      width: min(380px, 100%);
+      height: 100%;
+      background: var(--surface);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--r-pill);
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1140px) {
+      .nav { gap: 14px; }
+      .nav a { font-size: 13px; }
+    }
+
+    @media (max-width: 1080px) {
+      .page-grid, .page-grid.rail-collapsed { grid-template-columns: 1fr; }
+      .rail { display: none; }
+      .mobile-cart-pill { display: inline-flex; }
+      .mobile-bar { display: flex; }
+      .footer { padding-bottom: 100px; }
+    }
+
+    @media (max-width: 880px) {
+      .nav { display: none; }
+      .burger { display: inline-flex; }
+      .hero { padding: 26px 22px; }
+      .advantages, .featured-grid, .cat-grid, .recipes-grid, .order-pills, .reviews-grid, .catalog-items-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-grid, .slots-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .header-actions .btn-outline.schedule-desktop { display: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== 1. HEADER ===================== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="logo-slot" title="Слот под оригинальный логотип с ВК">Logo</span>
+        <span class="brand-wordmark">FISHVIT</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#featured">Товар дня</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#tasting">Дегустация</a>
+        <a href="#recipes">Меню и рецепты</a>
+        <a href="#delivery">Доставка</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-outline btn-sm schedule-desktop" onclick="openCalendarModal()">График доставки</button>
+        <button class="mobile-cart-pill tabular" onclick="openMobileCart()" aria-label="Открыть корзину">
+          Корзина: <strong id="hdrCartCount">1</strong>
+        </button>
+        <button class="burger" onclick="toggleMobileNav()" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#featured" onclick="closeMobileNav()">Товар дня</a>
+    <a href="#catalog" onclick="closeMobileNav()">Каталог</a>
+    <a href="#tasting" onclick="closeMobileNav()">Дегустация</a>
+    <a href="#recipes" onclick="closeMobileNav()">Меню и рецепты</a>
+    <a href="#delivery" onclick="closeMobileNav()">Доставка</a>
+    <button class="btn btn-outline" style="margin-top:8px;" onclick="closeMobileNav(); openCalendarModal();">График доставки</button>
+  </nav>
+
+  <!-- ===================== MAIN CONTENT + RIGHT RAIL ===================== -->
+  <div class="container page-grid" id="pageGrid">
+
+    <main class="main-col" id="top">
+
+      <!-- 2. HERO -->
+      <section class="hero">
+        <svg class="hero-watermark" viewBox="0 0 360 220" fill="none" aria-hidden="true">
+          <path d="M10 185C75 135 125 205 190 155C255 105 300 150 355 95" stroke="#E2DDD3" stroke-width="1.5"/>
+          <path d="M25 205C90 155 140 220 205 170C270 120 310 165 360 115" stroke="#E2DDD3" stroke-width="1.2"/>
+          <path d="M90 130C125 82 195 62 258 84C220 105 190 125 148 134" stroke="#E2DDD3" stroke-width="1.3"/>
+          <circle cx="295" cy="56" r="22" stroke="#E2DDD3" stroke-width="1.2"/>
+        </svg>
+
+        <div class="hero-content">
+          <div class="hero-eyebrow">Санкт-Петербург и Ленинградская область</div>
+          <h1>Улов к вашему ужину: без лишних хлопот в СПб и ЛО</h1>
+          <p>Отбирайте нужные фасовки, собирайте блюда из каталога и выбирайте окно доставки — оплата при получении.</p>
+          <div class="hero-cta">
+            <a href="#catalog" class="btn btn-primary">Собрать ужин</a>
+            <button class="btn btn-outline" onclick="openCalendarModal()">График доставки</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. HONEST ADVANTAGES STRIP -->
+      <section class="advantages" aria-label="Преимущества">
+        <div class="adv-item">
+          <div class="adv-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <div>
+            <h4>Свежие партии</h4>
+            <p>Комплектуем заказ под выбранную дату доставки</p>
+          </div>
+        </div>
+        <div class="adv-item">
+          <div class="adv-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
+          <div>
+            <h4>Удобная дата и окно</h4>
+            <p>Выбирайте день и свободный интервал заранее</p>
+          </div>
+        </div>
+        <div class="adv-item">
+          <div class="adv-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          </div>
+          <div>
+            <h4>Оплата при получении</h4>
+            <p>Наличными или картой курьеру без предоплаты</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. FEATURED: ТОВАР ДНЯ И НОВИНКИ -->
+      <section id="featured">
+        <div class="section-head">
+          <div>
+            <h2>Товар дня и новинки</h2>
+            <p class="section-sub">Позиции, с которых удобно начать заказ</p>
+          </div>
+        </div>
+        <div class="featured-grid" id="featuredGrid"></div>
+      </section>
+
+      <!-- 5. CATALOG -->
+      <section id="catalog">
+        <div class="section-head">
+          <div>
+            <h2>Каталог</h2>
+            <p class="section-sub">6 категорий — откройте любую или переключитесь на весь список</p>
+          </div>
+          <div class="view-toggle" role="tablist">
+            <button id="viewCatBtn" class="active" onclick="setCatalogView('categories')">По категориям</button>
+            <button id="viewAllBtn" onclick="setCatalogView('all')">Весь список</button>
+          </div>
+        </div>
+
+        <div id="catalogCategoriesView" class="cat-grid"></div>
+
+        <div id="catalogListView" style="display:none;">
+          <div class="catalog-filter-bar" id="catalogFilterBar"></div>
+          <div class="catalog-items-grid" id="catalogItemsGrid"></div>
+        </div>
+      </section>
+
+      <!-- 6. TASTING -->
+      <section id="tasting">
+        <div class="tasting-card">
+          <div class="tasting-copy">
+            <div class="badge badge-warn" style="margin-bottom:10px;">Состав, стоимость и порог бесплатного набора — Требует подтверждения</div>
+            <h2>Дегустация</h2>
+            <p>Добавьте запрос на дегустацию отдельной строкой в корзину. Условия участия, состав набора и порог бесплатного заказа уточняются у владельца магазина.</p>
+          </div>
+          <button class="btn btn-outline" id="tastingCtaBtn" onclick="toggleTasting()">Добавить запрос на дегустацию</button>
+        </div>
+      </section>
+
+      <!-- 7. COMPACT RECIPES (MODAL-DRIVEN) -->
+      <section id="recipes">
+        <div class="section-head">
+          <div>
+            <h2>Меню и рецепты</h2>
+            <p class="section-sub">Выберите нужное количество порций — необходимые упаковки сразу отправятся в корзину.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="openRecipeModal('toast-salmon')">Калькулятор блюд</button>
+        </div>
+        <div class="recipes-grid" id="recipesCompactGrid"></div>
+      </section>
+
+      <!-- 8. ULTRA-CONCISE HOW TO ORDER (1-2-3) -->
+      <section id="how-to-order" aria-label="Как заказать">
+        <div class="order-pills">
+          <div class="order-pill"><span class="order-pill-num">1</span><span>Выбор</span><span class="order-pill-arrow">→</span></div>
+          <div class="order-pill"><span class="order-pill-num">2</span><span>Окно и адрес</span><span class="order-pill-arrow">→</span></div>
+          <div class="order-pill"><span class="order-pill-num">3</span><span>Оплата при получении</span></div>
+        </div>
+      </section>
+
+      <!-- 9. DELIVERY ZONES & SCHEDULE -->
+      <section id="delivery">
+        <div class="delivery-banner">
+          <div style="max-width:560px;">
+            <h2 style="font-size:26px;margin-bottom:6px;">Зоны и график доставки</h2>
+            <p style="font-size:14.5px;color:var(--body);">Санкт-Петербург и Ленинградская область. Точное покрытие зон и тарифы уточняются у владельца магазина.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openCalendarModal()">Выбрать дату и окно</button>
+        </div>
+      </section>
+
+      <!-- 10. REVIEWS (STRICTLY NEAR BOTTOM ABOVE FAQ) -->
+      <section id="reviews">
+        <div class="section-head">
+          <div>
+            <h2>Отзывы</h2>
+            <p class="section-sub">Подготовленные шаблоны — заменим на реальные отзывы покупателей</p>
+          </div>
+          <a href="https://vk.ru/fishvit24" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Смотреть в ВКонтакте ↗</a>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p style="font-size:13.5px;color:var(--muted);">[Текст отзыва из ВК / Карт]</p>
+            <div style="margin-top:auto;font-size:12.5px;color:var(--ink);font-weight:600;">[Имя покупателя] <span style="color:var(--muted);font-weight:400;">• [Дата]</span></div>
+          </article>
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p style="font-size:13.5px;color:var(--muted);">[Текст отзыва из ВК / Карт]</p>
+            <div style="margin-top:auto;font-size:12.5px;color:var(--ink);font-weight:600;">[Имя покупателя] <span style="color:var(--muted);font-weight:400;">• [Дата]</span></div>
+          </article>
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p style="font-size:13.5px;color:var(--muted);">[Текст отзыва из ВК / Карт]</p>
+            <div style="margin-top:auto;font-size:12.5px;color:var(--ink);font-weight:600;">[Имя покупателя] <span style="color:var(--muted);font-weight:400;">• [Дата]</span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 11. FAQ (STRICTLY ABOVE FOOTER) -->
+      <section id="faq">
+        <div class="section-head">
+          <div><h2>Частые вопросы</h2></div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              <span>Как оплатить заказ?</span>
+              <span>−</span>
+            </button>
+            <div class="faq-a">Оплата происходит при получении заказа — наличными или банковской картой курьеру. Точные доступные способы подтверждаются при оформлении.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              <span>Можно ли заказать дегустацию?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">Да, вы можете добавить запрос на дегустацию отдельной строкой в корзине. Состав, стоимость и порог бесплатного набора требуют подтверждения у владельца.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              <span>Как узнать актуальное наличие?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">Оформите демо-заявку на нужные позиции или уточните наличие в сообществе ВКонтакте (vk.ru/fishvit24) — перед доставкой менеджер подтверждает состав и вес партии.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. OPTIONAL SUBSCRIPTION STRIP -->
+      <section id="subscribe" aria-label="Подписка на свежие привозы">
+        <div class="subscribe-band">
+          <div class="subscribe-copy">
+            <div class="badge badge-warn" style="margin-bottom:8px;">Опция на обсуждение с клиентом · демо</div>
+            <h3>Узнавайте о свежих привозах и дегустациях</h3>
+            <p>Спокойная встроенная полоса без всплывающих окон на первом экране — чтобы собирать контакты или переводить в соцсети.</p>
+          </div>
+
+          <form class="subscribe-form" onsubmit="submitSubscribe(event)">
+            <div class="sub-row">
+              <input type="tel" id="subPhone" placeholder="+7 (999) 000-00-00" />
+              <button type="submit" class="btn btn-primary btn-sm">Подписаться</button>
+            </div>
+            <label class="sub-consent">
+              <input type="checkbox" id="subConsent" required />
+              <span>Согласен(а) на обработку персональных данных и получение уведомлений (демо-согласие)</span>
+            </label>
+            <div class="sub-channels">
+              <span>Или удобнее в мессенджере:</span>
+              <a href="https://vk.ru/fishvit24" target="_blank" rel="noopener" class="btn btn-outline btn-sm">ВКонтакте ↗</a>
+              <button type="button" class="btn btn-outline btn-sm" onclick="showToast('Демо: здесь будет ссылка на Telegram-канал FISHVIT')">Telegram ↗</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===================== STICKY RIGHT RAIL (304px) ===================== -->
+    <aside class="rail" aria-label="Корзина и быстрая навигация">
+      <div class="rail-toggle-row">
+        <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);" class="label-text">Панель заказа</span>
+        <button class="rail-collapse-btn" onclick="toggleRail()" title="Свернуть или развернуть панель">
+          <span class="label-text">Свернуть</span> ⇄
+        </button>
+      </div>
+
+      <div class="rail-body" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="rail-card" id="railCartCard">
+          <div class="cart-head">
+            <h3>Ваша корзина</h3>
+            <span class="count-badge tabular" id="railCartCount">1</span>
+          </div>
+
+          <div class="cart-items" id="railCartItems"></div>
+
+          <div id="railTastingSlot"></div>
+          <div id="railWeightNote"></div>
+
+          <button class="slot-summary" onclick="openCalendarModal()">
+            <div class="slot-summary-label">
+              <span>Доставка</span>
+              <span style="color:var(--accent);">Изменить</span>
+            </div>
+            <div class="slot-summary-val tabular" id="railSlotText">24 декабря 2026, 10:00–13:00</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px;" id="railAddressHint">Адрес: указать на шаге 2</div>
+          </button>
+
+          <div class="cart-total-row">
+            <span class="cart-total-label">Итого (оплата при получении)</span>
+            <span class="cart-total-val tabular" id="railCartTotal">500 ₽</span>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%;" onclick="openCheckoutModal(2)">Оформить (оплата при получении)</button>
+        </div>
+
+        <div class="rail-card">
+          <div class="rail-nav-title">Быстрая навигация</div>
+          <nav class="rail-nav-list">
+            <a href="#featured">Товар дня и новинки</a>
+            <a href="#catalog">Каталог</a>
+            <a href="#tasting">Дегустация</a>
+            <a href="#recipes">Меню и рецепты</a>
+            <a href="#how-to-order">Как заказать</a>
+            <a href="#delivery">Доставка</a>
+            <a href="#reviews">Отзывы</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ===================== 13. FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand" style="margin-bottom:10px;">
+            <span class="logo-slot" title="Слот под оригинальный логотип с ВК">Logo</span>
+            <span class="brand-wordmark">FISHVIT</span>
+          </a>
+          <p style="font-size:13px;color:var(--muted);max-width:260px;">Улов к вашему ужину в Санкт-Петербурге и Ленинградской области. Оплата при получении.</p>
+        </div>
+        <div>
+          <h4>Навигация</h4>
+          <ul>
+            <li><a href="#featured">Товар дня</a></li>
+            <li><a href="#catalog">Каталог</a></li>
+            <li><a href="#tasting">Дегустация</a></li>
+            <li><a href="#recipes">Меню и рецепты</a></li>
+            <li><a href="#delivery">Доставка</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Контакты и ВК</h4>
+          <ul>
+            <li>Санкт-Петербург и ЛО</li>
+            <li><a href="https://vk.ru/fishvit24" target="_blank" rel="noopener">vk.ru/fishvit24 ↗</a></li>
+            <li style="color:var(--muted);">Телефон: [указать номер]</li>
+            <li style="color:var(--muted);">Telegram: [@username]</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Юридические документы</h4>
+          <ul>
+            <li><button class="link-btn" onclick="openDocModal('Политика конфиденциальности')">Политика конфиденциальности</button></li>
+            <li><button class="link-btn" onclick="openDocModal('Публичная оферта')">Публичная оферта</button></li>
+            <li><button class="link-btn" onclick="openDocModal('Согласие на обработку ПДн')">Согласие на ПДн</button></li>
+            <li><button class="link-btn" onclick="openDocModal('Реквизиты')">Реквизиты</button></li>
+            <li style="margin-top:6px;">
+              <button class="link-btn" style="color:var(--accent);font-weight:600;" onclick="openQualityModal()">Сообщить о проблеме с заказом</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pipeline-box" aria-label="Схема обработки заказа">
+        <span style="font-weight:700;color:var(--navy);margin-right:4px;">Обработка заказа:</span>
+        <span class="pipeline-node">База сайта</span>
+        <span class="pipeline-arrow">→</span>
+        <span class="pipeline-node">Уведомление в Telegram и Google Sheets (4 вкладки)</span>
+        <span class="pipeline-arrow">→</span>
+        <span class="pipeline-node">Лист курьера</span>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 FISHVIT — демонстрационный прототип витрины.</span>
+        <span>Часть цен и условий помечена «Требует подтверждения».</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== MOBILE STICKY BOTTOM BAR ===================== -->
+  <div class="mobile-bar">
+    <div>
+      <div style="font-size:11.5px;color:var(--muted);">В корзине: <strong id="mobBarCount">1</strong></div>
+      <div class="tabular" style="font-size:17px;font-weight:700;color:var(--ink);" id="mobBarTotal">500 ₽</div>
+    </div>
+    <button class="btn btn-primary" onclick="openMobileCart()">Корзина</button>
+  </div>
+
+  <!-- ===================== MOBILE CART DRAWER ===================== -->
+  <div class="drawer-backdrop" id="mobileCartDrawer" onclick="if(event.target===this) closeMobileCart()">
+    <div class="drawer">
+      <div class="cart-head">
+        <h3>Ваша корзина</h3>
+        <button class="close-btn" onclick="closeMobileCart()" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="cart-items" id="mobCartItems"></div>
+      <div id="mobTastingSlot"></div>
+      <div id="mobWeightNote"></div>
+      <button class="slot-summary" onclick="closeMobileCart(); openCalendarModal();">
+        <div class="slot-summary-label">
+          <span>Доставка</span>
+          <span style="color:var(--accent);">Изменить</span>
+        </div>
+        <div class="slot-summary-val tabular" id="mobSlotText">24 декабря 2026, 10:00–13:00</div>
+      </button>
+      <div class="cart-total-row">
+        <span class="cart-total-label">Итого</span>
+        <span class="cart-total-val tabular" id="mobCartTotal">500 ₽</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="closeMobileCart(); openCheckoutModal(2);">Оформить (оплата при получении)</button>
+    </div>
+  </div>
+
+  <!-- ===================== CALENDAR MODAL (#calendarModal — FULL MONTH DIRECTLY) ===================== -->
+  <div class="backdrop" id="calendarModal" onclick="if(event.target===this) closeCalendarModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="calModalTitle">
+      <div class="modal-head">
+        <h3 id="calModalTitle">Декабрь 2026 — график доставки</h3>
+        <button class="close-btn" onclick="closeCalendarModal()" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="demo-banner">Демонстрационное расписание — даты и интервалы показаны для примера</div>
+      <div class="modal-body" id="calendarModalBody"></div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" onclick="saveCalendarAndClose()">Сохранить окно</button>
+        <button class="btn btn-primary" onclick="closeCalendarModal(); openCheckoutModal(2);">Далее: адрес и контакты →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== RECIPE CALCULATOR MODAL ===================== -->
+  <div class="backdrop" id="recipeModal" onclick="if(event.target===this) closeRecipeModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="recipeModalTitle">
+      <div class="modal-head">
+        <h3 id="recipeModalTitle">Рецепт и расчёт упаковок</h3>
+        <button class="close-btn" onclick="closeRecipeModal()" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body" id="recipeModalBody"></div>
+      <div class="modal-foot" id="recipeModalFoot"></div>
+    </div>
+  </div>
+
+  <!-- ===================== 3-STEP CHECKOUT MODAL (ZONE SELECTION IN STEP 2) ===================== -->
+  <div class="backdrop" id="deliveryModal" onclick="if(event.target===this) closeCheckoutModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">Оформление заказа</h3>
+        <button class="close-btn" onclick="closeCheckoutModal()" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="demo-banner">Демонстрационное расписание — даты и интервалы показаны для примера</div>
+
+      <div class="stepper-bar" id="modalStepper">
+        <button class="stepper-tab" data-step="1" onclick="goModalStep(1)">1 · Дата и окно</button>
+        <button class="stepper-tab active" data-step="2" onclick="goModalStep(2)">2 · Адрес и контакты</button>
+        <button class="stepper-tab" data-step="3" onclick="goModalStep(3)">3 · Подтверждение</button>
+      </div>
+
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- ===================== QUALITY FEEDBACK MODAL ===================== -->
+  <div class="backdrop" id="qualityModal" onclick="if(event.target===this) closeQualityModal()">
+    <div class="modal" style="width:min(520px,100%);">
+      <div class="modal-head">
+        <h3>Сообщить о проблеме с заказом</h3>
+        <button class="close-btn" onclick="closeQualityModal()" aria-label="Закрыть">✕</button>
+      </div>
+      <form onsubmit="submitQualityForm(event)">
+        <div class="modal-body">
+          <div class="badge badge-warn">Опция на обсуждение · условия возврата согласуются с владельцем</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="qName">Ваше имя</label>
+              <input id="qName" type="text" placeholder="Имя" required />
+            </div>
+            <div class="field">
+              <label for="qPhone">Телефон</label>
+              <input id="qPhone" type="tel" placeholder="+7 (999) 000-00-00" required />
+            </div>
+            <div class="field full">
+              <label for="qOrder">Номер заказа (если есть)</label>
+              <input id="qOrder" type="text" placeholder="Например, FV-2026-1042" />
+            </div>
+            <div class="field full">
+              <label for="qText">Опишите вопрос</label>
+              <textarea id="qText" rows="3" placeholder="Что пошло не так с заказом или упаковкой?" required></textarea>
+            </div>
+            <div class="field full">
+              <label for="qPhoto">Фото (опционально)</label>
+              <input id="qPhoto" type="file" accept="image/*" />
+            </div>
+          </div>
+          <div id="qualitySuccess" style="display:none;background:var(--ok-bg);color:var(--ok-fg);padding:10px 12px;border-radius:var(--r-sm);font-size:13px;font-weight:600;">
+            Демо-обращение принято. В боевой версии оно сразу попадёт в Telegram владельцу.
+          </div>
+        </div>
+        <div class="modal-foot" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="closeQualityModal()">Закрыть</button>
+          <button type="submit" class="btn btn-primary btn-sm">Отправить (демо)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== LEGAL DOC DRAFT MODAL ===================== -->
+  <div class="backdrop" id="docModal" onclick="if(event.target===this) closeDocModal()">
+    <div class="modal" style="width:min(520px,100%);">
+      <div class="modal-head">
+        <h3 id="docModalTitle">Документ</h3>
+        <button class="close-btn" onclick="closeDocModal()" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="badge badge-warn">Черновик для заполнения</div>
+        <p style="font-size:14px;color:var(--body);" id="docModalBody"></p>
+      </div>
+      <div class="modal-foot" style="justify-content:flex-end;">
+        <button class="btn btn-outline btn-sm" onclick="closeDocModal()">Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Добавлено в корзину</div>
+
+  <script>
+    /* ===================== DATA ===================== */
+    const CATEGORIES = [
+      { id: "fish", name: "Рыба", desc: "Охлаждённая и замороженная", svg: "fish" },
+      { id: "shrimp", name: "Креветки", desc: "Северные и тигровые", svg: "shrimp" },
+      { id: "seafood", name: "Морепродукты", desc: "Кальмары, мидии, гребешок", svg: "seafood" },
+      { id: "caviar", name: "Икра и пресервы", desc: "Баночки и фасовки", svg: "caviar" },
+      { id: "cans", name: "Консервы", desc: "Включая обрезь лососёвых", svg: "cans" },
+      { id: "sets", name: "Дегустация", desc: "На пробу и наборы", svg: "sets" }
+    ];
+
+    const PRODUCTS = [
+      { id: "salmon-trim", cat: "cans", name: "Обрезь лососёвых в масле", weight: "500 г", unit: "банка", price: 500, weighted: false, confirmed: true, badge: "Товар дня", badgeType: "hit", featured: true, svg: "jar" },
+      { id: "shrimp-north", cat: "shrimp", name: "Креветки северные варено-мороженые", weight: "1 кг", unit: "кг", price: 1250, weighted: true, confirmed: false, badge: "Новинка", badgeType: "new", featured: true, svg: "shrimp" },
+      { id: "trout-fillet", cat: "fish", name: "Филе форели охлаждённое", weight: "1 кг", unit: "кг", price: 1890, weighted: true, confirmed: false, badge: "Новинка", badgeType: "new", featured: true, svg: "fish" },
+      { id: "cod-fillet", cat: "fish", name: "Филе трески порционное", weight: "1 кг", unit: "кг", price: 990, weighted: true, confirmed: false, badge: "Вес, предв.", badgeType: "warn", featured: false, svg: "fish" },
+      { id: "squid-box", cat: "seafood", name: "Кальмар командорский очищенный", weight: "коробка 1,5 кг", unit: "коробка", price: 1450, weighted: false, confirmed: false, badge: "Коробка", badgeType: "navy", featured: false, svg: "seafood" },
+      { id: "mussels-pack", cat: "seafood", name: "Мидии чилийские в полустворке", weight: "1 кг", unit: "кг", price: 890, weighted: true, confirmed: false, badge: "Вес, предв.", badgeType: "warn", featured: false, svg: "seafood" },
+      { id: "caviar-jar", cat: "caviar", name: "Икра красная зернистая", weight: "250 г", unit: "банка", price: 1950, weighted: false, confirmed: false, badge: "Баночка", badgeType: "navy", featured: false, svg: "caviar" },
+      { id: "tasting-set", cat: "sets", name: "Дегустационный набор «Знакомство»", weight: "состав уточняется", unit: "коробка", price: 0, weighted: false, confirmed: false, badge: "По запросу", badgeType: "warn", featured: false, svg: "sets" }
+    ];
+
+    const RECIPES = [
+      {
+        id: "toast-salmon",
+        title: "Тосты с обрезью лососёвых",
+        productId: "salmon-trim",
+        productShort: "Обрезь лососёвых, 500 г",
+        gramsPerPortion: 120,
+        packGrams: 500,
+        packLabel: "банка 500 г",
+        packPrice: 500,
+        extras: ["Хлеб на закваске или бриошь — 1 буханка", "Творожный сыр — 150 г", "Огурец свежий и укроп — по вкусу"],
+        svg: "toast"
+      },
+      {
+        id: "salad-shrimp",
+        title: "Салат с креветками",
+        productId: "shrimp-north",
+        productShort: "Креветки северные, 1 кг",
+        gramsPerPortion: 160,
+        packGrams: 1000,
+        packLabel: "1 кг",
+        packPrice: 1250,
+        extras: ["Микс-салат или руккола — 1 уп.", "Томаты черри — 200 г", "Авокадо — 1 шт."],
+        svg: "salad"
+      },
+      {
+        id: "pan-trout",
+        title: "Форель на сковороде с лимоном",
+        productId: "trout-fillet",
+        productShort: "Филе форели, 1 кг",
+        gramsPerPortion: 180,
+        packGrams: 1000,
+        packLabel: "1 кг",
+        packPrice: 1890,
+        extras: ["Сливочное масло — 40 г", "Лимон — 0,5 шт.", "Розмарин или тимьян"],
+        svg: "fish"
+      }
+    ];
+
+    const DEC_SCHEDULE = {
+      23: { status: "ok", label: "Доступно", slots: { "10:00–13:00": true, "13:00–16:00": true, "16:00–19:00": false } },
+      24: { status: "ok", label: "Доступно", slots: { "10:00–13:00": true, "13:00–16:00": true, "16:00–19:00": true } },
+      25: { status: "warn", label: "Мало мест", slots: { "10:00–13:00": false, "13:00–16:00": true, "16:00–19:00": false } },
+      26: { status: "ok", label: "Доступно", slots: { "10:00–13:00": true, "13:00–16:00": true, "16:00–19:00": true } },
+      27: { status: "off", label: "Нет доставки", slots: {} },
+      28: { status: "warn", label: "Мало мест", slots: { "10:00–13:00": false, "13:00–16:00": false, "16:00–19:00": true } },
+      29: { status: "ok", label: "Доступно", slots: { "10:00–13:00": true, "13:00–16:00": true, "16:00–19:00": true } },
+      30: { status: "warn", label: "Мало мест", slots: { "10:00–13:00": true, "13:00–16:00": false, "16:00–19:00": false } },
+      31: { status: "off", label: "Нет доставки", slots: {} }
+    };
+
+    /* ===================== SVG ART ===================== */
+    function getSvgArt(type) {
+      const arts = {
+        jar: `<svg viewBox="0 0 280 175" fill="none"><ellipse cx="140" cy="146" rx="72" ry="12" fill="#EDE7DC"/><rect x="82" y="54" width="116" height="88" rx="22" fill="#FFFFFF" stroke="#1C232B" stroke-width="2"/><rect x="90" y="72" width="100" height="58" rx="14" fill="#FAF0ED"/><path d="M98 95C116 86 138 102 158 92C170 86 178 90 184 94V120C184 124 180 126 176 126H104C100 126 98 124 98 120V95Z" fill="#C25338" opacity="0.85"/><rect x="92" y="36" width="96" height="20" rx="8" fill="#143347"/></svg>`,
+        cans: `<svg viewBox="0 0 280 175" fill="none"><ellipse cx="140" cy="146" rx="82" ry="12" fill="#EDE7DC"/><rect x="76" y="64" width="96" height="72" rx="18" fill="#FFFFFF" stroke="#1C232B" stroke-width="2"/><rect x="84" y="46" width="80" height="18" rx="7" fill="#143347"/><rect x="86" y="82" width="76" height="40" rx="10" fill="#C25338" opacity="0.85"/><circle cx="192" cy="112" r="32" fill="#FFFFFF" stroke="#1C232B" stroke-width="2"/><circle cx="192" cy="112" r="22" fill="#FAF0ED" stroke="#C25338" stroke-width="2"/></svg>`,
+        fish: `<svg viewBox="0 0 280 175" fill="none"><ellipse cx="140" cy="142" rx="92" ry="12" fill="#EDE7DC"/><path d="M56 96C88 54 156 48 206 84C218 76 232 66 244 62L234 94L246 124C232 120 218 110 206 102C156 138 88 132 56 96Z" fill="#FAF0ED" stroke="#1C232B" stroke-width="2" stroke-linejoin="round"/><path d="M74 96C106 72 152 68 186 92C154 114 108 116 74 96Z" fill="#C25338" opacity="0.82"/><circle cx="88" cy="88" r="4" fill="#143347"/></svg>`,
+        shrimp: `<svg viewBox="0 0 280 175" fill="none"><ellipse cx="140" cy="142" rx="84" ry="12" fill="#EDE7DC"/><path d="M84 114C66 86 84 52 124 48C168 44 202 68 198 104C194 128 172 138 150 132C136 128 134 114 146 108C158 102 164 90 156 80C146 68 122 72 112 88" fill="#C25338" opacity="0.86" stroke="#1C232B" stroke-width="2" stroke-linecap="round"/><circle cx="116" cy="70" r="3.5" fill="#143347"/></svg>`,
+        seafood: `<svg viewBox="0 0 280 175" fill="none"><ellipse cx="140" cy="144" rx="88" ry="12" fill="#EDE7DC"/><path d="M68 118C68 78 102 48 140 48C178 48 212 78 212 118C188 130 92 130 68 118Z" fill="#FFFFFF" stroke="#1C232B" stroke-width="2"/><circle cx="140" cy="100" r="18" fill="#FAF0ED" stroke="#C25338" stroke-width="2"/></svg>`,
+        caviar: `<svg viewBox="0 0 280 175" fill="none"><ellipse cx="140" cy="142" rx="76" ry="12" fill="#EDE7DC"/><ellipse cx="140" cy="112" rx="68" ry="26" fill="#143347" stroke="#1C232B" stroke-width="2"/><ellipse cx="140" cy="86" rx="68" ry="26" fill="#FFFFFF" stroke="#1C232B" stroke-width="2"/><circle cx="126" cy="86" r="8" fill="#C25338"/><circle cx="146" cy="84" r="8" fill="#C25338"/><circle cx="136" cy="94" r="8" fill="#A6412A"/></svg>`,
+        sets: `<svg viewBox="0 0 280 175" fill="none"><ellipse cx="140" cy="144" rx="92" ry="12" fill="#EDE7DC"/><rect x="64" y="64" width="152" height="72" rx="14" fill="#F0EDE6" stroke="#1C232B" stroke-width="2"/><rect x="82" y="80" width="44" height="40" rx="10" fill="#FFFFFF" stroke="#1C232B" stroke-width="1.6"/><circle cx="104" cy="100" r="10" fill="#C25338" opacity="0.85"/></svg>`,
+        toast: `<svg viewBox="0 0 320 175" fill="none"><ellipse cx="160" cy="142" rx="112" ry="14" fill="#EDE7DC"/><path d="M72 96C72 72 98 56 160 56C222 56 248 72 248 96C248 122 218 136 160 136C102 136 72 122 72 96Z" fill="#EBD8BE" stroke="#1C232B" stroke-width="2"/><path d="M108 92C126 78 152 102 174 86C192 74 206 84 214 94" stroke="#C25338" stroke-width="12" stroke-linecap="round" opacity="0.9"/></svg>`,
+        salad: `<svg viewBox="0 0 320 175" fill="none"><ellipse cx="160" cy="144" rx="98" ry="12" fill="#EDE7DC"/><path d="M78 82H242C236 126 204 140 160 140C116 140 84 126 78 82Z" fill="#FFFFFF" stroke="#1C232B" stroke-width="2"/><circle cx="122" cy="84" r="22" fill="#EBF3F0" stroke="#2B6B5A" stroke-width="1.6"/><circle cx="158" cy="76" r="24" fill="#FAF0ED" stroke="#C25338" stroke-width="1.8"/></svg>`
+      };
+      return arts[type] || arts.fish;
+    }
+
+    /* ===================== STATE ===================== */
+    const state = {
+      cart: { "salmon-trim": 1 },
+      tastingRequested: false,
+      catalogView: "categories",
+      activeCategory: "all",
+      activeRecipeId: "toast-salmon",
+      recipesPortions: { "toast-salmon": 2, "salad-shrimp": 2, "pan-trout": 2 },
+      customRecipeNote: "",
+      delivery: {
+        area: "spb",
+        day: 24,
+        slot: "10:00–13:00",
+        address: "",
+        zoneInfo: "",
+        entrance: "",
+        fio: "",
+        phone: "",
+        comment: "",
+        payment: "card",
+        submitted: false
+      },
+      modalStep: 2
+    };
+
+    /* ===================== HELPERS & RENDER ===================== */
+    function formatRub(n) { return n.toLocaleString("ru-RU") + " ₽"; }
+
+    function getCartStats() {
+      let count = 0, total = 0, hasWeighted = false;
+      const items = [];
+      for (const [id, qty] of Object.entries(state.cart)) {
+        if (qty <= 0) continue;
+        const p = PRODUCTS.find(x => x.id === id);
+        if (!p) continue;
+        count += qty;
+        total += p.price * qty;
+        if (p.weighted) hasWeighted = true;
+        items.push({ ...p, qty });
+      }
+      return { count, total, hasWeighted, items };
+    }
+
+    function renderBadge(type, text) {
+      const cls = type === "hit" ? "badge-hit" : type === "new" ? "badge-new" : type === "navy" ? "badge-navy" : "badge-warn";
+      return `<span class="badge ${cls}">${text}</span>`;
+    }
+
+    function renderControlForProduct(p) {
+      const qty = state.cart[p.id] || 0;
+      if (qty > 0) {
+        return `<div class="stepper"><button onclick="updateQty('${p.id}', -1)" aria-label="Уменьшить">−</button><span class="tabular">${qty}</span><button onclick="updateQty('${p.id}', 1)" aria-label="Увеличить">+</button></div>`;
+      }
+      return `<button class="btn btn-primary btn-sm" onclick="updateQty('${p.id}', 1)">В корзину</button>`;
+    }
+
+    function renderFeatured() {
+      const el = document.getElementById("featuredGrid");
+      el.innerHTML = PRODUCTS.filter(p => p.featured).map(p => `
+        <article class="prod-card">
+          <div>
+            <div class="svg-canvas" style="margin-bottom:12px;">${getSvgArt(p.svg)}</div>
+            <div class="prod-badges">${renderBadge(p.badgeType, p.badge)}${!p.confirmed ? renderBadge("warn", "Требует подтверждения") : ""}</div>
+            <h3 class="prod-title">${p.name}</h3>
+            <div class="prod-meta">${p.weight}</div>
+          </div>
+          <div class="prod-foot">
+            <div class="price-block"><span class="price-main tabular">${p.price ? formatRub(p.price) : "Уточняется"}</span><span class="price-unit">за ${p.unit}</span></div>
+            ${renderControlForProduct(p)}
+          </div>
+        </article>`).join("");
+    }
+
+    function renderCatalogCategories() {
+      const el = document.getElementById("catalogCategoriesView");
+      el.innerHTML = CATEGORIES.map(c => {
+        const count = PRODUCTS.filter(p => p.cat === c.id).length;
+        return `<button class="cat-card" onclick="openCategory('${c.id}')"><div class="svg-canvas">${getSvgArt(c.svg)}</div><div><h3>${c.name}</h3><span class="cat-count">${c.desc} · ${count} поз.</span></div></button>`;
+      }).join("");
+    }
+
+    function renderCatalogList() {
+      const bar = document.getElementById("catalogFilterBar");
+      bar.innerHTML = [
+        `<button class="pill-btn ${state.activeCategory === 'all' ? 'active' : ''}" onclick="setActiveCategory('all')">Все позиции</button>`,
+        ...CATEGORIES.map(c => `<button class="pill-btn ${state.activeCategory === c.id ? 'active' : ''}" onclick="setActiveCategory('${c.id}')">${c.name}</button>`)
+      ].join("");
+      const items = state.activeCategory === "all" ? PRODUCTS : PRODUCTS.filter(p => p.cat === state.activeCategory);
+      document.getElementById("catalogItemsGrid").innerHTML = items.map(p => `
+        <article class="item-row-card">
+          <div>
+            <div class="prod-badges">${renderBadge(p.badgeType, p.badge)}${!p.confirmed ? renderBadge("warn", "Требует подтверждения") : ""}</div>
+            <h3 class="prod-title" style="font-size:17px;">${p.name}</h3>
+            <div class="prod-meta">${p.weight} · единица: ${p.unit}${p.weighted ? " · сумма предварительная" : ""}</div>
+          </div>
+          <div class="prod-foot" style="padding-top:10px;">
+            <div class="price-block"><span class="price-main tabular">${p.price ? formatRub(p.price) : "По запросу"}</span><span class="price-unit">за ${p.unit}</span></div>
+            ${renderControlForProduct(p)}
+          </div>
+        </article>`).join("");
+    }
+
+    function renderRecipesCompact() {
+      const el = document.getElementById("recipesCompactGrid");
+      el.innerHTML = RECIPES.map(r => {
+        const portions = state.recipesPortions[r.id] || 2;
+        const packs = Math.ceil((portions * r.gramsPerPortion) / r.packGrams);
+        return `
+          <article class="recipe-compact-card">
+            <div>
+              <div class="svg-canvas" style="margin-bottom:12px;">${getSvgArt(r.svg)}</div>
+              <h3 style="font-size:19px;">${r.title}</h3>
+              <div class="recipe-mini-chips">
+                <span class="recipe-mini-chip"><i class="recipe-mini-dot"></i>${r.productShort}</span>
+                <span class="recipe-mini-chip tabular">${portions} порц. → ${packs} уп.</span>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm" style="width:100%;" onclick="openRecipeModal('${r.id}')">Открыть рецепт и расчёт</button>
+          </article>`;
+      }).join("");
+    }
+
+    function renderCartUI() {
+      const { count, total, hasWeighted, items } = getCartStats();
+      const itemsHtml = items.length === 0
+        ? `<div style="font-size:13px;color:var(--muted);padding:10px 0;">Корзина пуста. Добавьте продукты из каталога.</div>`
+        : items.map(item => `
+          <div class="cart-item">
+            <div class="cart-item-top">
+              <div><div class="cart-item-name">${item.name}</div><div class="cart-item-unit">${item.weight} · ${item.unit}${item.weighted ? " · предв." : ""}</div></div>
+              <strong class="tabular">${item.price ? formatRub(item.price * item.qty) : "—"}</strong>
+            </div>
+            <div class="cart-item-bottom">
+              <span style="font-size:11.5px;color:var(--muted);">${item.confirmed ? "Цена подтверждена" : "Требует подтверждения"}</span>
+              <div class="stepper"><button onclick="updateQty('${item.id}', -1)" aria-label="Уменьшить">−</button><span class="tabular">${item.qty}</span><button onclick="updateQty('${item.id}', 1)" aria-label="Увеличить">+</button></div>
+            </div>
+          </div>`).join("");
+
+      const tastingHtml = state.tastingRequested ? `<div class="tasting-row"><span>Запрос на дегустацию (0 ₽?)</span><button onclick="toggleTasting()">Убрать</button></div>` : "";
+      const weightHtml = hasWeighted ? `<div class="weight-note">Сумма для весовой продукции предварительная — уточняется после взвешивания.</div>` : "";
+      const slotText = `${state.delivery.day} декабря 2026, ${state.delivery.slot}`;
+      const addrHint = state.delivery.address ? `Адрес: ${state.delivery.address}` : `Адрес: указать на шаге 2`;
+
+      document.getElementById("railCartItems").innerHTML = itemsHtml;
+      document.getElementById("mobCartItems").innerHTML = itemsHtml;
+      document.getElementById("railTastingSlot").innerHTML = tastingHtml;
+      document.getElementById("mobTastingSlot").innerHTML = tastingHtml;
+      document.getElementById("railWeightNote").innerHTML = weightHtml;
+      document.getElementById("mobWeightNote").innerHTML = weightHtml;
+
+      document.getElementById("railSlotText").textContent = slotText;
+      document.getElementById("mobSlotText").textContent = slotText;
+      document.getElementById("railAddressHint").textContent = addrHint;
+
+      document.getElementById("railCartCount").textContent = count;
+      document.getElementById("hdrCartCount").textContent = count;
+      document.getElementById("mobBarCount").textContent = count;
+
+      const totalStr = formatRub(total);
+      document.getElementById("railCartTotal").textContent = totalStr;
+      document.getElementById("mobCartTotal").textContent = totalStr;
+      document.getElementById("mobBarTotal").textContent = totalStr;
+
+      const tBtn = document.getElementById("tastingCtaBtn");
+      if (tBtn) tBtn.textContent = state.tastingRequested ? "Дегустация добавлена ✓ (убрать)" : "Добавить запрос на дегустацию";
+    }
+
+    /* ===================== ACTIONS ===================== */
+    function updateQty(id, delta) {
+      const next = (state.cart[id] || 0) + delta;
+      if (next <= 0) delete state.cart[id]; else state.cart[id] = next;
+      renderFeatured(); renderCatalogList(); renderCartUI();
+      if (delta > 0) {
+        const badge = document.getElementById("railCartCount");
+        badge.classList.remove("bounce"); void badge.offsetWidth; badge.classList.add("bounce");
+        showToast("Добавлено в корзину");
+      }
+    }
+
+    function toggleTasting() { state.tastingRequested = !state.tastingRequested; renderCartUI(); showToast(state.tastingRequested ? "Запрос на дегустацию добавлен" : "Запрос на дегустацию убран"); }
+    function setCatalogView(v) { state.catalogView = v; document.getElementById("viewCatBtn").classList.toggle("active", v === "categories"); document.getElementById("viewAllBtn").classList.toggle("active", v === "all"); document.getElementById("catalogCategoriesView").style.display = v === "categories" ? "grid" : "none"; document.getElementById("catalogListView").style.display = v === "all" ? "block" : "none"; if (v === "all") renderCatalogList(); }
+    function openCategory(catId) { state.activeCategory = catId; setCatalogView("all"); document.getElementById("catalog").scrollIntoView({ behavior: "smooth", block: "start" }); }
+    function setActiveCategory(catId) { state.activeCategory = catId; renderCatalogList(); }
+    function toggleRail() { document.getElementById("pageGrid").classList.toggle("rail-collapsed"); }
+    function toggleFaq(btn) { const open = btn.parentElement.classList.toggle("open"); btn.querySelector("span:last-child").textContent = open ? "−" : "+"; }
+    function toggleMobileNav() { document.getElementById("mobileNav").classList.toggle("open"); }
+    function closeMobileNav() { document.getElementById("mobileNav").classList.remove("open"); }
+    function openMobileCart() { document.getElementById("mobileCartDrawer").classList.add("open"); }
+    function closeMobileCart() { document.getElementById("mobileCartDrawer").classList.remove("open"); }
+    function submitSubscribe(e) { e.preventDefault(); const phone = document.getElementById("subPhone").value.trim(); showToast(phone ? `Демо: номер ${phone} сохранён` : "Демо: подписка отмечена"); e.target.reset(); }
+    function openQualityModal() { document.getElementById("qualitySuccess").style.display = "none"; document.getElementById("qualityModal").classList.add("open"); }
+    function closeQualityModal() { document.getElementById("qualityModal").classList.remove("open"); }
+    function submitQualityForm(e) { e.preventDefault(); document.getElementById("qualitySuccess").style.display = "block"; }
+    function showToast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.remove("show"), 2200); }
+
+    /* ===================== RECIPE MODAL ===================== */
+    function openRecipeModal(recipeId) {
+      state.activeRecipeId = recipeId;
+      document.getElementById("recipeModal").classList.add("open");
+      renderRecipeModal();
+    }
+
+    function closeRecipeModal() { document.getElementById("recipeModal").classList.remove("open"); }
+
+    function changeModalRecipePortions(delta) {
+      const id = state.activeRecipeId;
+      state.recipesPortions[id] = Math.max(1, Math.min(20, (state.recipesPortions[id] || 2) + delta));
+      renderRecipeModal();
+      renderRecipesCompact();
+    }
+
+    function addRecipePacksFromModal() {
+      const r = RECIPES.find(x => x.id === state.activeRecipeId) || RECIPES[0];
+      const portions = state.recipesPortions[r.id] || 2;
+      const packs = Math.ceil((portions * r.gramsPerPortion) / r.packGrams);
+      state.cart[r.productId] = (state.cart[r.productId] || 0) + packs;
+      renderFeatured(); renderCatalogList(); renderCartUI();
+      showToast(`Добавлено в корзину: ${r.productShort} × ${packs}`);
+    }
+
+    function renderRecipeModal() {
+      const r = RECIPES.find(x => x.id === state.activeRecipeId) || RECIPES[0];
+      const prod = PRODUCTS.find(p => p.id === r.productId) || PRODUCTS[0];
+      const portions = state.recipesPortions[r.id] || 2;
+      const neededGrams = portions * r.gramsPerPortion;
+      const packs = Math.ceil(neededGrams / r.packGrams);
+      const cost = packs * r.packPrice;
+
+      document.getElementById("recipeModalTitle").textContent = r.title;
+      document.getElementById("recipeModalBody").innerHTML = `
+        <div class="recipe-tabs">
+          ${RECIPES.map(item => `<button class="pill-btn ${item.id === r.id ? 'active' : ''}" onclick="openRecipeModal('${item.id}')">${item.title}</button>`).join("")}
+        </div>
+        <div class="svg-canvas" style="max-height:170px;">${getSvgArt(r.svg)}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <span style="font-size:13.5px;font-weight:600;color:var(--ink);">Количество порций:</span>
+          <div class="stepper">
+            <button onclick="changeModalRecipePortions(-1)">−</button>
+            <span class="tabular" style="min-width:34px;">${portions}</span>
+            <button onclick="changeModalRecipePortions(1)">+</button>
+          </div>
+        </div>
+        <div class="recipe-calc-box tabular">
+          <div class="recipe-calc-line"><span>Позиция из каталога</span><strong>${prod.name}</strong></div>
+          <div class="recipe-calc-line"><span>Нужно по рецепту</span><strong>${neededGrams} г</strong></div>
+          <div class="recipe-calc-line"><span>К добавлению (целые упаковки)</span><strong>${packs} × ${r.packLabel}</strong></div>
+          <div class="recipe-calc-line" style="padding-top:6px;border-top:1px solid var(--border);"><span>Ориентир за упаковки</span><strong style="color:var(--accent);">${formatRub(cost)}</strong></div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:4px;">Докупить отдельно (вне ассортимента магазина):</div>
+          <ul class="extra-list">${r.extras.map(x => `<li>${x}</li>`).join("")}</ul>
+        </div>
+        <div class="field">
+          <label for="recipeCustomNote">Пожелание к блюду / заметка (опционально)</label>
+          <input id="recipeCustomNote" type="text" placeholder="Например, без укропа или разделить на 2 контейнера" value="${state.customRecipeNote}" oninput="state.customRecipeNote=this.value" />
+        </div>`;
+
+      document.getElementById("recipeModalFoot").innerHTML = `
+        <button class="btn btn-ghost" onclick="closeRecipeModal()">Закрыть</button>
+        <button class="btn btn-primary" onclick="addRecipePacksFromModal()">Добавить упаковки в корзину (${packs})</button>`;
+    }
+
+    /* ===================== FULL-MONTH CALENDAR MODAL (#calendarModal) ===================== */
+    function openCalendarModal() {
+      document.getElementById("calendarModal").classList.add("open");
+      renderCalendarModal();
+    }
+
+    function closeCalendarModal() { document.getElementById("calendarModal").classList.remove("open"); }
+
+    function selectCalDay(day) {
+      const info = DEC_SCHEDULE[day];
+      if (!info || info.status === "off") return;
+      state.delivery.day = day;
+      const firstFree = Object.entries(info.slots).find(([, free]) => free);
+      state.delivery.slot = firstFree ? firstFree[0] : "";
+      renderCalendarModal();
+    }
+
+    function selectCalSlot(slot) { state.delivery.slot = slot; renderCalendarModal(); }
+
+    function saveCalendarAndClose() {
+      renderCartUI();
+      closeCalendarModal();
+      showToast(`Выбрано окно: ${state.delivery.day} дек, ${state.delivery.slot}`);
+    }
+
+    function renderCalendarModal() {
+      const curInfo = DEC_SCHEDULE[state.delivery.day] || DEC_SCHEDULE[24];
+      const wds = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+      let cells = wds.map(w => `<div class="cal-weekday">${w}</div>`).join("") + `<div></div>`;
+      for (let d = 1; d <= 31; d++) {
+        const info = DEC_SCHEDULE[d] || { status: "off", label: "—" };
+        cells += `<button class="day-cell ${info.status} ${state.delivery.day === d ? 'selected' : ''}" ${info.status === 'off' ? 'disabled' : ''} onclick="selectCalDay(${d})"><span class="d-num">${d}</span></button>`;
+      }
+      const slotBtns = ["10:00–13:00", "13:00–16:00", "16:00–19:00"].map(s => {
+        const free = !!(curInfo.slots && curInfo.slots[s]);
+        return `<button class="slot-btn ${state.delivery.slot === s && free ? 'selected' : ''}" ${free ? '' : 'disabled'} onclick="selectCalSlot('${s}')"><strong class="tabular">${s}</strong><span>${free ? 'Свободно' : 'Занято'}</span></button>`;
+      }).join("");
+
+      document.getElementById("calendarModalBody").innerHTML = `
+        <div class="cal-legend">
+          <span><i class="cal-dot" style="background:var(--ok-fg);"></i>Доступно</span>
+          <span><i class="cal-dot" style="background:var(--warn-fg);"></i>Мало мест</span>
+          <span><i class="cal-dot" style="background:var(--off-fg);"></i>Нет доставки</span>
+        </div>
+        <div class="cal-grid-month tabular">${cells}</div>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:8px;">Интервалы на ${state.delivery.day} декабря 2026:</div>
+          <div class="slots-grid">${slotBtns}</div>
+        </div>`;
+    }
+
+    /* ===================== 3-STEP CHECKOUT MODAL (ZONE SELECTION IN STEP 2) ===================== */
+    function openCheckoutModal(step = 2) {
+      state.delivery.submitted = false;
+      state.modalStep = step;
+      document.getElementById("deliveryModal").classList.add("open");
+      renderCheckoutModal();
+    }
+
+    function closeCheckoutModal() { document.getElementById("deliveryModal").classList.remove("open"); }
+    function goModalStep(step) { state.delivery.submitted = false; state.modalStep = step; renderCheckoutModal(); }
+    function setArea(area) { state.delivery.area = area; renderCheckoutModal(); }
+
+    function saveStep2Fields() {
+      const a = document.getElementById("inpAddress"), e = document.getElementById("inpEntrance"), f = document.getElementById("inpFio"), p = document.getElementById("inpPhone"), c = document.getElementById("inpComment");
+      if (a) state.delivery.address = a.value.trim();
+      if (e) state.delivery.entrance = e.value.trim();
+      if (f) state.delivery.fio = f.value.trim();
+      if (p) state.delivery.phone = p.value.trim();
+      if (c) state.delivery.comment = c.value.trim();
+    }
+
+    function detectDemoZone() {
+      saveStep2Fields();
+      state.delivery.zoneInfo = state.delivery.address
+        ? `Зона для «${state.delivery.address}»: Требует подтверждения границ и тарифа.`
+        : "Введите адрес для проверки зоны.";
+      renderCheckoutModal();
+    }
+
+    function submitDemoOrder() { state.delivery.submitted = true; renderCartUI(); renderCheckoutModal(); }
+
+    function renderCheckoutModal() {
+      const step = state.modalStep;
+      document.querySelectorAll("#modalStepper .stepper-tab").forEach(t => {
+        const s = Number(t.dataset.step);
+        t.classList.toggle("active", s === step && !state.delivery.submitted);
+        t.classList.toggle("done", s < step || state.delivery.submitted);
+      });
+
+      const body = document.getElementById("modalBody");
+      const foot = document.getElementById("modalFoot");
+
+      if (state.delivery.submitted) {
+        body.innerHTML = `<div style="text-align:center;padding:12px 0;display:grid;gap:12px;justify-items:center;"><div class="badge badge-new">Заявка демонстрационная</div><h3 style="font-size:26px;">Заказ #FV-2026-1042 принят</h3><p style="font-size:14px;color:var(--body);max-width:440px;">Окно доставки: <strong>${state.delivery.day} декабря 2026, ${state.delivery.slot}</strong>. Оплата при получении.</p></div>`;
+        foot.innerHTML = `<span></span><button class="btn btn-primary" onclick="closeCheckoutModal()">Вернуться в магазин</button>`;
+        return;
+      }
+
+      if (step === 1) {
+        body.innerHTML = `<div style="display:grid;gap:12px;"><div style="font-size:14px;">Выбрано окно: <strong class="tabular">${state.delivery.day} декабря 2026, ${state.delivery.slot}</strong></div><button class="btn btn-outline" onclick="closeCheckoutModal(); openCalendarModal();">Открыть полный календарь декабря 2026</button></div>`;
+        foot.innerHTML = `<button class="btn btn-ghost" onclick="closeCheckoutModal()">Закрыть</button><button class="btn btn-primary" onclick="goModalStep(2)">Далее: адрес и контакты →</button>`;
+        return;
+      }
+
+      if (step === 2) {
+        const areaNote = state.delivery.area === "lo" ? "Ленинградская область — Требует подтверждения границ и тарифа." : "СПб в пределах КАД — Требует подтверждения.";
+        body.innerHTML = `
+          <div style="font-size:13px;background:var(--surface-soft);padding:10px 12px;border-radius:var(--r-sm);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span>Окно: <strong class="tabular">${state.delivery.day} декабря 2026, ${state.delivery.slot}</strong></span>
+            <button class="link-btn" style="color:var(--accent);font-weight:600;font-size:12.5px;" onclick="saveStep2Fields(); closeCheckoutModal(); openCalendarModal();">Изменить</button>
+          </div>
+          <div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;">
+              <button class="pill-btn ${state.delivery.area === 'spb' ? 'active' : ''}" onclick="saveStep2Fields(); setArea('spb')">СПб в пределах КАД</button>
+              <button class="pill-btn ${state.delivery.area === 'lo' ? 'active' : ''}" onclick="saveStep2Fields(); setArea('lo')">Ленинградская область</button>
+              <span class="badge badge-warn">Требует подтверждения</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);">${areaNote}</div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="inpFio">ФИО</label><input id="inpFio" type="text" placeholder="Иван Петров" value="${state.delivery.fio}" /></div>
+            <div class="field"><label for="inpPhone">Телефон</label><input id="inpPhone" type="tel" placeholder="+7 (999) 000-00-00" value="${state.delivery.phone}" /></div>
+            <div class="field full"><label for="inpAddress">Адрес доставки</label><div style="display:flex;gap:8px;flex-wrap:wrap;"><input id="inpAddress" style="flex:1;min-width:200px;" type="text" placeholder="Например, СПб, ул. …" value="${state.delivery.address}" /><button class="btn btn-outline btn-sm" type="button" onclick="detectDemoZone()">Проверить зону</button></div><span style="font-size:12px;color:var(--warn-fg);">${state.delivery.zoneInfo || "Зона и стоимость доставки: Требует подтверждения."}</span></div>
+            <div class="field full"><label for="inpEntrance">Подъезд / этаж / домофон</label><input id="inpEntrance" type="text" placeholder="Подъезд, этаж, домофон" value="${state.delivery.entrance}" /></div>
+            <div class="field full"><label for="inpComment">Комментарий</label><textarea id="inpComment" rows="2" placeholder="Пожелания по доставке">${state.delivery.comment}</textarea></div>
+          </div>`;
+        foot.innerHTML = `<button class="btn btn-ghost" onclick="saveStep2Fields(); goModalStep(1);">← Назад</button><button class="btn btn-primary" onclick="saveStep2Fields(); goModalStep(3)">Далее: подтверждение →</button>`;
+        return;
+      }
+
+      const { items, total, hasWeighted } = getCartStats();
+      body.innerHTML = `
+        <div style="display:grid;gap:12px;font-size:13.5px;">
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 14px;">
+            <div style="font-weight:700;color:var(--ink);margin-bottom:8px;">Состав заказа</div>
+            ${items.map(i => `<div style="display:flex;justify-content:space-between;padding:4px 0;"><span>${i.name} (${i.qty} × ${i.unit})</span><strong class="tabular">${i.price ? formatRub(i.price * i.qty) : "—"}</strong></div>`).join("")}
+            ${state.tastingRequested ? `<div style="display:flex;justify-content:space-between;padding:4px 0;color:var(--warn-fg);"><span>Запрос на дегустацию</span><strong>0 ₽?</strong></div>` : ""}
+            <div style="display:flex;justify-content:space-between;padding-top:8px;margin-top:6px;border-top:1px solid var(--border);font-size:15px;"><strong>Итого к оплате при получении</strong><strong class="tabular" style="color:var(--accent);">${formatRub(total)}</strong></div>
+            ${hasWeighted ? `<div style="font-size:11.5px;color:var(--warn-fg);margin-top:6px;">Сумма для весовой продукции предварительная — уточняется после взвешивания.</div>` : ""}
+          </div>
+          <div style="background:var(--surface-soft);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 14px;display:grid;gap:6px;">
+            <div><strong>Зона:</strong> ${state.delivery.area === "lo" ? "Ленинградская область" : "СПб в пределах КАД"} <span class="badge badge-warn">Требует подтверждения</span></div>
+            <div><strong>Дата и окно:</strong> <span class="tabular">${state.delivery.day} декабря 2026, ${state.delivery.slot}</span></div>
+            <div><strong>Адрес:</strong> ${state.delivery.address || "не указан"} ${state.delivery.entrance ? `(${state.delivery.entrance})` : ""}</div>
+            <div><strong>Получатель:</strong> ${state.delivery.fio || "—"} ${state.delivery.phone ? `· ${state.delivery.phone}` : ""}</div>
+            <div style="margin-top:6px;" class="radio-row">
+              <label class="radio-pill"><input type="radio" name="payMode" value="cash" ${state.delivery.payment === 'cash' ? 'checked' : ''} onchange="state.delivery.payment='cash'" /> Наличными</label>
+              <label class="radio-pill"><input type="radio" name="payMode" value="card" ${state.delivery.payment === 'card' ? 'checked' : ''} onchange="state.delivery.payment='card'" /> Картой курьеру (уточняется)</label>
+            </div>
+          </div>
+        </div>`;
+      foot.innerHTML = `<button class="btn btn-ghost" onclick="goModalStep(2)">← Назад</button><button class="btn btn-primary" onclick="submitDemoOrder()">Отправить демо-заявку</button>`;
+    }
+
+    function openDocModal(title) { document.getElementById("docModalTitle").textContent = title; document.getElementById("docModalBody").textContent = `Здесь размещается согласованный юридический текст раздела «${title}» для интернет-магазина FISHVIT (СПб и ЛО). В прототипе представлен черновик-заглушка.`; document.getElementById("docModal").classList.add("open"); }
+    function closeDocModal() { document.getElementById("docModal").classList.remove("open"); }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderFeatured(); renderCatalogCategories(); renderCatalogList(); renderRecipesCompact(); renderCartUI();
+    });
+  </script>
+</body>
+</html>
