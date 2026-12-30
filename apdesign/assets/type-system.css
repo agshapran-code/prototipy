@@ -1,0 +1,215 @@
+/* APDesign typography contract: one pair, one size per role, one palette per concept.
+   Logo and handwritten illustrative signature are identity artwork, not body type. */
+:root{
+ --ap-display:Playfair,Georgia,serif;--ap-sans:Golos,Arial,sans-serif;
+ --ap-h1:clamp(37px,5vw,72px);--ap-h2:clamp(30px,3.05vw,45px);
+ --ap-h3:clamp(21px,1.8vw,27px);--ap-body:16px;--ap-sub:18px;--ap-meta:13px;
+ --ap-ink:#302d2a;--ap-muted:#605b56;--ap-light:#f8f5ef;--ap-light-muted:#ded9d0;
+ --ap-cta:#3b3730;--ap-surface:#faf9f6;--ap-soft:#eeeae3;--ap-divider:#cfc8bf;
+}
+body{font-family:var(--ap-sans);font-size:var(--ap-body);line-height:1.55}
+body main{--ap-text:var(--ap-ink);--ap-secondary:var(--ap-muted)}
+body main :is(.hero,.leo-opening) h1,body main :is(.hero,.leo-opening) h1 span{font:400 var(--ap-h1)/1.08 var(--ap-display)!important;letter-spacing:-.045em!important;color:var(--ap-text)!important}
+body main h2,body main .section-title{font:400 var(--ap-h2)/1.13 var(--ap-display)!important;letter-spacing:-.032em!important;color:var(--ap-text)!important;text-wrap:balance}
+body main h3,body main .artwork strong,body main .idea-side figcaption strong{
+ font:400 var(--ap-h3)/1.2 var(--ap-display)!important;letter-spacing:-.025em!important;color:var(--ap-text)!important;text-wrap:balance
+}
+body main p:not(.label):not(.eyebrow):not(.value-overline):not(.hero-signature):not(.trust):not(.note):not(.furniture-scope):not(.hero-note){
+ font-family:var(--ap-sans)!important;font-size:var(--ap-body)!important;line-height:1.55!important;color:var(--ap-secondary)!important
+}
+body main :is(.eyebrow,.label,.value-overline,.leo-kicker,.hero-signature){
+ font:500 var(--ap-meta)/1.45 var(--ap-sans)!important;letter-spacing:.10em!important;text-transform:uppercase;color:var(--ap-secondary)!important
+}
+body main :is(.section-head>p,.lead,.leo-bottom p){white-space:normal!important;text-wrap:balance}
+body main .note,body main figcaption,body main :is(.artwork small,.idea-side figcaption small,.leo-idea-wide figcaption small,.service-hint,.review-editorial small){
+ font-family:var(--ap-sans)!important;font-size:var(--ap-meta)!important;line-height:1.45!important;color:var(--ap-secondary)!important
+}
+body main :is(.service-name,.service-heading){font:400 var(--ap-h3)/1.2 var(--ap-display)!important;letter-spacing:-.025em!important;color:var(--ap-text)!important}
+body main :is(.value-list strong,.benefit-copy .qa summary,.confidence-grid summary){font:500 var(--ap-sub)/1.35 var(--ap-sans)!important;color:var(--ap-text)!important;letter-spacing:0!important}
+body :is(button,a.button,a.outline,.package-cta,input,select,textarea){font-family:var(--ap-sans)}
+body main :is(.contact,.leo-opening,.process), body.character main{
+ --ap-text:var(--ap-light);--ap-secondary:var(--ap-light-muted)
+}
+body:not(.character):not(.leo-couture) main .process{--ap-text:var(--ap-ink);--ap-secondary:var(--ap-muted)}
+body main .artwork span{--ap-text:var(--ap-ink);--ap-secondary:var(--ap-muted)}
+body main #about :is(.about-rework-head .section-title,.about-text h2 span){white-space:normal!important}
+body main #about .about-text h2{text-wrap:balance}
+body main .author-value{padding:clamp(20px,2.3vw,34px);gap:clamp(20px,3vw,40px);--ap-text:var(--ap-ink);--ap-secondary:var(--ap-muted);background:var(--ap-soft);border-color:var(--ap-divider);color:var(--ap-text)}
+body.character main .author-value{--ap-text:var(--ap-light);--ap-secondary:var(--ap-light-muted)}
+body main .author-value .value-head{margin:0 0 9px;text-wrap:balance}
+body main .author-value .value-overline{margin-bottom:9px}
+body main .author-value .value-list{gap:9px}
+body main .author-value .value-list article{border-color:var(--ap-divider);padding-top:9px}
+body main .author-value .value-list strong{margin-bottom:3px}
+body main .author-value .value-sub{margin:0 0 16px}
+body main .author-value button{font:500 var(--ap-body)/1.25 var(--ap-sans);background:var(--ap-cta);border-color:var(--ap-cta);color:var(--ap-light)}
+body main .author-value button:hover{opacity:.88}
+body dialog h2{font:400 clamp(26px,2.5vw,34px)/1.15 var(--ap-display)!important;letter-spacing:-.03em}
+body dialog :is(p,label,input,textarea,select,button){font-family:var(--ap-sans)!important}
+body footer{font-family:var(--ap-sans)}
+body footer h3{font:500 var(--ap-sub)/1.3 var(--ap-sans)!important}
+body footer :is(p,a,small){font-family:var(--ap-sans);font-size:var(--ap-meta)}
+/* Four stages, titles and stage numbers read together. Two tidy rows on desktop. */
+body main #process{padding-block:clamp(30px,4vw,53px)!important}
+body main #process .section-head{margin-bottom:20px}
+body main #process :is(.steps,.process-grid){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,64px);margin:20px 0 0;padding:0!important;border:0}
+body main #process :is(.steps article,.process-grid article){display:block!important;min-width:0;padding:15px 0 17px!important;border-top:1px solid var(--ap-divider);border-bottom:0!important}
+body main #process .steps article{border-color:#cfc8bf55}
+body main #process h3{display:flex;align-items:baseline;gap:11px;margin:0 0 7px!important}
+body main #process h3 .stepnum{flex:0 0 25px;display:inline-block!important;margin:0!important;font:500 14px/1.2 var(--ap-sans)!important;color:var(--ap-secondary)!important;letter-spacing:0}
+body main #process h3 .step-title{display:inline!important;font:inherit!important;color:inherit!important;margin:0!important;min-width:0;text-wrap:balance}
+body main #process :is(.step,.steps article)>p{padding-left:36px;margin:0!important;max-width:none;color:var(--ap-secondary)!important}
+body main #process .trust,body main #process .trustline{display:flex;align-items:center;gap:10px;margin:17px 0 0!important;padding:14px 0 0!important;border-top:1px solid var(--ap-divider);background:none!important;color:var(--ap-text)!important;font:500 var(--ap-sub)/1.35 var(--ap-sans)!important;letter-spacing:0}
+body main #process .trustline p{font:500 var(--ap-sub)/1.35 var(--ap-sans)!important;color:var(--ap-text)!important;margin:0!important}
+body main #process .trustline svg{width:23px;height:23px;flex:none}
+body.leo-couture main #process .trust{border-color:#cfc8bf55}
+/* Leo: no pink or gold text islands. The motif and images provide colour, typography stays neutral. */
+body.leo-couture{
+ --ink:var(--ap-ink);--muted:var(--ap-muted);--wine:var(--ap-cta);--deep:var(--ap-cta);--paper:var(--ap-surface);--rose:var(--ap-soft);--line:var(--ap-divider);
+ --leo-accent:#b9a58d;
+}
+body.leo-couture .couture-header,body.leo-couture .private-switch{background:#292622;color:var(--ap-light)}
+body.leo-couture .couture-header nav a{color:var(--ap-light)}
+body.leo-couture main :is(.leo-opening,.process,.contact){color:var(--ap-light)}
+body.leo-couture .leo-opening .leo-feature figcaption,body.leo-couture .leo-about-caption,body.leo-couture .portfolio-teaser-photo>span{--ap-secondary:var(--ap-light);color:var(--ap-light)!important}
+body.leo-couture #about .anna-signoff{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}
+body.leo-couture #about .anna-signoff .anna-experience{margin:0}
+body.leo-couture #about .anna-signoff .anna-experience strong{font:400 var(--ap-h2)/1 var(--ap-display)}
+body.leo-couture #about .anna-signoff .anna-experience span{font:400 var(--ap-body)/1 var(--ap-sans)}
+body.leo-couture #about .anna-signoff .signature{font:400 clamp(31px,3.4vw,50px)/1 Calligraphy,Georgia,serif;color:var(--ap-muted);margin:0 10px 0 0}
+body.leo-couture #about .anna-personal-collage figcaption{color:var(--ap-light)!important}
+body.leo-couture main #services{background:var(--ap-surface)}
+body.leo-couture main #services .author-value{background:var(--ap-soft);border:0}
+body.leo-couture main #services .service-hint{color:var(--ap-muted)!important}
+body.leo-couture main .author-value button,body.leo-couture main .package-cta,body.leo-couture .leo-dock button,body.leo-couture .leo-dock a{background:var(--ap-cta)!important;border-color:var(--ap-cta)!important;color:var(--ap-light)!important}
+body.leo-couture .contact .button{background:var(--ap-light);border-color:var(--ap-light);color:var(--ap-cta)}
+body.leo-couture .leo-kicker,body.leo-couture .leo-kicker span{color:var(--ap-light-muted)!important}
+body.leo-couture .leo-dialog-visual{background:#3b3730;color:var(--ap-light)}
+body.leo-couture .leo-dialog-caption strong{color:var(--ap-light)!important;font-family:var(--ap-display)!important}
+body.leo-couture .cookie-actions button{border-color:var(--ap-cta);color:var(--ap-cta)}
+body.leo-couture .cookie-actions button[data-cookie=all]{background:var(--ap-cta);color:var(--ap-light)}
+/* Tasteful visual gallery: equal photos, no competing title sizes, no extra framed boxes. */
+html[data-leo-print=garden] body.leo-couture #ideas{--ap-text:var(--ap-light);--ap-secondary:var(--ap-light-muted)}
+html[data-leo-print=garden] body.leo-couture #ideas .idea-spread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.9vw,27px);align-items:stretch}
+html[data-leo-print=garden] body.leo-couture #ideas .idea-side{display:contents}
+html[data-leo-print=garden] body.leo-couture #ideas .idea-spread figure{display:flex;flex-direction:column;min-width:0;min-height:0;margin:0}
+html[data-leo-print=garden] body.leo-couture #ideas .idea-spread .image-button{display:block;position:relative;height:auto;aspect-ratio:4/3;min-height:0;width:100%;overflow:hidden}
+html[data-leo-print=garden] body.leo-couture #ideas .idea-spread .image-button img{position:absolute;inset:0;object-fit:cover;object-position:center;width:100%;height:100%}
+html[data-leo-print=garden] body.leo-couture #ideas .idea-spread figure figcaption{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;height:auto;min-height:86px;padding:13px 10px 10px;gap:5px;background:#302a24e8;flex:1}
+html[data-leo-print=garden] body.leo-couture #ideas .idea-spread figure figcaption :is(h3,strong){font:400 var(--ap-h3)/1.2 var(--ap-display)!important;white-space:normal!important;letter-spacing:-.025em!important}
+html[data-leo-print=garden] body.leo-couture #ideas .idea-spread figure figcaption small{display:block;text-align:left;max-width:none}
+body.leo-couture #ideas .idea-action{display:flex;justify-content:flex-end;margin-top:17px}
+html[data-leo-print=garden] body.leo-couture #ideas .idea-action .leo-link-action{color:var(--ap-light);text-decoration-color:var(--ap-light-muted)}
+/* Harmony: neutral text in the same type system; maintain its soft, light layout. */
+body:not(.leo-couture):not(.character) main .author-value{background:#eeeae6;border:0}
+body:not(.leo-couture):not(.character) main .author-value button{background:#4d514d;border-color:#4d514d}
+body:not(.leo-couture):not(.character) main .trustline{--ap-text:var(--ap-ink)}
+body:not(.leo-couture):not(.character) main .confidence-visual .benefit-copy .qa summary{font:500 var(--ap-sub)/1.35 var(--ap-sans)!important}
+@media(max-width:760px){
+ :root{--ap-h1:clamp(32px,9.4vw,47px);--ap-h2:clamp(29px,7.8vw,37px);--ap-h3:clamp(21px,5.8vw,25px);--ap-sub:17px;--ap-body:16px;--ap-meta:13px}
+ body main #process :is(.steps,.process-grid){grid-template-columns:1fr;margin-top:15px}
+ body main #process :is(.steps article,.process-grid article){padding:12px 0 13px!important}
+ body main #process .trust,body main #process .trustline{margin-top:10px!important}
+ body.leo-couture #about .anna-signoff{margin-top:14px}
+ html[data-leo-print=garden] body.leo-couture #ideas .idea-spread{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,86%);overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:5px}
+ html[data-leo-print=garden] body.leo-couture #ideas .idea-spread figure{scroll-snap-align:start;min-width:0}
+ html[data-leo-print=garden] body.leo-couture #ideas .idea-spread figure figcaption{min-height:80px}
+ body.leo-couture #ideas .idea-action{margin-top:12px}
+}
+/* Patina opens with a real authored interior instead of the portrait. */
+body.leo-couture .leo-opening .hero-interior,body.leo-couture .hero-interior-caption{display:none!important}
+html[data-leo-print=patina] body.leo-couture .leo-opening .hero-portrait,
+html[data-leo-print=patina] body.leo-couture .hero-portrait-caption{display:none!important}
+html[data-leo-print=patina] body.leo-couture .leo-opening .hero-interior,
+html[data-leo-print=patina] body.leo-couture .hero-interior-caption{display:block!important}
+html[data-leo-print=patina] body.leo-couture .leo-opening .leo-frame .hero-interior{object-position:50% 66%!important;left:30%;width:70%;right:0}
+html[data-leo-print=patina] body.leo-couture .leo-opening .leo-frame{background-size:cover,max(480px,44vw) auto;background-position:center,left center;background-image:linear-gradient(90deg,#28252260 0%,#2825227d 34%,#282522ef 54%,#282522 63%),var(--print-dark)}
+html[data-leo-print=patina] body.leo-couture .leo-opening .leo-intro{text-shadow:0 1px 10px #211c18b0}
+html[data-leo-print=patina] body.leo-couture .leo-opening .leo-feature figcaption{justify-content:flex-end;text-align:right}
+/* A compact switch, rather than two competing boxes, in Harmony's reference cards. */
+body:not(.leo-couture):not(.character) #ideas .idea-actions{display:flex;align-items:center;gap:15px;margin-top:9px}
+body:not(.leo-couture):not(.character) #ideas .idea-actions button{
+ min-height:32px;padding:4px 1px;border:0;border-bottom:1px solid transparent;border-radius:0;
+ background:transparent;color:var(--ap-muted);font:500 var(--ap-meta)/1.3 var(--ap-sans);box-shadow:none
+}
+body:not(.leo-couture):not(.character) #ideas .idea-actions button[aria-pressed=true]{background:transparent;color:var(--ap-ink);border-bottom-color:var(--ap-ink)}
+body:not(.leo-couture):not(.character) #ideas .idea-card figcaption{padding:6px 12px;font-size:var(--ap-meta);min-height:33px}
+body:not(.leo-couture):not(.character) #ideas .idea-card{border-color:#dcd7d2}
+body:not(.leo-couture):not(.character) #ideas .idea-body{padding:15px 15px 12px}
+body:not(.leo-couture):not(.character) #ideas .ideas-note{font-size:var(--ap-meta)!important}
+@media(max-width:760px){
+ html[data-leo-print=patina] body.leo-couture .leo-opening .leo-frame .hero-interior{left:0;width:100%;right:0;object-position:center 65%!important;mask-image:linear-gradient(180deg,transparent 2%,#000 35%);-webkit-mask-image:linear-gradient(180deg,transparent 2%,#000 35%)}
+ html[data-leo-print=patina] body.leo-couture .leo-opening .leo-frame{background-size:cover,cover;background-position:center}
+}
+/* Patina: texture fills the height with readable text, no exposed rectangular edges. */
+html[data-leo-print=patina] body.leo-couture .leo-opening .leo-frame{background-size:cover,auto 100%;background-image:linear-gradient(90deg,#28252288 0%,#2825229b 34%,#282522ef 54%,#282522 63%),var(--print-dark)}
+@media(max-width:760px){html[data-leo-print=patina] body.leo-couture .leo-opening .leo-frame{background-size:cover,cover}}
+/* Pearl, a deliberately lighter and more tactile direction. The source reference
+   appears as a large continuous swatch, never as another accent text colour. */
+body.leo-couture .pearl-brand,body.leo-couture .leo-opening .hero-pearl-photo,body.leo-couture .mood-experience{display:none!important}
+html[data-leo-print=pearl]{--print-light:url("leo-pearl-swatch.svg");--print-dark:url("leo-pearl-swatch.svg");--print-size:cover;--print-dark-size:cover;--print-tone:#eee9e9;--print-shadow:#38363a}
+html[data-leo-print=pearl] body.leo-couture{
+ --ap-ink:#333337;--ap-muted:#605b61;--ap-surface:#faf8f8;--ap-soft:#f0e9ec;--ap-divider:#d7ced2;--ap-cta:#39353c;
+ background-color:#f6f3f3;background-image:linear-gradient(90deg,#f8f5f5bc,#f8f5f5f5 17%,#f8f5f5f5 83%,#f8f5f5bc),var(--print-light);
+ background-position:center,center 38%;background-size:cover,cover
+}
+html[data-leo-print=pearl] body.leo-couture:not(.leo-portfolio-page) .couture-header{background:#fbf9f9;color:var(--ap-ink);border-color:var(--ap-divider)}
+html[data-leo-print=pearl] body.leo-couture:not(.leo-portfolio-page) .couture-header .leo-default-brand{display:none}
+html[data-leo-print=pearl] body.leo-couture:not(.leo-portfolio-page) .couture-header .pearl-brand{display:block!important}
+html[data-leo-print=pearl] body.leo-couture:not(.leo-portfolio-page) .couture-header nav a,
+html[data-leo-print=pearl] body.leo-couture:not(.leo-portfolio-page) .couture-header .header-cta{color:var(--ap-ink);border-color:var(--ap-ink)}
+html[data-leo-print=pearl] body.leo-couture:not(.leo-portfolio-page) .couture-header .header-cta:hover{background:var(--ap-cta);color:var(--ap-light)}
+html[data-leo-print=pearl] body.leo-couture main .leo-opening{
+ --ap-text:var(--ap-ink);--ap-secondary:var(--ap-muted);color:var(--ap-ink);
+ background-color:#f0e8e8;background-image:linear-gradient(90deg,#f9f6f5ac 0%,#f9f6f55e 48%,#f9f6f52a),var(--print-light);background-size:cover,cover;background-position:center,center 35%;
+}
+html[data-leo-print=pearl] body.leo-couture .leo-opening::before,html[data-leo-print=pearl] body.leo-couture .leo-opening::after{display:none}
+html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-stage.shell{
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;gap:clamp(25px,5vw,80px);
+ width:90%;max-width:1680px;margin:auto;min-height:0;height:auto;padding:clamp(30px,5vw,70px) 0
+}
+html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-stage .leo-intro{position:relative;inset:auto;grid-column:1;grid-row:1;z-index:3;padding:0;width:100%;min-height:0;justify-content:center;text-shadow:none}
+html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-kicker,html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-kicker span{color:var(--ap-muted)!important}
+html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-title-line{white-space:normal;text-wrap:balance}
+html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-feature{position:relative;inset:auto;grid-column:2;grid-row:1;z-index:1;align-self:center;height:auto;width:100%;margin:0;max-width:none;background:none}
+html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-frame{position:relative;height:clamp(440px,44vw,680px);min-height:0;background:none}
+html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-frame::after{display:none}
+html[data-leo-print=pearl] body.leo-couture .leo-opening .hero-portrait,
+html[data-leo-print=pearl] body.leo-couture .leo-opening .hero-interior{display:none!important}
+html[data-leo-print=pearl] body.leo-couture .leo-opening .hero-pearl-photo{display:block!important;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%!important;mask-image:none;-webkit-mask-image:none}
+html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-curtain{display:none}
+html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-feature figcaption{position:static;display:flex;justify-content:space-between;background:none;margin-top:9px;padding:0;color:var(--ap-ink)!important;--ap-secondary:var(--ap-ink)}
+html[data-leo-print=pearl] body.leo-couture main :is(.process,.contact){--ap-text:var(--ap-ink);--ap-secondary:var(--ap-muted);color:var(--ap-text);background-color:var(--ap-soft);background-image:linear-gradient(90deg,#faf8f8e7,#faf8f8f7),var(--print-light);background-size:cover,cover;background-position:center}
+html[data-leo-print=pearl] body.leo-couture main #process :is(.steps article,.trust){border-color:var(--ap-divider)}
+html[data-leo-print=pearl] body.leo-couture .contact .button{background:var(--ap-cta);border-color:var(--ap-cta);color:var(--ap-light)}
+/* An interactive lookbook: choose a mood and let the full image change. */
+html[data-leo-print=pearl] body.leo-couture #works .gallery{display:none}
+html[data-leo-print=pearl] body.leo-couture #works .mood-experience{display:block!important}
+html[data-leo-print=pearl] .mood-visual{display:block;position:relative;width:100%;height:clamp(360px,47vw,680px);border:0;background:#e8e1e2;overflow:hidden;padding:0;text-align:left}
+html[data-leo-print=pearl] .mood-visual img{width:100%;height:100%;object-fit:cover;object-position:center}
+html[data-leo-print=pearl] .mood-caption{position:absolute;bottom:0;left:0;right:0;padding:48px 24px 18px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;background:linear-gradient(transparent,#231f22d9);color:var(--ap-light)}
+html[data-leo-print=pearl] .mood-caption strong{font:400 var(--ap-h3)/1.2 var(--ap-display);color:var(--ap-light)}
+html[data-leo-print=pearl] .mood-caption small{font:400 var(--ap-meta)/1.3 var(--ap-sans);color:var(--ap-light)}
+html[data-leo-print=pearl] .mood-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+html[data-leo-print=pearl] .mood-controls button{min-width:0;padding:12px 8px;background:#faf7f7;color:var(--ap-ink);border:1px solid var(--ap-divider);display:flex;align-items:center;justify-content:center;gap:10px;font:500 var(--ap-body)/1.3 var(--ap-sans);min-height:48px}
+html[data-leo-print=pearl] .mood-controls button[aria-pressed=true]{border-color:var(--ap-cta);background:var(--ap-soft);box-shadow:inset 0 -2px var(--ap-cta)}
+html[data-leo-print=pearl] .mood-controls i{width:18px;height:18px;background:var(--swatch);flex:0 0 18px;border-radius:50%}
+@media(max-width:760px){
+ html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-stage.shell{display:flex;flex-direction:column;gap:20px;width:92%;padding:24px 0}
+ html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-stage .leo-intro{position:static;width:100%;padding:0}
+ html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-frame{height:clamp(340px,100vw,520px)}
+ html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-feature{width:100%}
+ html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-stage .leo-intro h1{margin:12px 0}
+ html[data-leo-print=pearl] .mood-visual{height:clamp(280px,75vw,440px)}
+ html[data-leo-print=pearl] .mood-controls{gap:5px}
+ html[data-leo-print=pearl] .mood-controls button{font-size:13px;padding:10px 3px;gap:4px}
+ html[data-leo-print=pearl] .mood-controls i{width:12px;height:12px;flex-basis:12px}
+}
+/* Keep the visual reveal gentle, not a disorienting full-page animation. */
+@media(prefers-reduced-motion:no-preference){
+ html[data-leo-print=pearl] .mood-visual img{animation:moodReveal .32s ease-out}
+ @keyframes moodReveal{from{opacity:.62;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}
+}
+html[data-leo-print=pearl] body.leo-couture .leo-opening{background-position:center,center}
+html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-feature figcaption{color:var(--ap-ink)!important}
+body:not(.leo-couture):not(.character) main .author-value button{background:#7c425b;border-color:#7c425b;color:#fff}

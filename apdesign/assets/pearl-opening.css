@@ -1,0 +1,38 @@
+/* Pearl — one generous image, dissolving into the textile rather than boxed in. */
+.pearl-editorial-details{display:none}
+html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-stage.shell{
+ width:100%;max-width:none;padding:0;gap:0;grid-template-columns:minmax(0,47fr) minmax(0,53fr);
+ align-items:stretch;min-height:0;isolation:isolate;
+}
+html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-stage .leo-intro{
+ padding:clamp(40px,5vw,90px) 0 clamp(40px,5vw,90px) 5vw;align-self:center;
+}
+html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-feature{
+ align-self:stretch;width:calc(100% + 7vw);margin-left:-7vw;display:flex;flex-direction:column;height:100%;padding:0;min-width:0;
+}
+html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-frame{
+ display:block;height:clamp(540px,52vw,810px);overflow:hidden;background:none;
+}
+html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-frame .hero-pearl-photo{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 65%!important;
+ mask-image:linear-gradient(90deg,transparent 0%,#000 25%,#000 100%);
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 25%,#000 100%);
+}
+html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-feature figcaption{display:none}
+html[data-leo-print=pearl] body.leo-couture main .leo-opening::before{
+ width:66%;mask-image:linear-gradient(90deg,#000 0%,#000 44%,transparent 100%);
+ -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 44%,transparent 100%)
+}
+@media(max-width:760px){
+ html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-stage.shell{display:flex;width:100%;padding:0;gap:0}
+ html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-stage .leo-intro{
+ padding:30px 5% 18px;align-self:stretch
+ }
+ html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-feature{width:100%;margin:0}
+ html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-frame{height:auto;aspect-ratio:4/5}
+ html[data-leo-print=pearl] body.leo-couture .leo-opening .leo-frame .hero-pearl-photo{
+ object-position:50% 62%!important;mask-image:linear-gradient(180deg,transparent 0%,#000 17%,#000 100%);
+ -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 17%,#000 100%)
+ }
+ html[data-leo-print=pearl] body.leo-couture main .leo-opening::before{width:100%;height:47%;mask-image:linear-gradient(#000 0%,#000 54%,transparent 100%);-webkit-mask-image:linear-gradient(#000 0%,#000 54%,transparent 100%)}
+}

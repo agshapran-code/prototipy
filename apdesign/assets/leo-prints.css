@@ -1,0 +1,408 @@
+/* Private print selection — identical client journey for each swatch. */
+html[data-leo-print="fur"]{--print-light:url("leo-textile-light.svg");--print-dark:url("leo-textile-dark.svg");--print-size:245px 270px;--print-dark-size:230px 290px;--print-tone:#f2f0eb;--print-shadow:#2b2824}
+html[data-leo-print="patina"]{--print-light:url("leo-patina-reference.jpg");--print-dark:url("leo-patina-reference.jpg");--print-size:420px 548px;--print-dark-size:420px 548px;--print-tone:#eee5dd;--print-shadow:#332720}
+html[data-leo-print="botanical"]{--print-light:url("leo-botanical-reference.jpg");--print-dark:url("leo-botanical-reference.jpg");--print-size:250px 345px;--print-dark-size:250px 345px;--print-tone:#eee3df;--print-shadow:#302425}
+/* Uniform, gently tinted fixed backdrop. Content has a soft vertical wash instead of side borders. */
+body.leo-couture{
+  background-color:var(--print-tone);
+  background-image:linear-gradient(0deg,#f4f1ebe0,#f4f1ebe0),var(--print-light);
+  background-attachment:fixed,fixed;
+  background-size:auto,var(--print-size);
+  background-repeat:no-repeat,repeat;
+  background-position:center,center;
+  overflow-x:clip;
+}
+.leo-couture main>section:not(.leo-opening):not(.process):not(.contact){
+  position:relative;isolation:isolate;background:transparent;
+}
+.leo-couture main>section:not(.leo-opening):not(.process):not(.contact)::before{
+  content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;
+  background:linear-gradient(180deg,transparent 0%,#f7f6f2d6 36px,#f7f6f2d6 calc(100% - 40px),transparent 100%);
+}
+.leo-couture .collection,.leo-couture .reassurance{background:transparent}
+.leo-couture main>section::after{pointer-events:none}
+.leo-couture .leo-opening{background:var(--print-shadow)}
+.leo-couture .leo-opening:before{background-image:var(--print-dark);background-size:var(--print-dark-size);opacity:.32}
+.leo-couture .leo-curtain{background-color:var(--print-shadow);background-image:linear-gradient(90deg,#211b16b0,#2e27209c),var(--print-dark);background-size:auto,var(--print-dark-size)}
+.leo-couture .process,.leo-couture .contact{background-color:var(--print-shadow);background-image:linear-gradient(90deg,#2b2420ec,#2b2420df 68%,#2b2420ba),var(--print-dark);background-size:auto,var(--print-dark-size);background-attachment:scroll,fixed}
+.leo-couture .private-switch a[aria-current=page]{font-weight:700;text-decoration:none;background:#f4f1e9;color:#302725;padding:2px 7px;border-radius:2px}
+/* The one photographic opening stays full-width; face has a separate clear right-hand zone. */
+.leo-couture .leo-opening .leo-stage .leo-intro{margin-left:0;width:49%;padding:45px 3% 40px 5%;align-items:flex-start;justify-content:center}
+.leo-couture .leo-opening .leo-frame{background:#23201d}
+.leo-couture .leo-opening .leo-frame .anna-warm{position:absolute;left:29%;right:0;top:0;bottom:0;width:71%;height:100%;object-fit:cover;object-position:48% 76%!important}
+.leo-couture .leo-opening .leo-frame::after{z-index:1;background:linear-gradient(90deg,#211e1b 0%,#211e1b 22%,#211e1be8 30%,#211e1b83 41%,#211e1b00 55%);pointer-events:none}
+.leo-couture .leo-opening .leo-feature figcaption{left:auto;right:5%;bottom:3%;background:#211e1b6e}
+.leo-couture .leo-opening .leo-stage .leo-intro h1{font-size:clamp(42px,5.05vw,94px);line-height:1.06;letter-spacing:-.055em}
+.leo-couture .leo-opening .leo-intro h1 .leo-title-line{letter-spacing:-.065em;white-space:nowrap}
+.leo-couture .leo-opening .leo-intro .leo-bottom p{text-wrap:balance}
+.leo-couture .leo-opening .leo-intro{animation:leoIntroIn .6s ease-out both}
+@keyframes leoIntroIn{from{transform:translateX(-12px);opacity:.4}to{transform:translateX(0);opacity:1}}
+/* Keep the approved gallery caption in a single line on every normal laptop width. */
+.leo-couture .collection .section-head{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:24px}
+.leo-couture .collection .section-head>p{max-width:none;white-space:nowrap;font-size:clamp(13px,1.25vw,18px);justify-self:end}
+@media(max-width:920px){.leo-couture .collection .section-head>p{white-space:normal;text-wrap:balance}}
+@media(max-width:760px){
+  body.leo-couture{background-image:linear-gradient(#f4f1ebd9,#f4f1ebd9),var(--print-light)}
+  .leo-couture main>section:not(.leo-opening):not(.process):not(.contact)::before{background:linear-gradient(180deg,transparent,#f7f6f2c9 22px,#f7f6f2c9 calc(100% - 24px),transparent)}
+  .leo-couture .leo-opening .leo-frame .anna-warm{left:0;right:0;width:100%;object-position:47% 75%!important}
+  .leo-couture .leo-opening .leo-stage .leo-intro{width:100%;padding:28px 5% 0;justify-content:flex-start}
+  .leo-couture .leo-opening .leo-frame::after{background:linear-gradient(180deg,#191715e2 0%,#191715c4 33%,#19171515 56%,#19171545 100%)}
+  .leo-couture .leo-opening .leo-stage .leo-intro h1{font-size:clamp(36px,9.7vw,64px);margin:16px 0}
+  .leo-couture .leo-opening .leo-feature figcaption{left:5%;right:auto;bottom:2.5%}
+  .leo-couture .collection .section-head>p{font-size:15px;white-space:normal;text-wrap:balance}
+}
+@media(prefers-reduced-motion:reduce){.leo-couture .leo-opening .leo-intro{animation:none!important}}
+/* Visual-first editorial feature. */
+.leo-couture #ideas{padding:45px 0 30px}
+.leo-couture #ideas .section-head{display:block;margin-bottom:20px}
+.leo-couture .leo-idea-wide{margin:0}
+.leo-couture .leo-idea-wide .image-button{display:block;width:100%;height:clamp(350px,43vw,670px);overflow:hidden}
+.leo-couture .leo-idea-wide img{width:100%;height:100%;object-fit:cover;object-position:center 54%}
+.leo-couture .leo-idea-wide figcaption{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:12px;padding:0 0 8px;color:var(--ink)}
+.leo-couture .leo-idea-wide figcaption h3{font-size:clamp(26px,2.6vw,40px);line-height:1.12;margin:0 0 5px}
+.leo-couture .leo-idea-wide figcaption small{font-size:13px;color:var(--muted)}
+.leo-couture .fromto{padding-top:40px}
+@media(max-width:760px){.leo-couture #ideas{padding:32px 0 22px}.leo-couture .leo-idea-wide .image-button{height:clamp(240px,75vw,400px)}.leo-couture .leo-idea-wide figcaption{align-items:flex-start;flex-direction:column;gap:8px}.leo-couture .fromto{padding-top:25px}}
+.leo-couture main{overflow-x:clip}
+body.leo-couture{background-image:linear-gradient(#f4f1ebc9,#f4f1ebc9),var(--print-light)}
+.leo-couture .leo-opening .leo-frame{background-color:#23201d;background-image:linear-gradient(#23201dd9,#23201dd9),var(--print-dark);background-size:auto,var(--print-dark-size)}
+.leo-couture .leo-opening .leo-frame .anna-warm{mask-image:linear-gradient(90deg,transparent 0%,#000 17%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 17%)}
+.leo-couture .leo-opening .leo-frame::after{background:linear-gradient(90deg,#211e1b81 0%,#211e1b64 24%,#211e1b61 37%,#211e1b00 54%)}
+@media(max-width:760px){
+ .leo-couture .leo-opening .leo-frame .anna-warm{mask-image:none;-webkit-mask-image:none}
+ .leo-couture .leo-opening .leo-frame::after{background:linear-gradient(180deg,#191715e2 0%,#191715c4 33%,#19171515 56%,#19171545 100%)}
+ body.leo-couture{background-image:linear-gradient(#f4f1ebd5,#f4f1ebd5),var(--print-light)}
+}
+/* The print is a continuous surface, not a picture frame around the layout. */
+body.leo-couture{background-image:linear-gradient(#f4f1ebdf,#f4f1ebdf),var(--print-light)}
+.leo-couture main>section:not(.leo-opening):not(.process):not(.contact)::before{content:none;display:none}
+.leo-couture .leo-works .artwork:nth-child(n){background:transparent;border:0;outline:none}
+.leo-couture .leo-works .artwork span{background:transparent;border:0;padding:12px 0 10px;min-height:0}
+.leo-couture .leo-works .artwork:hover{outline:none}
+.leo-couture .leo-reviews .review-editorial{border:0;padding-left:0}
+.leo-couture .leo-curtain{background-repeat:no-repeat;background-size:cover,cover;background-position:center}
+.leo-couture .fromto .compare[data-pair="eniteo"],.leo-couture .fromto .compare[data-pair="eniteo"] img{background:transparent}
+.leo-couture .fromto .compare[data-pair="eniteo"] .badge.left{left:max(10px,calc(50% - 245px))}
+.leo-couture .fromto .compare[data-pair="eniteo"] .badge.right{right:max(10px,calc(50% - 245px))}
+@media(max-width:760px){body.leo-couture{background-image:linear-gradient(#f4f1ebde,#f4f1ebde),var(--print-light)}}
+@media(min-width:761px){body.leo-couture{background-image:linear-gradient(#f4f1ebd3,#f4f1ebd3),var(--print-light)}}
+.leo-couture .leo-portfolio-teaser .kut-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}
+.leo-couture .leo-portfolio-teaser .portfolio-link{white-space:nowrap}
+.leo-couture .portfolio-teaser-photo{position:relative;display:block;height:clamp(320px,42vw,620px);overflow:hidden}
+.leo-couture .portfolio-teaser-photo img{width:100%;height:100%;object-fit:cover;object-position:center 59%;display:block}
+.leo-couture .portfolio-teaser-photo span{position:absolute;bottom:12px;right:14px;font-size:13px;background:#201d1ac4;color:white;padding:5px 10px}
+.leo-dock{position:fixed;bottom:20px;right:24px;z-index:12;display:flex;gap:8px;align-items:center;visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .22s,transform .22s,visibility .22s}
+.leo-dock.shown{visibility:visible;opacity:1;transform:translateY(0)}
+.leo-dock button,.leo-dock a{display:grid;place-items:center;border-radius:999px;background:#29241f;color:#fff;font-size:13px;min-height:43px;padding:9px 18px;border:1px solid #c5b59c;text-decoration:none;box-shadow:0 3px 12px #30291e24;cursor:pointer}
+.leo-dock a{font-size:23px;width:43px;padding:0;line-height:1}
+.leo-dock button:hover,.leo-dock a:hover{background:#514739}
+@media(max-width:760px){.leo-couture .leo-portfolio-teaser .kut-head{display:block}.leo-couture .leo-portfolio-teaser .portfolio-link{margin-top:9px}.leo-couture .portfolio-teaser-photo{height:clamp(260px,82vw,450px)}.leo-dock{bottom:12px;right:12px}.leo-dock button{font-size:12px;padding:8px 13px}.leo-dock a{width:40px;min-height:40px}}
+@media(prefers-reduced-motion:reduce){.leo-dock{transition:none}}
+/* Avoid visible repeated rectangular joins in the two uploaded swatch references. */
+html[data-leo-print="patina"],html[data-leo-print="botanical"]{--print-size:cover;--print-dark-size:cover}
+.leo-couture .leo-works,.leo-couture .deck-thumbs,.leo-couture .project-picker{scrollbar-width:none}
+.leo-couture .leo-works::-webkit-scrollbar,.leo-couture .deck-thumbs::-webkit-scrollbar,.leo-couture .project-picker::-webkit-scrollbar{display:none}
+.leo-couture h2,.leo-couture h3{text-wrap:balance}
+.leo-couture main p{text-wrap:pretty}
+
+/* A restrained editorial CTA and an architectural drawing, not a photographic popup. */
+.leo-couture .leo-kicker{font-family:Golos,Arial,sans-serif;font-size:clamp(12px,1.05vw,15px);font-weight:400;letter-spacing:.16em;color:#f3ead9}
+.leo-couture .leo-opening .leo-intro h1 .leo-title-line{font-family:Playfair,Georgia,serif;font-style:normal;font-weight:400;letter-spacing:-.055em}
+.leo-couture .leo-opening .leo-actions .button{
+  border:1px solid #d9c9ae;border-radius:0;background-color:#332c24;
+  background-image:linear-gradient(90deg,#29231de6,#29231dc2),var(--print-dark);
+  background-size:auto,var(--print-dark-size);color:#f9f2e7;box-shadow:none;
+  padding:13px 20px;font:400 15px/1.3 Golos,Arial,sans-serif;letter-spacing:.035em;
+}
+.leo-couture .leo-opening .leo-actions .button:hover,.leo-couture .leo-opening .leo-actions .button:focus-visible{background-color:#ded1bc;background-image:none;color:#27231e}
+.leo-couture .leo-opening .leo-actions .leo-project-link{font:400 15px/1.3 Golos,Arial,sans-serif;text-underline-offset:5px}
+.leo-couture #contact-modal .leo-dialog-visual{
+  min-height:440px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
+  gap:22px;padding:30px 25px;background-color:#2d2924;background-image:linear-gradient(155deg,#38322bf0,#28231ff7);
+  color:#e8dac1
+}
+.leo-couture #contact-modal .leo-dialog-visual::after{display:none}
+.leo-couture #contact-modal .leo-dialog-brand{position:static;inset:auto;display:block;width:150px;height:auto;object-fit:contain;transform:none}
+.leo-couture #contact-modal .leo-dialog-plan{width:100%;max-width:263px;max-height:263px;height:auto;align-self:center;color:#e8dac1;opacity:.92}
+.leo-couture #contact-modal .leo-dialog-caption{position:static;inset:auto;z-index:auto}
+.leo-couture #contact-modal .leo-dialog-caption strong{font:400 clamp(27px,3vw,42px)/1.1 Playfair,Georgia,serif;color:#f9f2e4}
+.leo-couture #contact-modal[open] .leo-dialog-plan{animation:leoPlanReveal .65s ease-out both}
+@keyframes leoPlanReveal{from{opacity:0;transform:scale(.96)}to{opacity:.92;transform:scale(1)}}
+@media(max-width:760px){
+ .leo-couture .leo-kicker{letter-spacing:.12em}
+ .leo-couture .leo-opening .leo-actions .button{padding:12px 15px;font-size:14px}
+ .leo-couture .leo-opening .leo-actions .leo-project-link{font-size:14px}
+}
+@media(max-width:700px){
+ .leo-couture #contact-modal .leo-dialog-visual{display:grid;grid-template-columns:minmax(0,1fr) 108px;grid-template-rows:auto 1fr;gap:7px 12px;padding:16px 18px;min-height:130px;height:auto}
+ .leo-couture #contact-modal .leo-dialog-brand{grid-column:1;grid-row:1;width:116px;max-height:45px}
+ .leo-couture #contact-modal .leo-dialog-plan{grid-column:2;grid-row:1/3;width:108px;height:108px}
+ .leo-couture #contact-modal .leo-dialog-caption{grid-column:1;grid-row:2;align-self:end}
+ .leo-couture #contact-modal .leo-dialog-caption strong{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){.leo-couture #contact-modal[open] .leo-dialog-plan{animation:none}}
+
+/* Lead with Anna, then let her work and personal style become a small editorial mosaic. */
+.leo-couture #about.about.shell{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,.83fr);
+ gap:clamp(22px,3vw,54px);align-items:center
+}
+.leo-couture #about .portrait.anna-main-portrait{grid-column:1;grid-row:1;width:100%;height:clamp(370px,38vw,575px);position:relative;overflow:hidden;margin:0}
+.leo-couture #about .portrait.anna-main-portrait .anna-leo-photo{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 74%!important}
+.leo-couture #about .about-text{grid-column:2;grid-row:1}
+.leo-couture #about .about-text h2{font-size:clamp(26px,2.55vw,45px);line-height:1.15}
+.leo-couture #about .about-text h2 span{white-space:nowrap}
+.leo-couture #about .about-text p.anna-role{font-size:15px;margin:12px 0;color:var(--muted)}
+.leo-couture #about .anna-experience{display:flex;align-items:baseline;gap:9px;margin:20px 0 6px;color:var(--ink)}
+.leo-couture #about .anna-experience strong{font:400 clamp(35px,4vw,58px)/1 Playfair,Georgia,serif}
+.leo-couture #about .anna-experience span{font-size:15px}
+.leo-couture #about .signature{font-size:clamp(39px,4vw,62px);margin:8px 0 0}
+.leo-couture #about .anna-personal-collage{grid-column:3;grid-row:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:7px;height:clamp(295px,32vw,480px);min-width:0}
+.leo-couture #about .anna-personal-collage figure{position:relative;overflow:hidden;margin:0;min-height:0;min-width:0}
+.leo-couture #about .anna-personal-collage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.leo-couture #about .anna-personal-collage figure:first-child img{object-position:50% 35%}
+.leo-couture #about .anna-personal-collage figure:last-child img{object-position:50% 65%}
+@media(max-width:1000px) and (min-width:761px){
+ .leo-couture #about.about.shell{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+ .leo-couture #about .anna-personal-collage{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr;height:clamp(160px,22vw,230px)}
+ .leo-couture #about .about-text h2{font-size:clamp(26px,3.5vw,39px)}
+}
+@media(max-width:760px){
+ .leo-couture #about.about.shell{display:flex;flex-direction:column;gap:18px;align-items:stretch}
+ .leo-couture #about .portrait.anna-main-portrait{order:0;height:clamp(320px,102vw,510px)}
+ .leo-couture #about .about-text{order:1}
+ .leo-couture #about .about-text h2{font-size:clamp(25px,7.2vw,42px)}
+ .leo-couture #about .anna-personal-collage{order:2;height:clamp(230px,74vw,370px);gap:5px}
+}
+
+/* Clear first screen. The existing header retains the only main actions. */
+.leo-couture .leo-opening .leo-intro .leo-bottom p{margin-bottom:0}
+@media(max-width:1050px){
+ .leo-couture:not(.leo-portfolio-page) .couture-header .header-cta{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:9px 13px;font-size:13px;min-height:42px}
+ .leo-couture:not(.leo-portfolio-page) .couture-header{gap:12px}
+ .leo-couture:not(.leo-portfolio-page) .couture-header nav{gap:clamp(10px,1.4vw,20px)}
+}
+@media(max-width:760px){
+ .leo-couture:not(.leo-portfolio-page) .couture-header{gap:8px;padding:10px 4%}
+ .leo-couture:not(.leo-portfolio-page) .couture-header .brand{width:clamp(112px,32vw,165px)}
+ .leo-couture:not(.leo-portfolio-page) .couture-header #menu{margin-left:auto;min-height:41px;padding:7px 9px;font-size:12px}
+ .leo-couture:not(.leo-portfolio-page) .couture-header .header-cta{font-size:12px;padding:8px 10px;min-height:41px}
+}
+
+/* Print is an unbroken underlay, never a repeated tile behind reading lines. */
+html[data-leo-print="fur"]{--print-size:cover;--print-dark-size:cover}
+body.leo-couture{
+ background-image:linear-gradient(115deg,#f5f2edf0 0%,#f5f2ede5 52%,#f5f2edcb 100%),var(--print-light);
+ background-repeat:no-repeat,no-repeat;background-size:auto,cover;background-position:center,center;background-attachment:fixed,fixed;
+}
+.leo-couture .leo-opening:before,.leo-couture .leo-curtain,.leo-couture .leo-opening .leo-frame,.leo-couture .process,.leo-couture .contact{background-repeat:no-repeat;background-size:cover;background-position:center}
+.leo-couture .process,.leo-couture .contact{background-size:auto,cover}
+.leo-couture .reassurance{
+ background:linear-gradient(180deg,transparent 0%,#f7f5f0f7 10%,#f7f5f0fa 90%,transparent 100%);
+ padding:clamp(40px,5vw,70px) 0
+}
+.leo-couture .reassurance .qa{margin:0;max-width:none;border:0}
+.leo-couture .reassurance .qa details{border:0;padding:0}
+.leo-couture .reassurance .qa summary{padding:15px 0;font-size:clamp(21px,2.25vw,31px);line-height:1.28}
+.leo-couture .reassurance .qa summary:after{display:grid;place-items:center;flex-shrink:0;width:32px;height:32px;border:1px solid #bfb6a8;border-radius:50%;font:400 20px/1 Golos,Arial,sans-serif;color:#40372f}
+.leo-couture .reassurance .qa details[open] summary:after{background:#332b22;border-color:#332b22;color:#fff}
+.leo-couture .reassurance .qa p{padding:0 45px 15px 0;margin:0;color:#4b463f}
+@media(max-width:760px){
+ body.leo-couture{background-image:linear-gradient(115deg,#f5f2edf4,#f5f2ede5),var(--print-light)}
+ .leo-couture .reassurance .qa summary{padding:12px 0}
+}
+/* Distinct print colorways on the same photographic composition. */
+html[data-leo-print="fur"]{--hero-tint:#27231ed1;--hero-base:#27231e}
+html[data-leo-print="patina"]{--hero-tint:#39291ccb;--hero-base:#39291c}
+html[data-leo-print="botanical"]{--hero-tint:#3b232bc9;--hero-base:#3b232b}
+.leo-couture .leo-opening .leo-frame{background-color:var(--hero-base);background-image:linear-gradient(var(--hero-tint),var(--hero-tint)),var(--print-dark);background-repeat:no-repeat,no-repeat;background-size:cover,cover}
+.leo-couture .leo-opening .leo-frame::after{background:linear-gradient(90deg,transparent 0%,transparent 24%,#211e1b28 38%,transparent 57%)}
+@media(max-width:760px){.leo-couture .leo-opening .leo-frame::after{background:linear-gradient(180deg,var(--hero-tint) 0%,#1917159f 34%,#19171515 56%,#19171545 100%)}}
+
+/* Garden colourway: the owner-supplied textured leopard print. Private reference. */
+html[data-leo-print="garden"]{
+ --print-light:url("leo-garden-texture.png");--print-dark:url("leo-garden-texture.png");
+ --print-size:cover;--print-dark-size:cover;--print-tone:#ece7df;--print-shadow:#251f1e;
+ --hero-tint:#1b1819a1;--hero-base:#1b1819;
+}
+html[data-leo-print="garden"] body.leo-couture{
+ background-image:linear-gradient(115deg,#f5f2edf7 0%,#f5f2eded 54%,#f5f2eddd 100%),var(--print-light);
+}
+html[data-leo-print="garden"] .leo-opening .leo-frame{
+ background-image:linear-gradient(90deg,#211c18a8 0%,#211c18c9 40%,#211d1bdc 64%,#211d1b 100%),var(--print-dark);
+ background-position:center,left center;background-size:cover,max(680px,62vw) auto;background-repeat:no-repeat;
+}
+html[data-leo-print="garden"] .leo-opening .leo-intro h1 .leo-title-line{color:#e2c69e}
+html[data-leo-print="garden"] .leo-opening .leo-kicker{color:#f0ddbd}
+html[data-leo-print="garden"] .process,html[data-leo-print="garden"] .contact{
+ background-color:#282320;background-image:linear-gradient(105deg,#252021ed,#252021df 68%,#252021c7),var(--print-dark);
+}
+@media(max-width:760px){
+ html[data-leo-print="garden"] .leo-opening .leo-frame{background-size:cover,cover;background-position:center}
+}
+.leo-couture #about .anna-personal-collage figure:first-child img{object-position:50% 0%}
+/* The visible value proposition becomes a short visual section instead of a whole page of text. */
+.leo-couture .reassurance.reassurance-visual{padding:clamp(25px,3.4vw,50px) 0}
+.leo-couture .reassurance-visual .benefit-copy h2{font-size:clamp(33px,3.65vw,52px);line-height:1.1;margin:8px 0 18px;text-wrap:balance}
+.leo-couture .reassurance-visual .qa summary{font:400 clamp(17px,1.6vw,24px)/1.3 Golos,Arial,sans-serif;padding:10px 0;gap:12px}
+.leo-couture .reassurance-visual .qa details{border-bottom:1px solid #c7c0b860}
+.leo-couture .reassurance-visual .qa details:last-child{border:0}
+.leo-couture .reassurance-visual .qa summary:after{width:25px;height:25px;font-size:16px}
+.leo-couture .reassurance-visual .qa p{font-size:15px;line-height:1.5;padding:0 30px 10px 0}
+.leo-couture .leo-reviews{padding:20px 0 25px;gap:25px;border-top:1px solid var(--line)}
+.leo-couture .leo-reviews h2{font-size:clamp(26px,2.7vw,38px)}
+.leo-couture .leo-reviews .review-editorial p{font:400 16px/1.4 Golos,Arial,sans-serif;margin:0 0 4px}
+.leo-couture .leo-reviews .review-mark{display:none}
+.leo-couture #about .anna-personal-collage figure figcaption{position:absolute;bottom:0;left:0;right:0;padding:14px 6px 5px;background:linear-gradient(transparent,#211b17af);color:#fff;font:400 11px/1.2 Golos,Arial,sans-serif}
+.leo-couture #about .anna-personal-collage figure:first-child img{object-position:50% 36%}
+.leo-couture #about .anna-personal-collage figure:last-child img{object-position:62% 54%}
+.leo-couture footer .button{font-family:Golos,Arial,sans-serif;font-weight:500;width:100%;justify-content:center}
+.leo-couture footer>div:nth-of-type(2){align-items:stretch;text-align:right}
+@media(max-width:760px){.leo-couture .reassurance-visual .qa summary{padding:10px 0}.leo-couture footer>div:nth-of-type(2){text-align:left}}
+
+/* Services / editorial spread: a single artwork, clean typography and compact disclosure list.
+   The print remains the continuous site backdrop between the solid reading surfaces. */
+.leo-couture #services.leo-service-editorial{
+ width:100%;max-width:none;margin:0;background:#faf9f7;
+ padding:clamp(32px,4vw,64px) 0;color:#282622
+}
+.leo-couture #services .service-shell{width:90%;max-width:1520px}
+.leo-couture #services .section-head{display:block;margin:0 0 clamp(18px,2.4vw,32px)}
+.leo-couture #services .section-head h2{font-size:clamp(35px,4vw,62px);line-height:1.1;letter-spacing:-.035em}
+.leo-couture #services .service-composition{
+ display:grid;grid-template-columns:minmax(210px,.30fr) minmax(0,.70fr);
+ align-items:start;gap:clamp(24px,4vw,64px)
+}
+.leo-couture #services .service-visual{position:relative;min-width:0;margin:0;height:clamp(280px,24vw,355px);overflow:hidden}
+.leo-couture #services .service-visual img{position:absolute;inset:0;object-fit:cover;object-position:50% 63%;width:100%;height:100%}
+.leo-couture #services .service-content{min-width:0}
+.leo-couture #services .service-list{border-top:1px solid #bfb7ad}
+.leo-couture #services .service-list details{border-bottom:1px solid #d6d1ca}
+.leo-couture #services .service-list summary{padding:clamp(12px,1.35vw,20px) 0;min-height:83px;gap:clamp(12px,1.5vw,24px)}
+.leo-couture #services .service-list summary>span:first-child{grid-template-columns:minmax(0,1fr) auto;gap:18px}
+.leo-couture #services .service-list summary .service-heading{font-size:clamp(24px,2.16vw,34px);line-height:1.18;letter-spacing:-.025em;min-width:0}
+.leo-couture #services .service-hint{display:block;margin-top:5px;font:400 14px/1.35 Golos,Arial,sans-serif;color:#6b635d;letter-spacing:0}
+.leo-couture #services .service-list summary>span:first-child>small{color:#382e28;font-size:clamp(17px,1.6vw,23px);font-weight:550;gap:5px}
+.leo-couture #services .rate-main{font-size:clamp(27px,2.5vw,38px);font-weight:650}
+.leo-couture #services .rate-prefix,.leo-couture #services .rate-unit{font-size:clamp(12px,1.05vw,15px);color:#6b635d}
+.leo-couture #services .plus{
+ width:32px;height:32px;flex:0 0 32px;border:1px solid #afa69d;border-radius:50%;
+ display:grid;place-items:center;font:400 22px/1 Golos,Arial,sans-serif;
+ color:#4d4037;transition:background .18s,color .18s,transform .18s
+}
+.leo-couture #services .service-list summary:hover .plus,.leo-couture #services .service-list details[open] .plus{background:#40372f;color:#fff;border-color:#40372f}
+.leo-couture #services .service-list details[open] .plus{transform:rotate(45deg)}
+.leo-couture #services .price-conditions{margin:5px 0 0}
+.leo-couture #services .author-value{margin-top:clamp(24px,3vw,44px)}
+@media(max-width:1050px) and (min-width:761px){
+ .leo-couture #services .service-composition{grid-template-columns:minmax(150px,.24fr) minmax(0,.76fr);gap:24px}
+ .leo-couture #services .service-list summary .service-heading{font-size:clamp(20px,2.45vw,28px)}
+ .leo-couture #services .service-list summary>span:first-child{gap:12px}
+ .leo-couture #services .rate-main{font-size:27px}
+}
+@media(max-width:760px){
+ .leo-couture #services .service-shell{width:92%}
+ .leo-couture #services .service-composition{grid-template-columns:1fr;gap:16px}
+ .leo-couture #services .service-visual{height:clamp(115px,28vw,185px)}
+ .leo-couture #services .service-visual img{object-position:center 68%}
+ .leo-couture #services .service-list summary{min-height:78px;padding:13px 0;gap:10px}
+ .leo-couture #services .service-list summary>span:first-child{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .leo-couture #services .service-list summary .service-heading{font-size:clamp(18px,4.7vw,25px)}
+ .leo-couture #services .service-hint{font-size:12px}
+ .leo-couture #services .rate-main{font-size:23px}
+ .leo-couture #services .rate-prefix,.leo-couture #services .rate-unit{font-size:12px}
+ .leo-couture #services .plus{width:28px;height:28px;flex-basis:28px;font-size:19px}
+}
+@media(max-width:480px){
+ .leo-couture #services .service-list summary>span:first-child{grid-template-columns:minmax(0,1fr);row-gap:8px}
+ .leo-couture #services .service-list summary>span:first-child>small{justify-self:start;text-align:left}
+ .leo-couture #services .service-heading{font-size:clamp(21px,5.5vw,26px)}
+}
+@media(max-width:480px){
+ .leo-couture #services .section-head h2{font-size:clamp(25px,8.1vw,35px);letter-spacing:-.045em}
+}
+
+/* Garden / print as a tactile material. Stronger on imagery and generous exposed space,
+   with the reading surface of the services section kept deliberately uninterrupted. */
+html[data-leo-print="garden"] body.leo-couture{
+ background-image:linear-gradient(90deg,#f5f2edb0 0%,#f5f2edf0 15%,#f5f2edf3 73%,#f5f2edb0 100%),var(--print-light);
+ background-position:center,center 48%
+}
+html[data-leo-print="garden"] .leo-opening .leo-frame{
+ background-image:linear-gradient(90deg,#201c173b 0%,#201c1758 27%,#201c178a 41%,#211d1b 58%),var(--print-dark);
+ background-size:cover,max(470px,43vw) auto;background-position:center,left center
+}
+html[data-leo-print="garden"] .leo-opening .leo-intro{
+ text-shadow:0 1px 3px #1b1511,0 1px 13px #1b1511b5
+}
+html[data-leo-print="garden"] .leo-opening .leo-intro h1 .leo-title-line{color:#f1d8b4}
+html[data-leo-print="garden"] .leo-opening .leo-kicker{color:#f3e6d2}
+html[data-leo-print="garden"] .process,html[data-leo-print="garden"] .contact{
+ background-image:linear-gradient(105deg,#252021e8,#252021d9 65%,#2520219c),var(--print-dark)
+}
+.leo-couture #ideas .idea-side{display:none}
+html[data-leo-print="garden"] .leo-couture #ideas{
+ width:100%;max-width:none;padding:clamp(30px,4.5vw,66px) 0;
+ background-color:#322b26;color:#fff7ec;
+ background-image:linear-gradient(100deg,#251c18ae 0%,#352a2270 62%,#2c241b36 100%),var(--print-dark);
+ background-position:center,center 48%;background-size:cover,cover;background-repeat:no-repeat
+}
+html[data-leo-print="garden"] #ideas .idea-editorial{width:90%;max-width:1520px;margin:auto}
+html[data-leo-print="garden"] #ideas .section-head{margin-bottom:clamp(20px,2.5vw,34px)}
+html[data-leo-print="garden"] #ideas .section-head h2{color:#fff5e7;font-size:clamp(36px,4.2vw,64px);text-shadow:0 1px 12px #17110b}
+html[data-leo-print="garden"] #ideas .idea-spread{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,.85fr);gap:clamp(18px,3vw,46px);align-items:start}
+html[data-leo-print="garden"] #ideas figure{margin:0;min-width:0}
+html[data-leo-print="garden"] #ideas .leo-idea-wide .image-button{height:clamp(380px,39vw,600px);width:100%;display:block;overflow:hidden}
+html[data-leo-print="garden"] #ideas .leo-idea-wide .image-button img{object-fit:cover;object-position:65% center}
+html[data-leo-print="garden"] #ideas .leo-idea-wide figcaption{color:#fff5e7;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0;padding:17px 18px;background:#29231eea}
+html[data-leo-print="garden"] #ideas .leo-idea-wide figcaption h3{color:#fff5e7}
+html[data-leo-print="garden"] #ideas .leo-idea-wide figcaption small{color:#e2d7c9}
+html[data-leo-print="garden"] #ideas .leo-link-action{color:#fff0da;border-color:#d6b88a;white-space:nowrap}
+html[data-leo-print="garden"] #ideas .idea-side{display:grid;grid-template-columns:1fr;gap:clamp(14px,2vw,26px)}
+html[data-leo-print="garden"] #ideas .idea-side .image-button{height:clamp(150px,16.8vw,260px);display:block;width:100%}
+html[data-leo-print="garden"] #ideas .idea-side .image-button img{object-fit:cover;object-position:50% 44%}
+html[data-leo-print="garden"] #ideas .idea-side figcaption{background:#29231eea;padding:9px 13px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:#f6eee3;margin:0}
+html[data-leo-print="garden"] #ideas .idea-side figcaption strong{font:400 clamp(19px,1.65vw,27px)/1.2 Playfair,Georgia,serif}
+html[data-leo-print="garden"] #ideas .idea-side figcaption small{font:400 12px/1.3 Golos,Arial,sans-serif;text-align:right;color:#dfd2c1;max-width:13ch}
+@media(max-width:760px){
+ html[data-leo-print="garden"] body.leo-couture{background-image:linear-gradient(90deg,#f5f2eddd,#f5f2edf4 23%,#f5f2edf4 77%,#f5f2eddd),var(--print-light)}
+ html[data-leo-print="garden"] .leo-opening .leo-frame{background-image:linear-gradient(180deg,#231c1760 0%,#201c1780 38%,#211d1b00 65%),var(--print-dark);background-size:cover,cover;background-position:center,center}
+ html[data-leo-print="garden"] .leo-opening .leo-frame::after{background:linear-gradient(180deg,#231b1ab0 0%,#21191586 30%,#21191522 58%,transparent 100%)}
+ html[data-leo-print="garden"] #ideas .idea-editorial{width:92%}
+ html[data-leo-print="garden"] #ideas .idea-spread{grid-template-columns:1fr;gap:14px}
+ html[data-leo-print="garden"] #ideas .leo-idea-wide .image-button{height:clamp(230px,65vw,390px)}
+ html[data-leo-print="garden"] #ideas .leo-idea-wide figcaption{padding:13px;align-items:start}
+ html[data-leo-print="garden"] #ideas .idea-side{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ html[data-leo-print="garden"] #ideas .idea-side .image-button{height:clamp(145px,45vw,220px)}
+ html[data-leo-print="garden"] #ideas .idea-side figcaption{display:block;padding:8px 10px}
+ html[data-leo-print="garden"] #ideas .idea-side figcaption strong{display:block;font-size:18px}
+ html[data-leo-print="garden"] #ideas .idea-side figcaption small{display:block;max-width:none;text-align:left;margin-top:4px}
+}
+@media(min-width:761px){
+ html[data-leo-print="garden"] #ideas .idea-spread{align-items:stretch}
+ html[data-leo-print="garden"] #ideas .idea-side{grid-template-rows:repeat(2,minmax(0,1fr))}
+ html[data-leo-print="garden"] #ideas .idea-side figure{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+ html[data-leo-print="garden"] #ideas .idea-side .image-button{height:100%;min-height:120px}
+}
+@media(max-width:760px){
+ html[data-leo-print="garden"] .leo-opening .leo-frame .anna-warm{
+ mask-image:linear-gradient(180deg,transparent 0%,transparent 7%,#000 38%);
+ -webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 7%,#000 38%)
+ }
+ html[data-leo-print="garden"] #ideas .idea-side figure{display:grid;grid-template-rows:auto 1fr}
+ html[data-leo-print="garden"] #ideas .idea-side figcaption strong{font-size:clamp(14px,4.2vw,17px);white-space:nowrap;letter-spacing:-.035em}
+}
+@media(min-width:761px){
+ html[data-leo-print="garden"] #ideas .idea-spread{
+ --main-idea-height:clamp(380px,39vw,600px);align-items:start
+ }
+ html[data-leo-print="garden"] #ideas .leo-idea-wide figcaption{min-height:100px}
+ html[data-leo-print="garden"] #ideas .idea-side{height:calc(var(--main-idea-height) + 100px);min-height:0}
+ html[data-leo-print="garden"] #ideas .idea-side .image-button{position:relative;height:100%;min-height:0;overflow:hidden}
+ html[data-leo-print="garden"] #ideas .idea-side .image-button img{position:absolute;inset:0;width:100%;height:100%}
+}
+@media(min-width:761px) and (max-width:980px){
+ html[data-leo-print="garden"] #ideas .leo-idea-wide figcaption{flex-wrap:wrap;gap:6px}
+ html[data-leo-print="garden"] #ideas .leo-idea-wide figcaption h3{font-size:25px}
+ html[data-leo-print="garden"] #ideas .idea-side figcaption{flex-wrap:wrap;gap:3px}
+}

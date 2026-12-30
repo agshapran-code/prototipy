@@ -1,0 +1,21 @@
+/* Small next step directly beneath the chosen visual, no additional content section. */
+body main .mood-next{display:flex;justify-content:center;align-items:center;gap:12px;margin:12px 0 10px}
+body main .mood-next-hint{font:400 var(--ap-meta,13px)/1.4 Golos,Arial,sans-serif;color:var(--ap-muted,#605b56)}
+body main .mood-brief-button{min-height:38px;padding:7px 0;border:0;border-bottom:1px solid currentColor;background:transparent;cursor:pointer;color:var(--ap-ink,#302d2a);font:500 var(--ap-body,16px)/1.3 Golos,Arial,sans-serif}
+body:not(.leo-couture):not(.character) main .mood-brief-button{color:#7c425b}
+body .ap-style-field,body .ap-package-field{min-width:0;margin:0}
+body .ap-style-field label,body .ap-package-field label{display:block;font:500 14px/1.4 Golos,Arial,sans-serif;margin:0 0 5px;color:inherit}
+body .ap-style-field select,body .ap-package-field select{display:block;width:100%;min-width:0;min-height:40px;font:400 14px/1.3 Golos,Arial,sans-serif}
+body .ap-package-field[hidden],body .ap-estimate[hidden]{display:none!important}
+body .ap-estimate{margin:10px 0 0;padding:10px 11px;background:#f1eeeb;border-left:2px solid #7c425b;color:#302d2a}
+body.leo-couture .ap-estimate{border-color:var(--ap-cta)}
+body .ap-estimate>div{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+body .ap-estimate span{font:500 13px/1.4 Golos,Arial,sans-serif}
+body .ap-estimate strong{font:700 26px/1.1 "AP Price Narrow",Arial,sans-serif;white-space:nowrap;color:#302d2a}
+body .ap-estimate small{display:block;color:#635c55;font:400 12px/1.45 Golos,Arial,sans-serif;margin-top:4px}
+body .leo-dialog-main .leo-brief-fields{align-items:start}
+@media(max-width:760px){
+ body main .mood-next{flex-wrap:wrap;gap:5px 10px;margin-top:8px}
+ body main .mood-brief-button{font-size:15px}
+ body .ap-estimate strong{font-size:24px}
+}

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Демонстрационный редактор проектов и идей APDesign — локальная работа без сервера.">
+<title>APDesign — редактор портфолио (демо)</title>
+<style>
+:root{--ink:#231e20;--muted:#797175;--brand:#732b40;--brand-dark:#532030;--cream:#fbf9f8;--line:#e8e0e1;--paper:#fff;--green:#3f7053;--green-bg:#e9f4ec;--draft:#92713d;--draft-bg:#f8f1e2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#f8f6f5;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}button,input,select,textarea{font:inherit}button,a,input,textarea,select{outline-offset:3px}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--brand)}button{cursor:pointer;color:inherit}button:disabled{cursor:wait;opacity:.6}a{color:var(--brand);text-decoration:none}h1,h2,h3,p{margin:0}button svg,.icon{height:18px;width:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}.wrap{max-width:1240px;margin:auto;padding:0 34px 44px}.header{height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line)}.brand{display:flex;gap:12px;align-items:center;white-space:nowrap}.logo{font-family:Georgia,serif;color:var(--brand);font-size:27px;font-weight:400;letter-spacing:-.08em;line-height:1}.logo b{font-weight:400;color:var(--ink);font-size:22px;letter-spacing:-.03em}.label-brand{font-size:11px;color:var(--muted);border-left:1px solid var(--line);padding-left:12px}.return-link{display:flex;align-items:center;gap:7px;font-weight:650;font-size:12px}.return-link:hover{text-decoration:underline}.page-intro{padding:31px 0 21px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;color:var(--brand);font-size:11px;font-weight:680;margin-bottom:8px}.page-intro h1{font:400 clamp(30px,3.6vw,42px)/1.1 Georgia,serif;letter-spacing:-.045em}.page-intro p{color:var(--muted);max-width:590px;font-size:14px;margin-top:8px}.demo-badge{border:1px solid #ddbec8;color:var(--brand);background:#f9edf1;border-radius:100px;padding:7px 13px;font-size:11px;white-space:nowrap;font-weight:700}.demo-banner{border:1px solid #e4d7db;background:#fff;display:flex;align-items:flex-start;gap:10px;padding:13px 16px;font-size:12px;color:var(--muted);margin-bottom:24px}.demo-banner .icon{color:var(--brand);height:18px;width:18px}.demo-banner strong{color:var(--ink)}.tabs{display:flex;gap:9px;margin-bottom:20px;border-bottom:1px solid var(--line)}.tab{border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);padding:13px 15px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650}.tab[aria-selected=true]{color:var(--brand);border-bottom-color:var(--brand)}.tab-count{font-size:10px;color:var(--muted);padding:2px 6px;background:#eee9ea;border-radius:10px}.tab[aria-selected=true] .tab-count{color:var(--brand);background:#f0e1e7}.grid{display:grid;grid-template-columns:minmax(310px,.92fr) minmax(0,1.15fr);align-items:start;gap:20px}.panel{background:#fff;border:1px solid var(--line);padding:23px;box-shadow:0 5px 15px #40212b05}.panel-header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:19px}.panel-header h2{font-size:18px;font-weight:680;letter-spacing:-.025em}.panel-header p{font-size:12px;color:var(--muted);margin-top:5px}.quiet{border:1px solid var(--line);background:#fff;font-size:12px;padding:8px 11px;display:flex;align-items:center;gap:6px;white-space:nowrap}.quiet:hover{border-color:var(--brand);color:var(--brand)}.quiet svg{width:15px;height:15px}.field{display:block;font-size:12px;font-weight:650;margin:14px 0 0}.field span{display:block;margin-bottom:6px}.field input,.field textarea{display:block;width:100%;background:#fdfcfc;border:1px solid var(--line);border-radius:2px;padding:10px 12px;font-weight:400;color:var(--ink);min-height:43px}.field textarea{resize:vertical;min-height:105px}.field input::placeholder,.field textarea::placeholder{color:#a59b9d}.image-picker{margin-top:15px}.image-picker h3{font-size:12px;margin:0 0 6px}.dropzone{position:relative;width:100%;display:flex;align-items:center;justify-content:center;min-height:115px;border:1px dashed #cdbcc2;background:#fbf8f9;cursor:pointer;padding:12px;gap:13px;text-align:center}.dropzone input{position:absolute;width:100%;height:100%;inset:0;opacity:0;cursor:pointer}.upload-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#f1e3e8;color:var(--brand);margin:auto auto 7px}.upload-mark svg{width:19px;height:19px}.dropzone strong{display:block;font-size:12px}.dropzone small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.photo-view{display:flex;align-items:center;gap:12px;border:1px solid var(--line);padding:9px;margin-top:8px}.photo-view img{width:70px;height:54px;object-fit:cover}.photo-view .photo-info{flex:1;min-width:0}.photo-info strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.photo-info small{font-size:10px;color:var(--muted)}.clear-photo{border:0;background:#fff;color:var(--brand);padding:5px;font-size:12px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}.btn{display:flex;justify-content:center;align-items:center;gap:7px;min-height:45px;border:1px solid var(--brand);color:var(--brand);background:#fff;font-size:12px;font-weight:700;padding:9px 10px}.btn.primary{background:var(--brand);color:white}.btn.primary:hover{background:var(--brand-dark)}.btn:not(.primary):hover{background:#fbf3f5}.field-note{margin-top:10px;color:var(--muted);font-size:11px}.msg{padding:10px 12px;margin-top:12px;background:var(--green-bg);color:var(--green);font-size:12px;border:1px solid #cce4d3;overflow-wrap:anywhere}.msg.error{background:#fbe9ed;color:#9c304e;border-color:#efd1db}.status-filter{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:15px}.filter{font-size:11px;padding:6px 9px;border:1px solid var(--line);background:#fff;color:var(--muted);font-weight:600}.filter[aria-pressed=true]{border-color:#dabfc9;background:#f8eef1;color:var(--brand)}.records{display:grid;gap:10px}.record{border:1px solid var(--line);padding:12px;display:grid;grid-template-columns:88px minmax(0,1fr);gap:13px;align-items:start}.record-photo{width:88px;aspect-ratio:1.08;background:#f2e6ea;color:#a47786;display:grid;place-items:center;object-fit:cover}.record-photo svg{width:24px;height:24px}.record-head{display:flex;align-items:center;gap:8px;justify-content:space-between}.record-title{font-size:14px;font-weight:700;overflow-wrap:anywhere}.record-category{font-size:11px;color:var(--muted);margin:3px 0 5px;overflow-wrap:anywhere}.record-desc{font-size:12px;color:#554b50;line-height:1.44;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.status{font-size:10px;font-weight:700;border-radius:30px;padding:4px 7px;white-space:nowrap}.status.draft{background:var(--draft-bg);color:var(--draft)}.status.published{background:var(--green-bg);color:var(--green)}.record-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}.record-action{padding:0;border:0;background:transparent;color:var(--brand);font-size:11px;font-weight:650}.record-action:hover{text-decoration:underline}.record-action.delete{color:#8f525a}.empty{border:1px dashed var(--line);padding:38px 20px;text-align:center;color:var(--muted)}.empty h3{font-size:15px;color:var(--ink);margin:9px 0 7px}.empty p{font-size:12px;max-width:270px;margin:auto}.empty .icon{width:24px;height:24px;color:#a47786}.footer{margin-top:20px;text-align:center;color:var(--muted);font-size:11px}[hidden]{display:none!important}
+@media(max-width:800px){.wrap{padding:0 21px 32px}.grid{gap:13px}.panel{padding:17px}.record{grid-template-columns:66px 1fr;gap:9px}.record-photo{width:66px}.record-head{flex-wrap:wrap;gap:5px}.actions{grid-template-columns:1fr}.label-brand{display:none}}
+@media(max-width:610px){.wrap{padding:0 15px 25px}.header{height:66px;gap:8px}.logo{font-size:23px}.logo b{font-size:19px}.return-link{font-size:11px}.page-intro{padding:24px 0 16px;align-items:start}.page-intro h1{font-size:34px}.page-intro p{font-size:12px}.demo-badge{font-size:10px;padding:5px 8px}.demo-banner{margin-bottom:14px;font-size:11px}.tabs{margin-bottom:14px;gap:3px}.tab{padding:12px 8px;font-size:13px}.grid{display:flex;flex-direction:column}.panel{width:100%;padding:17px}.actions{grid-template-columns:1fr 1fr}.record{grid-template-columns:76px 1fr}.record-photo{width:76px}.record-head{flex-wrap:nowrap}}
+@media(max-width:345px){.demo-badge{display:none}.return-link{font-size:10px}.actions{grid-template-columns:1fr}.tab{font-size:12px}}
+.demo-examples{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.demo-examples a{display:inline-flex;align-items:center}.record-action[href]{display:inline-block}.demo-examples .quiet{font-weight:600}</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="i-photos" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m5 18 5-5 3 3 3-4 4 5"/></symbol>
+<symbol id="i-light" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8 15a6 6 0 1 1 8 0c-1 1-1 2-1 3H9c0-1 0-2-1-3Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h12l3 3v13H4V4h1Z"/><path d="M8 4v6h8V4M8 20v-6h8v6"/></symbol>
+</defs></svg>
+<main class="wrap">
+<header class="header"><div class="brand"><div class="logo">AP<b>Design</b></div><span class="label-brand">Кабинет редактора</span></div><a class="return-link" href="index.html?v=26"><svg class="icon"><use href="#i-left"/></svg>К концепциям</a></header>
+<div class="page-intro"><div><p class="eyebrow">Управление контентом</p><h1>Ваше портфолио</h1><p>Добавляйте новые работы и идеи, редактируйте материалы и управляйте их видимостью.</p></div><span class="demo-badge">Демонстрация CMS</span></div>
+<div class="demo-banner"><svg class="icon"><use href="#i-lock"/></svg><div><strong>Демо: только в этом браузере.</strong> Фотографии и записи сохраняются локально, ничего не отправляется наружу. В рабочей версии используются защищённая CMS, аккаунты редакторов и облачное хранилище.</div></div>
+<nav class="tabs" role="tablist" aria-label="Разделы редактора"><button class="tab" type="button" data-type="project" role="tab" aria-selected="true"><svg><use href="#i-photos"/></svg>Проекты <span class="tab-count" id="project-count">0</span></button><button class="tab" type="button" data-type="idea" role="tab" aria-selected="false"><svg><use href="#i-light"/></svg>Идеи с характером <span class="tab-count" id="idea-count">0</span></button></nav>
+<div class="grid">
+<section class="panel" id="editor-panel" aria-label="Редактор элемента">
+<div class="panel-header"><div><h2 id="form-title">Новый проект</h2><p id="form-caption">Заполните карточку для портфолио.</p></div><button type="button" class="quiet" id="reset-form" hidden><svg><use href="#i-plus"/></svg>Новая карточка</button></div>
+<form id="editor-form">
+<label class="field"><span>Название *</span><input required id="input-title" maxlength="100" placeholder="Например, Квартира в Петербурге"></label>
+<label class="field"><span>Категория *</span><input required id="input-category" maxlength="70" list="categories" placeholder="Выберите или введите категорию"><datalist id="categories"></datalist></label>
+<label class="field"><span>Описание *</span><textarea required id="input-description" maxlength="1500" placeholder="Расскажите об идее, задаче и характере интерьера."></textarea></label>
+<div class="image-picker"><h3>Фотография</h3><label class="dropzone"><div><div class="upload-mark"><svg class="icon"><use href="#i-upload"/></svg></div><strong>Загрузить фото</strong><small>JPG, PNG, WEBP · не более 10 МБ</small></div><input type="file" id="input-photo" accept="image/jpeg,image/png,image/webp" aria-label="Загрузить фото"></label><div class="photo-view" id="photo-view" hidden><img alt="Предпросмотр фотографии" id="photo-preview"><div class="photo-info"><strong id="photo-name">Изображение</strong><small>Готово к сохранению</small></div><button type="button" class="clear-photo" id="clear-photo">Убрать</button></div></div>
+<div class="demo-examples"><button type="button" class="quiet" id="fill-example">Заполнить пример</button><a class="quiet" href="leo-portfolio.html?demo=1&amp;print=harmony#projects">Посмотреть демопортфолио</a></div><div class="actions"><button type="submit" class="btn" id="save-draft" value="draft"><svg><use href="#i-save"/></svg>Сохранить черновик</button><button type="submit" class="btn primary" id="publish" value="published"><svg><use href="#i-check"/></svg>Опубликовать в демо</button></div>
+<p class="field-note">Черновики видны только в редакторе. Демо-публикация видна в этом же браузере; настоящий сайт не изменяется. Опубликованные проекты можно открыть в демопортфолио.</p>
+<div role="status" id="message" class="msg" hidden></div>
+</form>
+</section>
+<section class="panel" aria-label="Список записей">
+<div class="panel-header"><div><h2 id="list-title">Ваши проекты</h2><p id="list-caption">Добавленные вами материалы.</p></div><button type="button" id="add-new" class="quiet"><svg><use href="#i-plus"/></svg>Добавить</button></div>
+<div id="filters" class="status-filter" role="group" aria-label="Фильтр по статусу"><button type="button" class="filter" data-filter="all" aria-pressed="true">Все <span id="all-count">0</span></button><button type="button" class="filter" data-filter="published" aria-pressed="false">Опубликовано <span id="pub-count">0</span></button><button type="button" class="filter" data-filter="draft" aria-pressed="false">Черновики <span id="draft-count">0</span></button></div>
+<div id="records" class="records"></div>
+</section>
+</div>
+<footer class="footer">APDesign · учебный интерфейс редактора · локальные данные</footer>
+</main>
+<script>
+(function(){
+'use strict';
+const KEY='apdesign-editor-demo-v1',$=id=>document.getElementById(id);
+const icons={project:'photos',idea:'light'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const labels={project:{single:'Новый проект',edit:'Редактировать проект',plural:'Ваши проекты',caption:'Заполните карточку для портфолио.',placeholder:'Например, Квартира в Петербурге',empty:'Пока нет проектов',list:'Добавьте проект, чтобы он появился в списке.',cats:['Жилые интерьеры','Коммерческие интерьеры','Концепция','Реализация']},idea:{single:'Новая идея',edit:'Редактировать идею',plural:'Ваши идеи с характером',caption:'Расскажите о детали, материале или вдохновении.',placeholder:'Например, Цвет как часть истории',empty:'Пока нет идей',list:'Добавьте идею, чтобы она появилась в списке.',cats:['Материалы','Цвет и свет','Приёмы декора','Вдохновение']}};
+const photoOk=x=>typeof x==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x);
+function load(){try{let rows=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(rows)?rows.filter(r=>r&&['project','idea'].includes(r.type)&&typeof r.id==='string'):[]}catch(e){return []}}
+let records=load(),type='project',filter='all',editId=null,photo='',pending=false;
+function msg(text,err=false){$('message').textContent=text;$('message').className='msg'+(err?' error':'');$('message').hidden=!text;}
+function persist(next){try{localStorage.setItem(KEY,JSON.stringify(next));records=next;return true}catch(e){msg('Не удалось сохранить: локальное хранилище недоступно или переполнено. Уменьшите фото или удалите ненужные демозаписи.',true);return false}}
+function setPhoto(value,name='Изображение'){photo=photoOk(value)?value:'';$('photo-view').hidden=!photo;if(photo){$('photo-preview').src=photo;$('photo-name').textContent=name}else{$('photo-preview').removeAttribute('src');$('input-photo').value=''}}
+function refreshTitles(){let l=labels[type];$('form-title').textContent=editId?l.edit:l.single;$('form-caption').textContent=l.caption;$('input-title').placeholder=l.placeholder;$('list-title').textContent=l.plural;$('categories').innerHTML=l.cats.map(c=>'<option value="'+esc(c)+'"></option>').join('');$('reset-form').hidden=!editId;}
+function reset(keepMessage=false){editId=null;$('editor-form').reset();setPhoto('');refreshTitles();if(!keepMessage)msg('')}
+function render(){
+ const own=records.filter(r=>r.type===type),visible=filter==='all'?own:own.filter(r=>r.status===filter);
+ $('project-count').textContent=records.filter(r=>r.type==='project').length;$('idea-count').textContent=records.filter(r=>r.type==='idea').length;
+ $('all-count').textContent=own.length;$('pub-count').textContent=own.filter(r=>r.status==='published').length;$('draft-count').textContent=own.filter(r=>r.status==='draft').length;
+ document.querySelectorAll('[data-type]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.type===type)));
+ document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
+ $('records').innerHTML=visible.length?visible.slice().reverse().map(r=>{
+ let pub=r.status==='published';
+ const photoHtml=photoOk(r.photo)?'<img class="record-photo" src="'+r.photo+'" alt="Фото: '+esc(r.title)+'">':'<div class="record-photo"><svg class="icon"><use href="#i-'+icons[type]+'"/></svg></div>';
+ return '<article class="record">'+photoHtml+'<div><div class="record-head"><h3 class="record-title">'+esc(r.title)+'</h3><span class="status '+(pub?'published':'draft')+'">'+(pub?'Опубликовано':'Черновик')+'</span></div><p class="record-category">'+esc(r.category)+'</p><p class="record-desc">'+esc(r.description)+'</p><div class="record-actions"><button type="button" class="record-action" data-action="edit" data-id="'+esc(r.id)+'">Редактировать</button><button type="button" class="record-action" data-action="toggle" data-id="'+esc(r.id)+'">'+(pub?'В черновик':'Опубликовать в демо')+'</button>'+(pub&&r.type==='project'?'<a class="record-action" href="leo-portfolio.html?demo=1&amp;print=harmony#project-local-'+encodeURIComponent(r.id)+'">Посмотреть на сайте</a>':'')+'<button type="button" class="record-action delete" data-action="delete" data-id="'+esc(r.id)+'">Удалить</button></div></div></article>';
+ }).join(''):'<div class="empty"><svg class="icon"><use href="#i-'+icons[type]+'"/></svg><h3>'+esc(filter==='all'?labels[type].empty:'Нет записей с таким статусом')+'</h3><p>'+esc(filter==='all'?labels[type].list:'Выберите другой фильтр или добавьте материал.')+'</p></div>';
+}
+function moveToForm(){if(window.innerWidth<=610)$('editor-panel').scrollIntoView({behavior:'smooth',block:'start'});$('input-title').focus({preventScroll:true})}
+function edit(r){editId=r.id;$('input-title').value=r.title||'';$('input-description').value=r.description||'';$('input-category').value=r.category||'';setPhoto(r.photo||'');refreshTitles();msg('');moveToForm()}
+document.querySelectorAll('[data-type]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.type===type)return;type=b.dataset.type;filter='all';reset();render()}));
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;render()}));
+$('add-new').addEventListener('click',()=>{reset();moveToForm()});$('reset-form').addEventListener('click',()=>{reset();moveToForm()});
+$('fill-example').addEventListener('click',async()=>{reset();$('input-title').value=type==='project'?'Учебный проект · Светлая квартира':'Учебный пример — мягкий свет';$('input-category').value=type==='project'?'Концепция':'Цвет и свет';$('input-description').value='Тестовая карточка: не реальный проект Анны. Проверка добавления работы и размещения в портфолио.';pending=true;$('save-draft').disabled=$('publish').disabled=true;try{const response=await fetch('assets/style-minimal.jpg');if(!response.ok)throw new Error('image');const blob=await response.blob();const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)});setPhoto(data,'Демонстрационная визуализация')}catch(e){msg('Пример заполнен. Для обложки можно загрузить своё фото.',false)}finally{pending=false;$('save-draft').disabled=$('publish').disabled=false}});
+$('clear-photo').addEventListener('click',()=>{setPhoto('');msg('')});
+$('input-photo').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10*1024*1024){msg('Загрузите JPG, PNG или WEBP до 10 МБ.',true);e.target.value='';return}
+ pending=true;$('save-draft').disabled=$('publish').disabled=true;
+ let url='';
+ try{
+  url=URL.createObjectURL(file);const im=new Image();await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject;im.src=url});
+  const scale=Math.min(1,1280/Math.max(im.naturalWidth,im.naturalHeight));let canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(im.naturalWidth*scale));canvas.height=Math.max(1,Math.round(im.naturalHeight*scale));
+  const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height);let data=canvas.toDataURL('image/jpeg',.83);
+  if(data.length>650000)data=canvas.toDataURL('image/jpeg',.62);
+  setPhoto(data,file.name);msg('');
+ }catch(e){msg('Не получилось открыть изображение. Попробуйте другое фото.',true)}finally{if(url)URL.revokeObjectURL(url);pending=false;$('save-draft').disabled=$('publish').disabled=false}
+});
+$('editor-form').addEventListener('submit',e=>{
+ e.preventDefault();if(pending)return;let status=e.submitter&&e.submitter.value==='published'?'published':'draft';
+ let title=$('input-title').value.trim(),description=$('input-description').value.trim(),category=$('input-category').value.trim();
+ if(!title||!description||!category){msg('Заполните название, категорию и описание.',true);return}
+ const id=editId||('ap-'+Date.now()+'-'+Math.random().toString(36).slice(2,8));
+ const record={id,type,title,description,category,photo,status};
+ let next=records.slice(),i=next.findIndex(r=>r.id===id);
+ if(i>=0)next[i]=record;else next.push(record);
+ if(persist(next)){filter='all';reset(true);msg(status==='published'?'Материал опубликован в локальной демоверсии. Откройте карточку «Посмотреть на сайте».':'Черновик сохранён.');render()}
+});
+$('records').addEventListener('click',e=>{
+ let b=e.target.closest('[data-action]');if(!b)return;const r=records.find(item=>item.id===b.dataset.id&&item.type===type);if(!r)return;
+ if(b.dataset.action==='edit'){edit(r);return}
+ if(b.dataset.action==='toggle'){
+ const next=records.map(item=>item.id===r.id?{...item,status:item.status==='published'?'draft':'published'}:item);
+ if(persist(next)){msg(r.status==='published'?'Материал переведён в черновик.':'Материал опубликован в локальной демоверсии.');render()}return
+ }
+ if(b.dataset.action==='delete'&&confirm('Удалить «'+r.title+'» из демоверсии?')){
+ if(persist(records.filter(item=>item.id!==r.id))){if(editId===r.id)reset(true);msg('Материал удалён.');render()}
+ }
+});
+window.addEventListener('storage',e=>{if(e.key===KEY){records=load();if(editId&&!records.some(r=>r.id===editId))reset();render()}});
+reset();render();
+})();
+</script>
+</body>
+</html>

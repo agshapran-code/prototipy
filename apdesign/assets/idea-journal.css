@@ -1,0 +1,33 @@
+/* A photo-led editorial rail with room for each original image's proportions. */
+html[data-leo-print] body.leo-couture main #ideas.idea-journal{
+ --ap-text:var(--ap-ink);--ap-secondary:var(--ap-muted);color:var(--ap-text);
+ background:var(--ap-surface);background-image:none;max-width:none;width:100%;padding:clamp(30px,3.8vw,58px) 0;
+ margin:0;overflow:hidden;box-shadow:none
+}
+html[data-leo-print] body.leo-couture #ideas.idea-journal .journal-inner{max-width:1680px;width:90%;margin:0 auto}
+.journal-header{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:21px}
+.journal-header h2{margin:0 0 8px}
+.journal-header p{margin:0}
+.journal-nav{display:flex;gap:12px;flex:none}
+.journal-nav button{display:grid;place-items:center;border:1px solid var(--ap-divider);background:transparent;color:var(--ap-ink);border-radius:50%;width:44px;height:44px;font-size:22px}
+.journal-nav button:disabled{opacity:.32}
+.journal-rail{display:flex;gap:clamp(13px,1.9vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--ap-divider) transparent;padding:0 0 13px;align-items:start}
+.journal-rail figure{margin:0;min-width:0;flex:0 0 clamp(270px,30vw,455px);scroll-snap-align:start}
+.journal-rail figure.journal-wide{flex-basis:clamp(470px,57vw,850px)}
+.journal-image{display:block;position:relative;width:100%;height:clamp(285px,35vw,515px);padding:0;border:0;background:none;overflow:hidden}
+.journal-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.journal-rail figure figcaption{padding:11px 0 0;margin:0;background:none}
+.journal-rail figure h3{margin:0 0 4px}
+.journal-rail figure small{color:var(--ap-muted)}
+.journal-tail{margin-top:14px;display:flex;justify-content:flex-end}
+html[data-leo-print] body.leo-couture #ideas.idea-journal .leo-link-action{color:var(--ap-ink);border-color:var(--ap-ink)}
+@media(max-width:760px){
+ html[data-leo-print] body.leo-couture #ideas.idea-journal .journal-inner{width:92%}
+ .journal-header{align-items:start;gap:12px;margin-bottom:15px}
+ .journal-header h2{max-width:12ch}
+ .journal-nav{gap:6px}
+ .journal-nav button{width:36px;height:36px;font-size:18px}
+ .journal-rail figure,.journal-rail figure.journal-wide{flex-basis:87%}
+ .journal-image{height:clamp(270px,83vw,390px)}
+ .journal-rail figure.journal-wide .journal-image img{object-position:65% center}
+}
