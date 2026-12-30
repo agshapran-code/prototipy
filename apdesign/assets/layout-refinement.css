@@ -168,3 +168,26 @@ body main #services .author-compact button{min-height:46px}
  body main #services .author-value.author-compact{padding:22px!important;min-height:0;gap:18px}
  body main #services .author-compact .value-head{font-size:27px!important}
 }
+
+/* v30: author support and the process use exactly the same editorial grid. */
+body main #services > :is(.wrap,.service-shell),
+body main #process.journey .journey-inner{
+ width:90%!important;max-width:1520px!important;margin-inline:auto!important;
+}
+body main #services .author-value.author-compact,
+body main #process.journey .journey-scene{
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);
+}
+body main #process.journey{background:transparent!important;padding:0 0 clamp(28px,3.5vw,50px)!important}
+body main #process.journey .journey-inner{
+ background:var(--journey-bg);padding:clamp(28px,3.15vw,50px);
+}
+body main #process.journey .journey-head{margin-bottom:clamp(18px,2.2vw,32px)}
+body main #services{padding-bottom:clamp(24px,3vw,42px)!important}
+@media(max-width:760px){
+ body main #services > :is(.wrap,.service-shell),
+ body main #process.journey .journey-inner{width:92%!important}
+ body main #services .author-value.author-compact,
+ body main #process.journey .journey-scene{grid-template-columns:minmax(0,1fr);gap:18px}
+ body main #process.journey .journey-inner{padding:22px}
+}
