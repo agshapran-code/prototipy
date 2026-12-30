@@ -1,0 +1,61 @@
+/* ASH / Studio · Cool Editorial / Modern Digital. Applies only to proposal page. */
+@font-face{font-family:AshDisplay;src:url(ash-display.ttf) format('truetype');font-display:swap;font-weight:400}
+@font-face{font-family:AshBody;src:url(ash-body.ttf) format('truetype');font-display:swap;font-weight:400}
+@font-face{font-family:AshBody;src:url(ash-body-bold.ttf) format('truetype');font-display:swap;font-weight:650 800}
+:root{--ash-navy:#172e42;--ash-steel:#354f66;--ash-mist:#a9bac7;--ash-ice:#e4eaf0;--ash-graphite:#30343a;--ash-white:#fff}
+body{background:var(--ash-ice);color:var(--ash-graphite);font:16px/1.62 AshBody,Arial,sans-serif}
+main{width:min(94%,1520px);padding:24px 0 38px}
+h1,h2,.proposal h2{font-family:AshDisplay,Georgia,serif;color:var(--ash-navy);font-weight:400;letter-spacing:-.025em}
+h1{font-size:clamp(38px,5vw,69px);line-height:1.03;margin:18px 0 12px}
+h2{font-size:clamp(28px,2.6vw,40px)}
+p,.tile .desc,.pretitle,.proposal .footnote,.editor-screens figcaption{color:var(--ash-steel)}
+.presentation-header{position:relative;isolation:isolate;overflow:hidden;display:block;padding:76px 32px 19px;margin-bottom:26px;border:0;background:var(--ash-navy);color:var(--ash-white)}
+.holiday{position:absolute;inset:0 0 auto;height:90px;pointer-events:none;overflow:hidden}
+.holiday svg{width:100%;height:100%;display:block}
+.holiday-bulbs .light{animation:ash-glow 3.9s ease-in-out infinite alternate;animation-delay:var(--phase);filter:drop-shadow(0 0 4px #f3f8ff)}
+.holiday .ornament{animation:ash-ornament 6s ease-in-out infinite alternate}
+.holiday .ornament:nth-of-type(even){animation-delay:-2.2s}
+@keyframes ash-glow{0%,100%{opacity:.44}50%{opacity:1}}
+@keyframes ash-ornament{0%,100%{opacity:.85}50%{opacity:1}}
+.header-content{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
+.identity{font-family:AshDisplay,Georgia,serif;font-weight:400;letter-spacing:.04em;line-height:1.12}
+.identity strong{display:block;font:400 clamp(28px,3.2vw,43px)/1.05 AshDisplay,Georgia,serif;letter-spacing:.05em}
+.identity small{font:400 12px/1.45 AshBody,Arial,sans-serif;color:var(--ash-mist);display:block;margin-top:6px;letter-spacing:.08em}
+.client-name{font:400 15px/1.3 AshBody,Arial,sans-serif;color:var(--ash-mist);margin-right:auto;border-left:1px solid #a9bac780;padding-left:16px}
+.section-links{gap:18px;font:700 14px/1.5 AshBody,Arial,sans-serif}
+.section-links a{color:var(--ash-ice)}
+.holiday-note{font-size:14px;font-weight:400;color:var(--ash-ice);border-top:1px solid #a9bac75c;padding-top:13px;margin-top:18px}
+.grid{gap:26px 20px}
+.tile{background:var(--ash-white);border:1px solid var(--ash-mist);padding:19px 19px 17px}
+.tile h2{margin:0 0 11px}
+.stage{background:var(--ash-navy);border:1px solid var(--ash-mist)}
+.tile .desc{font-size:15px;margin-top:9px}
+.tile a{color:var(--ash-navy);font-weight:700;text-decoration:underline;text-underline-offset:4px;margin-top:7px}
+.proposal{border-color:var(--ash-mist);margin-top:36px;padding-top:30px}
+.proposal h2{font-size:clamp(32px,4vw,53px)}
+.proposal h3{font:700 19px/1.35 AshBody,Arial,sans-serif;color:var(--ash-navy)}
+.pretitle{font-family:AshBody,Arial,sans-serif;font-weight:700;color:var(--ash-steel);letter-spacing:.09em;font-size:13px}
+#proposal{background:var(--ash-navy);color:var(--ash-white);padding:34px;border-top:0}
+#proposal h2,#proposal h3{color:var(--ash-white)}
+#proposal .pretitle,#proposal .footnote,#proposal p{color:var(--ash-ice)}
+#proposal .value-lines article{border-color:#a9bac76e}
+#proposal .proposal-title>p:not(.pretitle){color:var(--ash-mist);font-size:18px}
+.proposal .footnote{font-size:14px}
+.feature-photo,.editor-screens img{border:1px solid var(--ash-mist)}
+.feature-photo span{background:#172e42ec}
+.action{background:var(--ash-navy);color:var(--ash-white);border:1px solid var(--ash-navy)}
+.action.line{color:var(--ash-navy);border-color:var(--ash-navy);background:transparent}
+.action:hover{background:var(--ash-steel);color:white;text-decoration:none}
+.editor-steps article{border-color:var(--ash-mist)}
+.editor-steps b{font:400 36px/1 AshDisplay,Georgia,serif;color:var(--ash-navy)}
+.editor-screens figure{background:var(--ash-white);padding:12px;border:1px solid var(--ash-mist)}
+.presentation-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--ash-navy);color:var(--ash-white);padding:26px;margin-top:40px;border:0}
+.presentation-footer p{color:var(--ash-ice);margin:0;text-align:right;font-weight:700}
+.presentation-footer p span{font-weight:400;font-size:13px;color:var(--ash-mist)}
+a:focus-visible,button:focus-visible{outline:3px solid #6689a7;outline-offset:3px}
+@media(max-width:760px){main{width:94%;padding-top:12px}.presentation-header{padding:64px 19px 15px;margin-bottom:20px}.holiday{height:70px}.header-content{display:grid;grid-template-columns:1fr auto;gap:13px}.client-name{font-size:12px;padding-left:10px;margin:0;align-self:center}.section-links{grid-column:1/-1;gap:14px;font-size:13px;margin-top:2px}.identity small{font-size:10px}.holiday-note{font-size:13px;margin-top:13px;padding-top:11px}.tile{padding:14px}.grid{gap:17px}.proposal{margin-top:28px;padding-top:23px}#proposal{padding:24px 18px}.proposal h3{font-size:17px}.presentation-footer{display:block;padding:20px}.presentation-footer p{text-align:left;margin-top:15px}.editor-screens figure{padding:7px}}
+@media(prefers-reduced-motion:reduce){.holiday *{animation:none!important;filter:none!important}}
+/* Keep hanging ornaments away from wordmark and avoid cut-off at wide widths. */
+.presentation-header{padding-top:clamp(106px,8vw,128px)}
+.holiday{height:clamp(98px,7.7vw,122px)}
+@media(max-width:760px){.presentation-header{padding-top:76px}.holiday{height:70px}}
