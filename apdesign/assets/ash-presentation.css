@@ -66,3 +66,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #6689a7;outline-offset:3p
 .client-name img{display:block;width:clamp(100px,13vw,175px);height:auto;object-fit:contain}
 @media(max-width:760px){.client-name{gap:6px}.client-name img{width:clamp(89px,22vw,135px)}.client-name>span{font-size:11px}}
 @media(max-width:380px){.header-content{grid-template-columns:minmax(0,1fr) auto;gap:8px}.identity strong{font-size:25px}.identity small{font-size:9px;letter-spacing:.02em}.client-name{padding-left:7px;gap:5px}.client-name img{width:88px}}
+
+/* v31: studio identity in the masthead; client identity belongs to the project. */
+.concept-title-row{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:20px 0 11px}
+.concept-title-row h1{margin:0!important}
+.client-identity{display:flex;align-items:center;gap:11px;flex:none;color:var(--ash-steel);font:400 13px/1.3 AshBody,Arial,sans-serif}
+.client-identity img{display:block;width:clamp(145px,15vw,230px);height:auto;object-fit:contain}
+@media(max-width:760px){
+ .header-content{grid-template-columns:1fr;gap:13px}
+ .concept-title-row{align-items:flex-start;flex-direction:column;gap:12px;margin:18px 0 12px}
+ .client-identity img{width:145px}
+}
