@@ -103,3 +103,68 @@ body main #process.journey .journey-turn button{
  body main #process.journey .journey-visual{height:clamp(230px,65vw,330px)}
  body main #process.journey .journey-turn{margin-top:15px}
 }
+
+/* v29: the expert introduction stays connected, not three disconnected columns. */
+body.leo-couture main #about.about.shell{
+ grid-template-areas:"portrait title title" "portrait copy collage";
+ grid-template-columns:minmax(0,1.02fr) minmax(0,1fr) minmax(0,.9fr);
+ grid-template-rows:auto minmax(0,1fr);column-gap:clamp(25px,3vw,54px);row-gap:20px;
+ align-items:center;max-width:1520px;margin-inline:auto;
+}
+body.leo-couture main #about .anna-intro-title{
+ grid-area:title;align-self:end;text-wrap:initial!important;margin:0!important;max-width:100%!important;
+}
+body.leo-couture main #about .portrait.anna-main-portrait{
+ grid-area:portrait;align-self:stretch;height:100%;min-height:clamp(390px,36vw,545px);
+}
+body.leo-couture main #about .about-text{grid-area:copy;align-self:center;min-width:0}
+body.leo-couture main #about .about-text>p{max-width:none!important;margin:0 0 14px!important}
+body.leo-couture main #about .anna-personal-collage{
+ grid-area:collage;align-self:start;height:clamp(300px,26vw,420px)
+}
+body.leo-couture main #about .anna-signoff{
+ display:flex;justify-content:flex-start!important;align-items:baseline!important;flex-wrap:wrap;
+ gap:12px 25px!important;margin-top:24px!important;
+}
+body.leo-couture main #about .anna-signoff .signature{margin:0!important;font-size:clamp(31px,3vw,45px)!important}
+body.leo-couture main #about .anna-signoff .anna-experience{
+ display:inline-flex;align-items:baseline;white-space:nowrap;gap:8px!important;
+}
+body main #services .author-value.author-compact{
+ padding:clamp(28px,3.15vw,50px)!important;
+ min-height:245px;gap:clamp(28px,4vw,60px);
+ border-top:2px solid var(--ap-cta);background:var(--ap-soft);
+}
+body main #services .author-compact .value-overline{
+ font:500 var(--ap-meta)/1.45 var(--ap-sans)!important;letter-spacing:.10em!important;margin:0 0 10px!important;
+}
+body main #services .author-compact .value-head{
+ font:400 clamp(27px,2.4vw,36px)/1.18 var(--ap-display)!important;
+ letter-spacing:-.028em!important;text-wrap:pretty!important;
+ margin:0 0 12px!important;
+}
+body main #services .author-compact .value-sub{margin:0 0 18px!important}
+body main #services .author-compact .author-more summary{
+ font:600 var(--ap-sub)/1.4 var(--ap-sans)!important;padding:16px 0!important;min-height:54px;
+}
+body main #services .author-compact button{min-height:46px}
+@media(max-width:1100px){
+ body.leo-couture main #about.about.shell{
+ grid-template-areas:"title title" "portrait copy" "collage collage";
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto;
+ }
+ body.leo-couture main #about .portrait.anna-main-portrait{height:clamp(340px,40vw,435px);min-height:0}
+ body.leo-couture main #about .anna-personal-collage{height:clamp(160px,22vw,230px);grid-template-columns:repeat(4,1fr);grid-template-rows:1fr}
+}
+@media(max-width:760px){
+ body.leo-couture main #about.about.shell{display:flex;flex-direction:column;gap:16px;align-items:stretch}
+ body.leo-couture main #about .anna-intro-title{order:0;align-self:auto;text-wrap:balance!important}
+ body.leo-couture main #about .portrait.anna-main-portrait{order:1;height:clamp(320px,102vw,510px);min-height:0}
+ body.leo-couture main #about .about-text{order:2;align-self:stretch}
+ body.leo-couture main #about .anna-personal-collage{
+ order:3;height:clamp(230px,74vw,370px);grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);
+ }
+ body.leo-couture main #about .anna-signoff{margin-top:12px!important;gap:20px!important}
+ body main #services .author-value.author-compact{padding:22px!important;min-height:0;gap:18px}
+ body main #services .author-compact .value-head{font-size:27px!important}
+}
