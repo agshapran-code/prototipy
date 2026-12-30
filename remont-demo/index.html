@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Концепция главной страницы строительной компании: услуги, объекты и заявка на расчёт. Демонстрационный прототип.">
+<title>Ремонт и отделка — концепция</title>
+<style>
+:root{--ink:#25292e;--mut:#535e67;--paper:#f2f4f5;--accent:#ad4a22;--line:#d6dde0;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,"Helvetica Neue",sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e39b70;outline-offset:3px}
+.wrap{max-width:1440px;margin:auto;padding:0 5vw}
+.concept{background:#303840;color:#f2f4f5;text-align:center;padding:9px 15px;font-size:13px;font-weight:600;letter-spacing:.03em}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+nav{min-height:83px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;line-height:1.12}.mark{width:39px;height:39px;border:2px solid var(--ink);display:grid;place-items:center;transform:skewY(-5deg);position:relative}.mark:before{content:"";width:17px;height:17px;border:2px solid var(--ink);border-top:0;border-right:0;transform:rotate(-45deg);position:absolute;top:4px}
+.links{display:flex;gap:28px;color:var(--mut);font-size:15px;font-weight:600}.links a:hover{text-decoration:underline}
+.outline{border:1px solid #8e9487;background:transparent;color:var(--ink);padding:11px 20px;font-weight:700;font-size:14px}.outline:hover{background:#e9e9e0}
+.hero{padding:52px 0 46px;display:grid;grid-template-columns:0.91fr 1.09fr;gap:5.2vw;align-items:center}
+.eyebrow{font-size:14px;text-transform:uppercase;letter-spacing:.11em;font-weight:700;color:var(--accent)}
+h1{font-size:clamp(47px,5.4vw,82px);line-height:1.01;letter-spacing:-.061em;margin:16px 0 19px;font-weight:750;max-width:670px}
+h1 span{color:var(--accent)}
+.hero p{color:var(--mut);font-size:clamp(17px,1.4vw,20px);max-width:510px;line-height:1.55;margin:0 0 30px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;align-items:center}
+.primary{background:var(--accent);color:#fff;border:1px solid var(--accent);padding:15px 24px;font-weight:700;min-width:185px;text-align:center}.primary:hover{background:#974023;border-color:#974023}.sub{border:1px solid var(--ink);padding:15px 22px;font-weight:700;text-align:center}.sub:hover{background:#e8e5dc}
+.visual{min-height:425px;height:clamp(425px,39vw,595px);position:relative;overflow:hidden;background:#b7beb1;background-image:linear-gradient(150deg,#b7beb1,#e3d6c0)}.visual img{height:100%;width:100%;object-fit:cover;display:block}.photo-label{position:absolute;bottom:16px;left:16px;color:#fff;background:#25292ec9;padding:7px 11px;font-size:12px}
+.rail{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:55px}
+.rail>div{display:flex;gap:14px;align-items:center;padding:20px 21px;border-right:1px solid var(--line)}.rail>div:last-child{border-right:none}.rail svg{width:30px;height:30px;flex:0 0 30px;stroke:var(--accent);stroke-width:1.5;fill:none}.rail strong{display:block;font-size:17px}.rail small{color:var(--mut);font-size:14px}
+section{padding:40px 0 55px}.section-head{display:flex;gap:24px;align-items:end;justify-content:space-between;margin-bottom:28px}.section-head h2{font-size:clamp(29px,3vw,46px);letter-spacing:-.04em;line-height:1.07;margin:7px 0 0}.section-head p{color:var(--mut);max-width:370px;margin:0}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:25px;border:1px solid var(--line);background:#fff;min-height:220px;display:flex;flex-direction:column}.card svg{width:43px;height:43px;stroke:var(--accent);stroke-width:1.4;fill:none;margin-bottom:20px}.card h3{font-size:22px;margin:0 0 7px;letter-spacing:-.02em}.card p{color:var(--mut);margin:0;font-size:16px}
+.process{background:#25292e;color:#f2f4f5;padding:50px 0}.process h2{font-size:clamp(29px,3vw,45px);letter-spacing:-.04em;line-height:1.12;margin:8px 0 22px}.process .eyebrow{color:#f3a786}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.step{padding-top:18px;border-top:1px solid #6e786e}.step h3{font-size:21px;margin:0 0 8px}.step p{margin:0;color:#c4ccc5}
+footer{padding:25px 0;color:var(--mut);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
+dialog{width:min(530px,calc(100% - 28px));padding:30px;border:1px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:0 20px 70px #24242442}dialog::backdrop{background:#111a}dialog h2{margin:0 28px 12px 0;font-size:29px;letter-spacing:-.04em;line-height:1.1}dialog p{color:var(--mut)}.close{position:absolute;right:13px;top:10px;border:0;background:none;color:var(--mut);font-size:28px;padding:0 8px}label{display:block;font-size:14px;font-weight:bold;margin-top:13px}select,input{width:100%;border:1px solid #b6b8ad;padding:12px;background:#fff;margin-top:5px}dialog .primary{margin-top:19px;width:100%}.notice{font-size:13px;color:var(--mut);margin:14px 0 0}#result{border-left:3px solid var(--accent);padding-left:12px;font-weight:bold}
+@media(max-width:900px){.links{display:none}.hero{gap:28px;padding-top:32px}.visual{min-height:390px}.rail>div{padding:17px 12px}.rail strong{font-size:16px}.rail small{font-size:13px}.card{padding:20px}.section-head{align-items:start;flex-direction:column;gap:10px}}
+@media(max-width:680px){.wrap{padding:0 5.4vw}nav{min-height:65px}.logo{font-size:16px}.mark{width:32px;height:32px}.mark:before{width:13px;height:13px}.outline{font-size:13px;padding:10px 12px}.concept{font-size:12px}.hero{grid-template-columns:1fr;gap:25px;padding:37px 0 24px}.hero p{margin-bottom:24px}h1{font-size:clamp(42px,11vw,63px)}.visual{height:59vw;min-height:220px}.actions{display:grid;grid-template-columns:1fr;gap:10px}.rail{grid-template-columns:1fr;margin-bottom:25px}.rail>div{border-right:none;border-bottom:1px solid var(--line);padding:15px 4px}.rail>div:last-child{border-bottom:none}.services,.steps{grid-template-columns:1fr}.card{min-height:0}.card svg{margin-bottom:12px}section{padding:30px 0 42px}.process{padding:37px 0}.section-head{margin-bottom:20px}footer{flex-direction:column}}
+
+@media(min-width:901px){.hero h1{font-size:clamp(44px,5vw,76px);text-wrap:balance}}
+</style>
+</head>
+<body>
+<div class="concept">Демонстрационная концепция сайта · ASH / Studio</div>
+<header><nav class="wrap" aria-label="Главное меню">
+<a href="#" class="logo" aria-label="Главная"><span class="mark" aria-hidden="true"></span><span>Ремонт<br>и отделка</span></a>
+<div class="links"><a href="#services">Услуги</a><a href="#projects">Объекты</a><a href="#process">Как начать</a></div>
+<button class="outline open">Обсудить проект</button>
+</nav></header>
+<main>
+<div class="wrap">
+<section class="hero" aria-label="Первый экран">
+<div>
+<div class="eyebrow">Строительные и отделочные работы</div>
+<h1>Ремонт, с которого <span>начинается дом</span></h1>
+<p>Расскажите, какой у вас объект и что хотите изменить. Определим состав работ и обсудим предварительную смету.</p>
+<div class="actions"><button class="primary open">Запросить расчёт</button><a class="sub" href="#services">Смотреть услуги</a></div>
+</div>
+<div class="visual"><img src="hero.jpg" alt="Визуализация отделочных работ в квартире и образцов материалов; не реальный объект компании" onerror="this.style.display='none'"><span class="photo-label">Иллюстрация для концепции</span></div>
+</section>
+<div class="rail" aria-label="Путь посетителя">
+<div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24v20H4zM10 6v20M4 15h24M19 15v11"/></svg><span><strong>Выбрать услугу</strong><small>Направления работ</small></span></div>
+<div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4h18v24H7zM11 10h10M11 15h10M11 20h6"/></svg><span><strong>Посмотреть объекты</strong><small>Фото и состав работ</small></span></div>
+<div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22v15H15l-5 5v-5H5zM10 12h12"/></svg><span><strong>Оставить заявку</strong><small>Обсудить смету</small></span></div>
+</div>
+<section id="services">
+<div class="section-head"><div><div class="eyebrow">Наши услуги</div><h2>Что хотите изменить?</h2></div><p>Выберите направление, чтобы обсудить состав работ и предварительную смету.</p></div>
+<div class="services">
+<article class="card"><svg viewBox="0 0 48 48"><path d="M5 21L24 5l19 16M11 17v25h26V17M20 42V27h9v15"/></svg><h3>Ремонт помещений</h3><p>Квартиры и другие типы объектов, варианты объёма работ.</p></article>
+<article class="card"><svg viewBox="0 0 48 48"><path d="M5 7h38v35H5zM5 18h38M17 7v35M31 18v24"/></svg><h3>Отделочные работы</h3><p>Обновление поверхностей, материалов и отдельных помещений.</p></article>
+<article class="card"><svg viewBox="0 0 48 48"><path d="M9 7h30v34H9zM15 13h18M15 22h4M24 22h9M15 29h4M24 29h9M15 36h18"/></svg><h3>Подготовка сметы</h3><p>Определение состава работ с учётом площади и состояния объекта.</p></article>
+</div>
+</section>
+<section id="projects" style="border-top:1px solid var(--line)">
+<div class="section-head"><div><div class="eyebrow">Объекты компании</div><h2>Портфолио объектов</h2></div><p>Здесь предусмотрена галерея реальных работ: фотографии объекта, состав работ и результат. Заполняется после согласования материалов компании.</p></div>
+<button class="outline open">Обсудить свой объект</button>
+</section>
+</div>
+<section id="process" class="process">
+<div class="wrap"><div class="eyebrow">Как работаем</div><h2>От первого вопроса до расчёта</h2><div class="steps"><div class="step"><h3>Расскажите об объекте</h3><p>Тип помещения, приблизительная площадь и желаемый объём изменений.</p></div><div class="step"><h3>Уточним задачу</h3><p>Обсудим состояние объекта, материалы и необходимые работы.</p></div><div class="step"><h3>Обсудим расчёт</h3><p>Согласуем исходные данные для оценки стоимости и дальнейших шагов.</p></div></div></div>
+</section>
+</main>
+<footer class="wrap"><span>ASH / Studio · Интерактивная концепция</span><span>Демонстрационный проект. Форма не отправляет данные.</span></footer>
+<dialog id="estimate"><button class="close" aria-label="Закрыть">×</button><h2>Расскажите об объекте</h2><p>Демонстрационная форма запроса предварительного расчёта.</p><form id="form"><label>Тип объекта<select id="type" required><option>Квартира</option><option>Дом</option><option>Коммерческое помещение</option><option>Другое</option></select></label><label>Примерная площадь, м²<input id="area" type="number" min="1" max="100000" placeholder="Например, 60" required></label><label>Объём работ<select id="scope"><option>Ремонт помещения</option><option>Отделочные работы</option><option>Нужно обсудить</option></select></label><button class="primary" type="submit">Подготовить запрос</button></form><p class="notice">Только демонстрация интерфейса. Данные никуда не отправляются.</p><p id="result" role="status" hidden></p></dialog>
+<script>
+const modal=document.querySelector('#estimate'),f=document.querySelector('#form'),result=document.querySelector('#result');
+document.querySelectorAll('.open').forEach(b=>b.addEventListener('click',()=>{result.hidden=true;modal.showModal()}));
+modal.querySelector('.close').addEventListener('click',()=>modal.close());
+modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+f.addEventListener('submit',e=>{e.preventDefault();result.textContent='Пример запроса: '+document.querySelector('#type').value+', '+document.querySelector('#area').value+' м². '+document.querySelector('#scope').value+'. Данные не отправлены.';result.hidden=false});
+</script>
+</body>
+</html>
