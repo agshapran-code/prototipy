@@ -1,0 +1,105 @@
+/* v28: three shared sections, aligned at wide and narrow viewports. */
+body main :is(#transformation,.fromto.shell){
+ width:calc(100% - 9.5%); max-width:1380px; margin-inline:auto;
+}
+body main :is(#transformation,.fromto.shell) > .section-head{
+ display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:flex-end;
+ gap:12px 24px;margin-bottom:20px;
+}
+body main :is(#transformation,.fromto.shell) > .section-head > p{
+ max-width:none!important;margin:0!important;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;
+ flex-basis:100%;text-align:left!important;
+}
+body main :is(#transformation,.fromto.shell) .editorial-inline{
+ display:inline!important;font:600 var(--ap-body)/1.45 var(--ap-sans)!important;letter-spacing:0!important;margin:0!important;
+}
+body main :is(#transformation,.fromto.shell) .comparison-instruction{
+ font:400 var(--ap-body)/1.45 var(--ap-sans)!important;
+}
+body main :is(#transformation,.fromto.shell) .compare{
+ width:100%!important;max-width:none!important;max-height:none!important;margin-inline:auto!important;
+ height:clamp(420px,39vw,735px)!important;aspect-ratio:auto!important;
+}
+body main :is(#transformation,.fromto.shell) .compare img{
+ width:100%;height:100%;object-fit:cover;object-position:center 52%;
+}
+body main :is(#transformation,.fromto.shell) .compare[data-pair="portrait"]{
+ width:min(100%,890px)!important; height:clamp(530px,49vw,735px)!important;
+}
+body main :is(#transformation,.fromto.shell) .compare[data-pair="eniteo"]{
+ width:min(100%,620px)!important;height:auto!important;aspect-ratio:4/5!important;
+}
+body main :is(#transformation,.fromto.shell) .compare[data-pair="eniteo"] img{
+ object-fit:contain!important;object-position:center!important;
+}
+body.leo-couture main .fromto .compare[data-pair="eniteo"] .badge.left{left:12px}
+body.leo-couture main .fromto .compare[data-pair="eniteo"] .badge.right{right:12px}
+
+/* Services: same semantic font roles; retain the price-list numerals only for figures. */
+body main #services :is(.service-name,.service-heading,.value-head){
+ font:400 var(--ap-h3)/1.24 var(--ap-display)!important;letter-spacing:-.025em!important;
+}
+body main #services .service-hint{
+ font:400 var(--ap-body)/1.4 var(--ap-sans)!important;letter-spacing:0!important;
+ margin-top:5px!important;
+}
+body main #services :is(.service-price,.service-list summary>span:first-child>small){
+ font:600 var(--ap-sub)/1.25 var(--ap-sans)!important;letter-spacing:0!important;color:var(--ap-text)!important;
+}
+body main #services .rate-main{
+ font:700 clamp(27px,2.5vw,35px)/1 "AP Price Narrow",Arial,sans-serif!important;
+ font-variant-numeric:tabular-nums;letter-spacing:0!important;
+}
+body main #services :is(.rate-prefix,.rate-unit){
+ font:400 var(--ap-body)/1.15 var(--ap-sans)!important;letter-spacing:0!important;
+}
+body main #services .service-trust p{
+ font:600 var(--ap-body)/1.45 var(--ap-sans)!important;
+}
+body main #services .author-value.author-compact{
+ align-items:center;gap:clamp(20px,3vw,44px);padding:clamp(18px,2vw,30px)!important;
+}
+body main #services .author-compact .value-sub{
+ max-width:none!important;font:400 var(--ap-body)/1.45 var(--ap-sans)!important;margin-bottom:14px!important;
+}
+body main #services .author-compact .author-more summary,
+body main #services .author-compact button{
+ font:500 var(--ap-body)/1.4 var(--ap-sans)!important;
+}
+body main #services .author-compact .value-head{margin-bottom:9px!important;text-wrap:balance}
+body main #services .author-compact :is(.author-more dt,.author-more dd){font-size:var(--ap-body)!important}
+
+/* One heading, one stage name, one discreet pager. */
+body main #process.journey .journey-inner{width:90%;max-width:1380px}
+body main #process.journey .journey-head{display:block;margin-bottom:clamp(18px,2.2vw,32px)}
+body main #process.journey .journey-tabs{display:none!important}
+body main #process.journey .journey-scene{
+ grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;
+}
+body main #process.journey .journey-visual{height:clamp(290px,25vw,395px)}
+body main #process.journey .journey-copy{padding:0;justify-content:center}
+body main #process.journey .journey-copy h3{margin:0 0 10px!important}
+body main #process.journey .journey-copy p{font:400 var(--ap-body)/1.5 var(--ap-sans)!important;max-width:48ch}
+body main #process.journey .journey-turn{display:flex;align-items:center;gap:14px;margin-top:22px}
+body main #process.journey .journey-count{
+ font:500 var(--ap-meta)/1 var(--ap-sans)!important;letter-spacing:.065em;margin:0!important;min-width:55px;text-align:center;
+}
+body main #process.journey .journey-turn button{
+ width:44px;height:44px;flex:0 0 44px;border:1px solid var(--journey-line);font:400 22px/1 var(--ap-sans);color:var(--ap-text)
+}
+@media(max-width:760px){
+ body main :is(#transformation,.fromto.shell){width:92%}
+ body main :is(#transformation,.fromto.shell) > .section-head{gap:7px;margin-bottom:14px}
+ body main :is(#transformation,.fromto.shell) > .section-head > p{gap:3px;flex-direction:column;align-items:flex-start}
+ body main :is(#transformation,.fromto.shell) .compare{height:auto!important;aspect-ratio:1.08!important}
+ body main :is(#transformation,.fromto.shell) .compare[data-pair="portrait"],
+ body main :is(#transformation,.fromto.shell) .compare[data-pair="eniteo"]{height:auto!important;aspect-ratio:4/5!important}
+ body main #services .rate-main{font-size:25px!important}
+ body main #services :is(.rate-prefix,.rate-unit){font-size:13px!important}
+ body main #services .service-hint{font-size:var(--ap-meta)!important}
+ body main #services .author-value.author-compact{grid-template-columns:1fr;gap:16px}
+ body main #process.journey .journey-inner{width:92%}
+ body main #process.journey .journey-scene{grid-template-columns:minmax(0,1fr);gap:16px}
+ body main #process.journey .journey-visual{height:clamp(230px,65vw,330px)}
+ body main #process.journey .journey-turn{margin-top:15px}
+}
